@@ -3982,43 +3982,1498 @@ function handleError(e){
    DEMARRAGE IMMEDIAT
 ====================================================== */
 
-function start(){
 
-  // Le menu et la page s'affichent sans attendre Google Sheets.
+/* ======================================================
+   EAH CLIMBING
+   FICHES COMPLETES / PERFORMANCE / MULTILINGUE
+====================================================== */
 
-  render().catch(handleError);
+const EAH_STYLE = document.createElement('style');
 
-  // La récupération des contenus se fait indépendamment.
+EAH_STYLE.textContent = `
 
-  sync().catch(handleError);
+.eah-language{
+  width:auto;
+  min-width:90px;
+  max-width:135px;
+  padding:10px;
+  font-size:14px;
+  background:#203a2e;
+  color:#f7f3e8;
+  border:1px solid #395247;
+  border-radius:9px;
+}
+
+.eah-sheet-layout{
+  display:grid;
+  grid-template-columns:1.05fr 1fr;
+  gap:25px;
+  align-items:start;
+}
+
+.eah-sheet-photo{
+  min-width:0;
+}
+
+.eah-sheet-photo .media{
+  height:clamp(260px,45vh,490px);
+  border-radius:12px;
+  background:#102019;
+}
+
+.eah-sheet-photo .media img{
+  object-fit:contain!important;
+  padding:5px;
+}
+
+.eah-sheet-photo.expanded{
+  grid-column:1/-1;
+}
+
+.eah-sheet-photo.expanded .media{
+  height:68vh;
+}
+
+.eah-sheet-photo.expanded .media img{
+  object-fit:contain!important;
+}
+
+.eah-sheet-info{
+  min-width:0;
+}
+
+.eah-sheet-info p{
+  white-space:pre-line;
+  line-height:1.65;
+}
+
+.eah-sheet-info .details{
+  grid-template-columns:1fr;
+}
+
+.eah-criteria{
+  padding:17px;
+  margin:12px 0;
+  background:#203a2e;
+  border:1px solid #395247;
+  border-left:4px solid #dfc58e;
+  border-radius:10px;
+}
+
+.eah-criteria strong{
+  color:#dfc58e;
+}
+
+.eah-criteria p{
+  margin:8px 0 0;
+  white-space:pre-line;
+}
+
+.eah-item-video{
+  margin-top:25px;
+  padding-top:18px;
+  border-top:1px solid #395247;
+}
+
+.eah-item-video iframe{
+  width:100%;
+  aspect-ratio:16/9;
+}
+
+.eah-item-video video{
+  width:100%;
+}
+
+dialog{
+  width:min(95vw,1150px);
+  max-height:94vh;
+}
+
+.modal-top{
+  position:sticky;
+  top:-25px;
+  padding:12px 0;
+  background:#192c23;
+  z-index:5;
+}
+
+.media{
+  contain:layout paint;
+}
+
+.detail{
+  white-space:normal;
+}
+
+.detail small{
+  margin-bottom:5px;
+}
+
+@media(max-width:850px){
+
+  .eah-sheet-layout{
+    grid-template-columns:1fr;
+    gap:15px;
+  }
+
+  .eah-sheet-photo .media{
+    height:38vh;
+    min-height:220px;
+  }
+
+  .eah-sheet-photo.expanded .media{
+    height:65vh;
+  }
+
+  .modal-top{
+    top:-16px;
+  }
+
+  .header-inner{
+    gap:8px;
+  }
+
+  .eah-language{
+    font-size:12px;
+    min-width:72px;
+    max-width:95px;
+    padding:9px 5px;
+  }
 
 }
 
-// Actualisation automatique des pages publiques.
+@media(max-width:420px){
+
+  .brand{
+    gap:6px;
+  }
+
+  .brand strong{
+    font-size:23px;
+  }
+
+  .brand svg{
+    width:25px;
+  }
+
+  .brand small{
+    letter-spacing:2px;
+    font-size:8px;
+  }
+
+  #menu{
+    padding:9px 12px;
+    font-size:13px;
+  }
+
+}
+
+`;
+
+document.head.appendChild(EAH_STYLE);
+
+/* ======================================================
+   FICHES COMPLETES
+   Une photo cliquable ouvre toujours la fiche entiere.
+====================================================== */
+
+const EAH_originalCards = cards;
+
+cards = function(rows,type,cls=''){
+
+  return EAH_originalCards(rows,type,cls)
+    .replace(
+      /data-act="enlarge"/g,
+      'data-act="detail"'
+    );
+
+};
+
+openItem = function(key){
+
+  const r = items.get(key);
+
+  if(!r)return;
+
+  const title =
+    r.TITRE || r.COULEUR || 'EAH Climbing';
+
+  const description =
+    r.DESCRIPTION || r.TEXTE || '';
+
+  showModal(`
+
+    <div id="eahFullItem">
+
+      <div class="eyebrow">
+        EAH / CLIMBING
+      </div>
+
+      <h2>${esc(title)}</h2>
+
+      <div class="eah-sheet-layout">
+
+        ${r.IMAGE?`
+
+          <div class="eah-sheet-photo">
+
+            ${media(r.IMAGE,title,true)}
+
+            <div class="actions">
+
+              <button
+                type="button"
+                class="btn secondary small"
+                data-eah-zoom="1">
+
+                Agrandir la photo
+
+              </button>
+
+            </div>
+
+          </div>
+
+        `:''}
+
+        <div class="eah-sheet-info">
+
+          ${r.COULEUR?colorTag(r.COULEUR):''}
+
+          ${r.COTATION?`
+            <span class="tag">
+              ${esc(r.COTATION)}
+            </span>
+          `:''}
+
+          ${r.COTATIONS?`
+            <span class="tag">
+              ${esc(r.COTATIONS)}
+            </span>
+          `:''}
+
+          ${description?`
+
+            <h3>Description</h3>
+
+            <p>${esc(description)}</p>
+
+          `:''}
+
+          <div class="details">
+
+            ${detail('Discipline',r.DISCIPLINE)}
+
+            ${detail('Cotation',r.COTATION||r.COTATIONS)}
+
+            ${detail('Salle',r.SALLE)}
+
+            ${detail('Ouvreur',r.OUVREUR)}
+
+            ${detail('Couleur des prises',r.COULEUR_PRISES)}
+
+            ${detail('Date',date(r.DATE))}
+
+          </div>
+
+          ${r.CRITERES_BLOC?`
+
+            <div class="eah-criteria">
+
+              <strong>Critères de réussite — Bloc</strong>
+
+              <p>${esc(r.CRITERES_BLOC)}</p>
+
+            </div>
+
+          `:''}
+
+          ${r.CRITERES_VOIE?`
+
+            <div class="eah-criteria">
+
+              <strong>Critères de réussite — Voie</strong>
+
+              <p>${esc(r.CRITERES_VOIE)}</p>
+
+            </div>
+
+          `:''}
+
+          ${r._type==='article'?`
+
+            <div class="price">
+              ${esc(r.PRIX_EUR)} €
+            </div>
+
+            <a class="btn"
+              href="mailto:goin.eah@gmail.com?subject=${encodeURIComponent(
+                'EAH Climbing - '+title
+              )}">
+
+              Demander des informations
+
+            </a>
+
+          `:''}
+
+        </div>
+
+      </div>
+
+      ${r.URL_VIDEO?`
+
+        <div class="eah-item-video"
+          data-video-url="${esc(safeUrl(r.URL_VIDEO))}">
+
+          <h3>Vidéo</h3>
+
+          ${videoHTML(r.URL_VIDEO)}
+
+        </div>
+
+      `:''}
+
+    </div>
+
+  `);
+
+  EAH_scheduleTranslation();
+
+};
+
+/* ======================================================
+   AGRANDISSEMENT SANS MASQUER LES INFORMATIONS
+====================================================== */
+
+document.addEventListener('click',e=>{
+
+  const zoom = e.target.closest('[data-eah-zoom]');
+
+  if(zoom){
+
+    e.preventDefault();
+
+    const photo = zoom.closest('.eah-sheet-photo');
+
+    if(!photo)return;
+
+    const expanded =
+      photo.classList.toggle('expanded');
+
+    zoom.textContent = expanded
+      ? 'Réduire la photo'
+      : 'Agrandir la photo';
+
+    EAH_scheduleTranslation();
+
+    return;
+
+  }
+
+  // Autoriser la video dans la fiche actuelle,
+  // sans ouvrir une nouvelle fenetre.
+
+  const allow = e.target.closest(
+    '#eahFullItem [data-act="allowVideo"]'
+  );
+
+  if(allow){
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    const videoBox = allow.closest('.eah-item-video');
+
+    if(!videoBox)return;
+
+    const url = videoBox.dataset.videoUrl;
+
+    setVideoConsent(true);
+
+    videoBox.innerHTML =
+      '<h3>Vidéo</h3>'+videoHTML(url);
+
+    EAH_scheduleTranslation();
+
+  }
+
+},true);
+
+/* ======================================================
+   IMAGES DRIVE : CHARGEMENT DIRECT
+   Apps Script intervient seulement si necessaire.
+====================================================== */
+
+const EAH_privateImages = new Map();
+
+let EAH_privateQueue = [];
+let EAH_privateWorkers = 0;
+
+function EAH_apiImage(id){
+
+  if(EAH_privateImages.has(id)){
+    return EAH_privateImages.get(id);
+  }
+
+  const promise = new Promise(resolve=>{
+
+    EAH_privateQueue.push({id,resolve});
+
+    EAH_runPrivateImages();
+
+  });
+
+  EAH_privateImages.set(id,promise);
+
+  promise.then(value=>{
+
+    if(!value &&
+      EAH_privateImages.get(id)===promise){
+
+      EAH_privateImages.delete(id);
+
+    }
+
+  });
+
+  return promise;
+
+}
+
+function EAH_runPrivateImages(){
+
+  while(
+    EAH_privateWorkers<3 &&
+    EAH_privateQueue.length
+  ){
+
+    const job = EAH_privateQueue.shift();
+
+    EAH_privateWorkers++;
+
+    (async()=>{
+
+      try{
+
+        const result = await get({
+
+          action:'images',
+          ids:job.id
+
+        },25000);
+
+        const raw =
+          result.images?.[job.id];
+
+        const value =
+          typeof raw==='string'
+            ? raw
+            : raw?.image;
+
+        job.resolve(
+          validDataImage(value)?value:''
+        );
+
+      }catch(e){
+
+        console.warn(
+          'EAH image Drive :',
+          e.message
+        );
+
+        job.resolve('');
+
+      }finally{
+
+        EAH_privateWorkers--;
+
+        EAH_runPrivateImages();
+
+      }
+
+    })();
+
+  }
+
+}
+
+queueImage = function(im){
+
+  if(im.dataset.queued)return;
+
+  im.dataset.queued='1';
+
+  if(im.dataset.src){
+
+    const url = asset(im.dataset.src);
+
+    if(url)displayImage(im,url);
+
+    return;
+
+  }
+
+  const id = im.dataset.drive;
+
+  if(!id)return;
+
+  const fallback =
+    im.parentElement?.querySelector('.visual');
+
+  let fallbackStarted=false;
+  let loaded=false;
+  let timeout;
+
+  function reveal(){
+
+    if(!im.isConnected)return;
+
+    loaded=true;
+
+    clearTimeout(timeout);
+
+    im.hidden=false;
+
+    if(fallback)fallback.hidden=true;
+
+  }
+
+  async function privateFallback(){
+
+    if(
+      loaded ||
+      fallbackStarted ||
+      !im.isConnected
+    )return;
+
+    fallbackStarted=true;
+
+    clearTimeout(timeout);
+
+    const data = await EAH_apiImage(id);
+
+    if(!im.isConnected || loaded)return;
+
+    if(data){
+
+      im.onerror=()=>{
+
+        im.hidden=true;
+
+        if(fallback)fallback.hidden=false;
+
+      };
+
+      im.onload=reveal;
+
+      im.src=data;
+
+    }else{
+
+      im.hidden=true;
+
+      if(fallback)fallback.hidden=false;
+
+    }
+
+  }
+
+  im.decoding='async';
+
+  im.onload=reveal;
+
+  im.onerror=privateFallback;
+
+  timeout=setTimeout(privateFallback,7000);
+
+  // Pas de requete de test avant le chargement.
+  // Le navigateur peut reutiliser son cache.
+
+  im.src=
+    'https://drive.google.com/thumbnail?id='+
+    encodeURIComponent(id)+
+    '&sz=w1200';
+
+};
+
+/* ======================================================
+   CACHE DES CONTENUS PUBLICS
+   Aucun mot de passe, token ou profil prive stocke.
+====================================================== */
+
+const EAH_CACHE_KEY =
+  'eah-climbing-public-cache-5';
+
+const EAH_CACHE_DURATION =
+  10*60*1000;
+
+let EAH_refreshAfterModal=false;
+
+function EAH_saveCatalog(){
+
+  if(!connected || syncFailure)return;
+
+  try{
+
+    const publicData={
+
+      ok:true,
+
+      version:catalog.version,
+
+      revision:catalog.revision,
+
+      grades:catalog.grades,
+
+      colors:catalog.colors,
+
+      criteria:catalog.criteria,
+
+      legal:catalog.legal
+
+    };
+
+    PUBLIC_TABS.forEach(n=>{
+
+      publicData[n]=catalog[n]||[];
+
+    });
+
+    localStorage.setItem(
+
+      EAH_CACHE_KEY,
+
+      JSON.stringify({
+
+        savedAt:Date.now(),
+
+        data:publicData
+
+      })
+
+    );
+
+  }catch(e){}
+
+}
+
+function EAH_restoreCatalog(){
+
+  try{
+
+    const raw =
+      localStorage.getItem(EAH_CACHE_KEY);
+
+    if(!raw)return false;
+
+    const saved=JSON.parse(raw);
+
+    if(
+      !saved.savedAt ||
+      Date.now()-saved.savedAt>EAH_CACHE_DURATION
+    ){
+
+      localStorage.removeItem(EAH_CACHE_KEY);
+
+      return false;
+
+    }
+
+    catalog=normalizeCatalog(saved.data);
+
+    publicSignature=JSON.stringify(catalog);
+
+    connected=true;
+
+    $('#sync').textContent =
+      'Contenus mémorisés · actualisation en cours';
+
+    return true;
+
+  }catch(e){
+
+    return false;
+
+  }
+
+}
+
+/* ======================================================
+   SYNCHRONISATION AMELIOREE
+====================================================== */
+
+const EAH_originalSync=sync;
+
+sync=async function(force=false){
+
+  if(syncing)return;
+
+  const previous=publicSignature;
+
+  await EAH_originalSync(force);
+
+  if(connected&&!syncFailure){
+
+    EAH_saveCatalog();
+
+    if(previous!==publicSignature || force){
+
+      EAH_privateImages.clear();
+
+      if(modal.open){
+
+        EAH_refreshAfterModal=true;
+
+      }
+
+      if(EAH_language!=='fr'){
+
+        EAH_loadTranslations(EAH_language);
+
+      }
+
+    }
+
+  }
+
+  EAH_scheduleTranslation();
+
+};
+
+modal.addEventListener('close',()=>{
+
+  if(EAH_refreshAfterModal){
+
+    EAH_refreshAfterModal=false;
+
+    if(isPublicPage()){
+
+      const values={};
+
+      app.querySelectorAll(
+        '#filters input,#filters select'
+      ).forEach(el=>{
+
+        values[el.name]=el.value;
+
+      });
+
+      render().then(()=>{
+
+        Object.entries(values).forEach(([k,v])=>{
+
+          const el=app.querySelector(
+            '#filters [name="'+k+'"]'
+          );
+
+          if(el)el.value=v;
+
+        });
+
+        const input=app.querySelector('#filters input');
+
+        if(input){
+
+          input.dispatchEvent(new Event('input'));
+
+        }
+
+      }).catch(handleError);
+
+    }
+
+  }
+
+});
+
+/* ======================================================
+   TRADUCTIONS
+   FR / EN / ES / DE / IT
+====================================================== */
+
+const EAH_LANGUAGES=[
+
+  ['fr','FR · Français'],
+
+  ['en','EN · English'],
+
+  ['es','ES · Español'],
+
+  ['de','DE · Deutsch'],
+
+  ['it','IT · Italiano']
+
+];
+
+const EAH_languageSelect=
+  document.createElement('select');
+
+EAH_languageSelect.id='eahLanguage';
+
+EAH_languageSelect.className='eah-language';
+
+EAH_languageSelect.setAttribute(
+  'aria-label','Langue du site'
+);
+
+EAH_languageSelect.innerHTML=
+  EAH_LANGUAGES.map(([value,label])=>
+
+    `<option value="${value}">${label}</option>`
+
+  ).join('');
+
+const EAH_headerProfile=$('#headerProfile');
+
+EAH_headerProfile.parentElement.insertBefore(
+
+  EAH_languageSelect,
+
+  EAH_headerProfile
+
+);
+
+let EAH_language='fr';
+
+try{
+
+  const savedLanguage=
+    localStorage.getItem('eah-climbing-language');
+
+  if(
+    EAH_LANGUAGES.some(
+      x=>x[0]===savedLanguage
+    )
+  ){
+
+    EAH_language=savedLanguage;
+
+  }
+
+}catch(e){}
+
+EAH_languageSelect.value=EAH_language;
+
+document.documentElement.lang=EAH_language;
+
+/* ======================================================
+   DICTIONNAIRE LOCAL
+   Ordre : FR | EN | ES | DE | IT
+====================================================== */
+
+const EAH_WORDS=[
+
+'Accueil|Home|Inicio|Startseite|Home',
+'Vidéos|Videos|Vídeos|Videos|Video',
+'Blasons|Badges|Insignias|Abzeichen|Distintivi',
+'Les blasons|Badges|Las insignias|Die Abzeichen|I distintivi',
+'Certifications|Certifications|Certificaciones|Zertifizierungen|Certificazioni',
+'Population|Climbers|Escaladores|Kletterer|Arrampicatori',
+'Disciplines|Disciplines|Disciplinas|Disziplinen|Discipline',
+'Nos blocs|Our boulders|Nuestros bloques|Unsere Boulder|I nostri blocchi',
+'Actualités|News|Noticias|Neuigkeiten|Notizie',
+'Boutique|Shop|Tienda|Shop|Negozio',
+'Mon profil|My profile|Mi perfil|Mein Profil|Il mio profilo',
+'Mon profil ↗|My profile ↗|Mi perfil ↗|Mein Profil ↗|Il mio profilo ↗',
+'☰ Menu|☰ Menu|☰ Menú|☰ Menü|☰ Menu',
+'↻ Actualiser|↻ Refresh|↻ Actualizar|↻ Aktualisieren|↻ Aggiorna',
+
+'Chaque prise. Un nouveau sommet.|Every hold. A new summit.|Cada presa. Una nueva cima.|Jeder Griff. Ein neuer Gipfel.|Ogni presa. Una nuova vetta.',
+'Explorez, grimpez, progressez.|Explore, climb, improve.|Explora, escala, progresa.|Entdecken, klettern, Fortschritte machen.|Esplora, arrampica, migliora.',
+'Explorer les disciplines|Explore disciplines|Explorar disciplinas|Disziplinen entdecken|Esplora le discipline',
+'Créer mon profil|Create my profile|Crear mi perfil|Mein Profil erstellen|Crea il mio profilo',
+'Me connecter|Sign in|Iniciar sesión|Anmelden|Accedi',
+'Créez votre profil de grimpeur|Create your climbing profile|Crea tu perfil de escalador|Erstelle dein Kletterprofil|Crea il tuo profilo di arrampicata',
+'Retrouvez vos certifications, vos blasons, vos séances et votre progression dans un seul espace.|Find your certifications, badges, training and progress in one place.|Encuentra tus certificaciones, insignias, entrenamientos y progreso en un solo lugar.|Alle Zertifizierungen, Abzeichen, Trainings und Fortschritte an einem Ort.|Trova certificazioni, distintivi, allenamenti e progressi in un unico spazio.',
+'Cinq univers. Une même passion.|Five worlds. One passion.|Cinco mundos. Una pasión.|Fünf Welten. Eine Leidenschaft.|Cinque mondi. Una passione.',
+'Cinq univers, une passion.|Five worlds, one passion.|Cinco mundos, una pasión.|Fünf Welten, eine Leidenschaft.|Cinque mondi, una passione.',
+'Tout explorer ↗|Explore all ↗|Explorar todo ↗|Alles entdecken ↗|Esplora tutto ↗',
+'Chaque étape compte.|Every step matters.|Cada paso cuenta.|Jeder Schritt zählt.|Ogni passo conta.',
+'Tous les blasons ↗|All badges ↗|Todas las insignias ↗|Alle Abzeichen ↗|Tutti i distintivi ↗',
+'Les derniers blocs|Latest boulders|Últimos bloques|Neueste Boulder|Ultimi blocchi',
+'Tous les blocs ↗|All boulders ↗|Todos los bloques ↗|Alle Boulder ↗|Tutti i blocchi ↗',
+'Types de certification|Certification types|Tipos de certificación|Zertifizierungsarten|Tipi di certificazione',
+'Cartes NFC|NFC cards|Tarjetas NFC|NFC-Karten|Carte NFC',
+'PASSEPORT NUMÉRIQUE EAH|EAH DIGITAL PASSPORT|PASAPORTE DIGITAL EAH|EAH DIGITALER PASS|PASSAPORTO DIGITALE EAH',
+
+'Bloc|Bouldering|Bloque|Bouldern|Boulder',
+'Voie|Route climbing|Escalada de vías|Seilklettern|Arrampicata su corda',
+'Vitesse|Speed climbing|Velocidad|Speedklettern|Velocità',
+'Outdoor|Outdoor|Aire libre|Outdoor|Outdoor',
+'Club|Club|Club|Verein|Club',
+'bloc|Bouldering|Bloque|Bouldern|Boulder',
+'voie|Route climbing|Vía|Seilklettern|Via',
+'vitesse|Speed|Velocidad|Speed|Velocità',
+'outdoor|Outdoor|Aire libre|Outdoor|Outdoor',
+'club|Club|Club|Verein|Club',
+'Des mouvements courts et intenses.|Short and intense movements.|Movimientos cortos e intensos.|Kurze und intensive Bewegungen.|Movimenti brevi e intensi.',
+'Technique, endurance et maîtrise.|Technique, endurance and control.|Técnica, resistencia y control.|Technik, Ausdauer und Kontrolle.|Tecnica, resistenza e controllo.',
+'Précision et rapidité.|Precision and speed.|Precisión y rapidez.|Präzision und Schnelligkeit.|Precisione e velocità.',
+'Escalade en milieu naturel.|Climbing in nature.|Escalada en la naturaleza.|Klettern in der Natur.|Arrampicata nella natura.',
+'Apprendre et progresser ensemble.|Learn and improve together.|Aprender y progresar juntos.|Gemeinsam lernen und Fortschritte machen.|Imparare e migliorare insieme.',
+'Sept niveaux de progression.|Seven progression levels.|Siete niveles de progresión.|Sieben Fortschrittsstufen.|Sette livelli di progressione.',
+'Les performances et les techniques de la communauté.|Community performances and techniques.|Rendimiento y técnicas de la comunidad.|Leistungen und Techniken der Gemeinschaft.|Prestazioni e tecniche della comunità.',
+'La vie de la communauté.|Community life.|La vida de la comunidad.|Das Gemeinschaftsleben.|La vita della comunità.',
+'Votre passeport numérique.|Your digital passport.|Tu pasaporte digital.|Dein digitaler Pass.|Il tuo passaporto digitale.',
+'Découvrez les blocs par couleur et cotation.|Discover boulders by colour and grade.|Descubre bloques por color y grado.|Boulder nach Farbe und Schwierigkeit entdecken.|Scopri i blocchi per colore e grado.',
+
+'Blanc|White|Blanco|Weiß|Bianco',
+'Orange|Orange|Naranja|Orange|Arancione',
+'Vert|Green|Verde|Grün|Verde',
+'Bleu|Blue|Azul|Blau|Blu',
+'Rouge|Red|Rojo|Rot|Rosso',
+'Noir|Black|Negro|Schwarz|Nero',
+'Violet|Purple|Violeta|Violett|Viola',
+'Niveau 1|Level 1|Nivel 1|Stufe 1|Livello 1',
+'Niveau 2|Level 2|Nivel 2|Stufe 2|Livello 2',
+'Niveau 3|Level 3|Nivel 3|Stufe 3|Livello 3',
+'Niveau 4|Level 4|Nivel 4|Stufe 4|Livello 4',
+'Niveau 5|Level 5|Nivel 5|Stufe 5|Livello 5',
+'Niveau 6|Level 6|Nivel 6|Stufe 6|Livello 6',
+'Niveau 7|Level 7|Nivel 7|Stufe 7|Livello 7',
+
+'Description|Description|Descripción|Beschreibung|Descrizione',
+'Agrandir la photo|Enlarge photo|Ampliar foto|Foto vergrößern|Ingrandisci foto',
+'Réduire la photo|Reduce photo|Reducir foto|Foto verkleinern|Riduci foto',
+'Découvrir ↗|Discover ↗|Descubrir ↗|Entdecken ↗|Scopri ↗',
+'Rechercher|Search|Buscar|Suchen|Cerca',
+'Toutes|All|Todas|Alle|Tutte',
+'Couleur|Colour|Color|Farbe|Colore',
+'Couleur du blason|Badge colour|Color de insignia|Abzeichenfarbe|Colore del distintivo',
+'Cotation|Grade|Grado|Schwierigkeit|Grado',
+'Salle|Climbing gym|Rocódromo|Kletterhalle|Palestra',
+'Ouvreur|Route setter|Equipador|Routenbauer|Tracciatore',
+'Couleur des prises|Hold colour|Color de las presas|Grifffarbe|Colore delle prese',
+'Date|Date|Fecha|Datum|Data',
+'Discipline|Discipline|Disciplina|Disziplin|Disciplina',
+'Vidéo|Video|Vídeo|Video|Video',
+'Voir la vidéo|Watch video|Ver vídeo|Video ansehen|Guarda il video',
+'Voir la vidéo ▶|Watch video ▶|Ver vídeo ▶|Video ansehen ▶|Guarda il video ▶',
+'Ouvrir la vidéo ↗|Open video ↗|Abrir vídeo ↗|Video öffnen ↗|Apri video ↗',
+'Vidéo de présentation|Introduction video|Vídeo de presentación|Vorstellungsvideo|Video di presentazione',
+'Fermer ✕|Close ✕|Cerrar ✕|Schließen ✕|Chiudi ✕',
+'Demander des informations|Request information|Solicitar información|Informationen anfragen|Richiedi informazioni',
+
+'Critères de réussite — Bloc|Success criteria — Bouldering|Criterios de éxito — Bloque|Erfolgskriterien — Bouldern|Criteri di riuscita — Boulder',
+'Critères de réussite — Voie|Success criteria — Routes|Criterios de éxito — Vía|Erfolgskriterien — Seilklettern|Criteri di riuscita — Via',
+'Au moins une performance bloc certifiée dans la plage.|At least one certified bouldering performance in this grade range.|Al menos un bloque certificado en este rango.|Mindestens eine zertifizierte Boulderleistung in diesem Gradbereich.|Almeno una prestazione boulder certificata in questo intervallo.',
+'Au moins une performance voie certifiée dans la plage.|At least one certified route performance in this grade range.|Al menos una vía certificada en este rango.|Mindestens eine zertifizierte Seilkletterleistung in diesem Gradbereich.|Almeno una via certificata in questo intervallo.',
+'Performance bloc certifiée.|Certified bouldering performance.|Bloque certificado.|Zertifizierte Boulderleistung.|Prestazione boulder certificata.',
+'Performance voie certifiée.|Certified route performance.|Vía certificada.|Zertifizierte Kletterleistung.|Prestazione su via certificata.',
+'Départ conforme aux positions imposées|Correct starting position|Posición inicial correcta|Korrekte Startposition|Posizione di partenza corretta',
+'Enchaînement sans chute ni retour au sol|Completion without falling or touching the ground|Encadenamiento sin caída ni regreso al suelo|Durchstieg ohne Sturz oder Bodenkontakt|Chiusura senza cadute o ritorno a terra',
+'Respect des prises et limites du bloc|Respect designated holds and boundaries|Respetar las presas y límites del bloque|Vorgegebene Griffe und Grenzen einhalten|Rispettare prese e limiti del blocco',
+'Arrivée conforme et stabilisée|Correct and controlled finish|Final correcto y estabilizado|Kontrollierter Abschluss|Arrivo corretto e stabilizzato',
+'Départ et itinéraire conformes|Correct start and route|Inicio e itinerario correctos|Korrekter Start und Routenverlauf|Partenza e itinerario corretti',
+'Enchaînement sans chute ni aide|Completion without falls or assistance|Encadenamiento sin caídas ni ayuda|Durchstieg ohne Sturz oder Hilfe|Chiusura senza cadute o aiuto',
+'Assurage conforme au mode annoncé|Belaying consistent with the declared climbing mode|Aseguramiento conforme a la modalidad anunciada|Sicherung entsprechend der angegebenen Begehungsart|Assicurazione conforme alla modalità dichiarata',
+'Fin de voie atteinte conformément aux règles|Route completed according to the rules|Vía completada según las reglas|Route regelkonform abgeschlossen|Via completata secondo le regole',
+'Faire certifier une performance|Certify a performance|Certificar un rendimiento|Eine Leistung zertifizieren|Certificare una prestazione',
+'Accéder à mon profil|Access my profile|Acceder a mi perfil|Mein Profil öffnen|Accedi al mio profilo',
+'Performances certifiées|Certified performances|Rendimientos certificados|Zertifizierte Leistungen|Prestazioni certificate',
+'Aucune certification publiée.|No published certification.|No hay certificaciones publicadas.|Keine veröffentlichten Zertifizierungen.|Nessuna certificazione pubblicata.',
+
+'Prénom|First name|Nombre|Vorname|Nome',
+'Nom|Last name|Apellido|Nachname|Cognome',
+'Prénom, nom ou identifiant|First name, last name or ID|Nombre, apellido o identificador|Vorname, Nachname oder Kennung|Nome, cognome o identificativo',
+'Adresse e-mail|Email address|Correo electrónico|E-Mail-Adresse|Indirizzo e-mail',
+'Mot de passe|Password|Contraseña|Passwort|Password',
+'Connexion|Sign in|Iniciar sesión|Anmelden|Accedi',
+'Connexion à mon espace|Sign in to my account|Acceder a mi cuenta|Bei meinem Konto anmelden|Accedi al mio account',
+'Déconnexion|Sign out|Cerrar sesión|Abmelden|Esci',
+'Mot de passe oublié|Forgot password|Olvidé mi contraseña|Passwort vergessen|Password dimenticata',
+'Présentation|About me|Presentación|Vorstellung|Presentazione',
+'Activer ma carte NFC|Activate my NFC card|Activar mi tarjeta NFC|Meine NFC-Karte aktivieren|Attiva la mia carta NFC',
+'Activer ma carte|Activate my card|Activar mi tarjeta|Meine Karte aktivieren|Attiva la mia carta',
+'Recevoir mon code|Receive my code|Recibir mi código|Meinen Code erhalten|Ricevi il mio codice',
+'Code reçu par e-mail|Code received by email|Código recibido por correo|Per E-Mail erhaltener Code|Codice ricevuto via e-mail',
+'Code d’activation reçu|Activation code received|Código de activación recibido|Aktivierungscode erhalten|Codice di attivazione ricevuto',
+'Code de récupération reçu|Recovery code received|Código de recuperación recibido|Wiederherstellungscode erhalten|Codice di recupero ricevuto',
+'Nouveau mot de passe|New password|Nueva contraseña|Neues Passwort|Nuova password',
+'Finaliser mon activation|Complete activation|Completar activación|Aktivierung abschließen|Completa attivazione',
+'Réinitialiser mon mot de passe|Reset my password|Restablecer mi contraseña|Passwort zurücksetzen|Reimposta password',
+'Demander la récupération|Request recovery|Solicitar recuperación|Wiederherstellung anfordern|Richiedi recupero',
+'Envoyer ma demande|Send my request|Enviar mi solicitud|Anfrage senden|Invia richiesta',
+'Je confirme avoir 18 ans ou plus.|I confirm I am at least 18 years old.|Confirmo que tengo 18 años o más.|Ich bestätige, dass ich mindestens 18 Jahre alt bin.|Confermo di avere almeno 18 anni.',
+'J’accepte la création de mon profil.|I agree to the creation of my profile.|Acepto la creación de mi perfil.|Ich stimme der Erstellung meines Profils zu.|Accetto la creazione del mio profilo.',
+'Je comprends que le paiement est simulé.|I understand that payment is simulated.|Entiendo que el pago es simulado.|Ich verstehe, dass die Zahlung simuliert wird.|Comprendo che il pagamento è simulato.',
+'Simulation uniquement. Aucun paiement encaissé.|Simulation only. No payment collected.|Solo simulación. No se cobra ningún pago.|Nur Simulation. Keine Zahlung.|Solo simulazione. Nessun pagamento riscosso.',
+'Rendre mon profil public.|Make my profile public.|Hacer público mi perfil.|Mein Profil veröffentlichen.|Rendi pubblico il mio profilo.',
+'Rendre mon profil public|Make my profile public|Hacer público mi perfil|Mein Profil veröffentlichen|Rendi pubblico il mio profilo',
+
+'Tableau de bord|Dashboard|Panel de control|Übersicht|Dashboard',
+'Historiques|History|Historial|Verlauf|Cronologia',
+'Mon compte|My account|Mi cuenta|Mein Konto|Il mio account',
+'Mes séances|My training sessions|Mis sesiones|Meine Trainingseinheiten|I miei allenamenti',
+'Informations du coach|Coach information|Información del entrenador|Trainerinformationen|Informazioni del coach',
+'Mes certifications|My certifications|Mis certificaciones|Meine Zertifizierungen|Le mie certificazioni',
+'Nouvelle certification|New certification|Nueva certificación|Neue Zertifizierung|Nuova certificazione',
+'Mes demandes|My requests|Mis solicitudes|Meine Anfragen|Le mie richieste',
+'Nom du bloc ou de la voie|Boulder or route name|Nombre del bloque o vía|Name des Boulders oder der Route|Nome del blocco o della via',
+'Mode de réussite|Ascent style|Estilo de encadenamiento|Begehungsstil|Stile di salita',
+'Nombre d’essais|Number of attempts|Número de intentos|Anzahl der Versuche|Numero di tentativi',
+'Lien vidéo HTTPS|HTTPS video link|Enlace de vídeo HTTPS|HTTPS-Videolink|Link video HTTPS',
+'À vue|Onsight|A vista|Onsight|A vista',
+'Flash|Flash|Flash|Flash|Flash',
+'Après travail|Redpoint|Ensayado|Rotpunkt|Dopo lavoro',
+'Commentaire|Comment|Comentario|Kommentar|Commento',
+'Mon commentaire|My comment|Mi comentario|Mein Kommentar|Il mio commento',
+'Résultat|Result|Resultado|Ergebnis|Risultato',
+'Choisir|Choose|Elegir|Auswählen|Scegli',
+'✓ Réussi|✓ Successful|✓ Superado|✓ Geschafft|✓ Riuscito',
+'✕ Non réussi|✕ Not completed|✕ No superado|✕ Nicht geschafft|✕ Non riuscito',
+'Terminer et archiver|Complete and archive|Finalizar y archivar|Abschließen und archivieren|Termina e archivia',
+'Marquer comme lu|Mark as read|Marcar como leído|Als gelesen markieren|Segna come letto',
+'Archiver|Archive|Archivar|Archivieren|Archivia',
+'Enregistrer|Save|Guardar|Speichern|Salva',
+'Valider|Confirm|Validar|Bestätigen|Conferma',
+'Envoyer ma certification|Submit my certification|Enviar mi certificación|Zertifizierung einreichen|Invia certificazione',
+'Historique des séances et informations|Training and information history|Historial de sesiones e información|Trainings- und Informationsverlauf|Cronologia allenamenti e informazioni',
+'Historique des certifications|Certification history|Historial de certificaciones|Zertifizierungsverlauf|Cronologia certificazioni',
+
+'Accès coach|Coach access|Acceso entrenador|Trainerzugang|Accesso coach',
+'Accès coach NFC|NFC coach access|Acceso NFC entrenador|NFC-Trainerzugang|Accesso NFC coach',
+'Espace coach|Coach area|Área del entrenador|Trainerbereich|Area coach',
+'Grimpeurs|Climbers|Escaladores|Kletterer|Arrampicatori',
+'Demandes de compte|Account requests|Solicitudes de cuenta|Kontoanfragen|Richieste account',
+'Certifications à valider|Certifications to review|Certificaciones por validar|Zu prüfende Zertifizierungen|Certificazioni da convalidare',
+'Attribuer un blason|Award a badge|Otorgar una insignia|Abzeichen vergeben|Assegna un distintivo',
+'Attribuer|Award|Otorgar|Vergeben|Assegna',
+'Grimpeur|Climber|Escalador|Kletterer|Arrampicatore',
+'Type|Type|Tipo|Typ|Tipo',
+'Séance|Training session|Sesión|Trainingseinheit|Allenamento',
+'Séances|Training sessions|Sesiones|Trainingseinheiten|Allenamenti',
+'Information|Information|Información|Information|Informazione',
+'Titre|Title|Título|Titel|Titolo',
+'Transmettre|Send|Enviar|Senden|Invia',
+'Comptes|Accounts|Cuentas|Konten|Account',
+'Suivi|Monitoring|Seguimiento|Verlauf|Monitoraggio',
+'Suivi des exercices|Exercise tracking|Seguimiento de ejercicios|Übungsverfolgung|Monitoraggio esercizi',
+'Approuver|Approve|Aprobar|Genehmigen|Approva',
+'Refuser|Reject|Rechazar|Ablehnen|Rifiuta',
+'Débloquer|Unlock|Desbloquear|Entsperren|Sblocca',
+'Décision|Decision|Decisión|Entscheidung|Decisione',
+'Retour au grimpeur|Feedback to climber|Comentarios al escalador|Rückmeldung an den Kletterer|Feedback all’arrampicatore',
+'Enregistrer la décision|Save decision|Guardar decisión|Entscheidung speichern|Salva decisione',
+'Certificat EAH|EAH certificate|Certificado EAH|EAH-Zertifikat|Certificato EAH',
+'Certificat de performance|Performance certificate|Certificado de rendimiento|Leistungszertifikat|Certificato di prestazione',
+'Imprimer / PDF|Print / PDF|Imprimir / PDF|Drucken / PDF|Stampa / PDF',
+
+'Mentions légales|Legal notice|Aviso legal|Impressum|Note legali',
+'Confidentialité|Privacy|Privacidad|Datenschutz|Privacy',
+'Préférences vidéo|Video preferences|Preferencias de vídeo|Videoeinstellungen|Preferenze video',
+'Contact|Contact|Contacto|Kontakt|Contatto',
+'Autoriser|Allow|Permitir|Erlauben|Consenti',
+'Autoriser et lire la vidéo|Allow and watch video|Permitir y ver vídeo|Erlauben und Video ansehen|Consenti e guarda il video',
+'Ce lecteur externe peut utiliser des traceurs.|This external player may use trackers.|Este reproductor externo puede utilizar rastreadores.|Dieser externe Player kann Tracker verwenden.|Questo lettore esterno può utilizzare tracker.',
+'Aucun contenu publié.|No content published.|No hay contenido publicado.|Keine Inhalte veröffentlicht.|Nessun contenuto pubblicato.',
+'Aucun profil correspondant.|No matching profile.|No hay perfiles coincidentes.|Kein passendes Profil.|Nessun profilo corrispondente.',
+'Aucune séance active.|No active training session.|No hay sesiones activas.|Keine aktive Trainingseinheit.|Nessun allenamento attivo.',
+'Aucune information active.|No active information.|No hay información activa.|Keine aktiven Informationen.|Nessuna informazione attiva.',
+'Aucune certification active.|No active certification.|No hay certificaciones activas.|Keine aktive Zertifizierung.|Nessuna certificazione attiva.',
+'En cours…|In progress…|En curso…|Wird bearbeitet…|In corso…',
+'Réessayer|Try again|Reintentar|Erneut versuchen|Riprova',
+'Recherche terminée.|Search completed.|Búsqueda completada.|Suche abgeschlossen.|Ricerca completata.'
+
+];
+
+/* ======================================================
+   MOTEUR DE TRADUCTION
+====================================================== */
+
+const EAH_dictionaries={
+
+  en:new Map(),
+
+  es:new Map(),
+
+  de:new Map(),
+
+  it:new Map()
+
+};
+
+function EAH_cleanText(value){
+
+  return String(value??'')
+
+    .replace(/\s+/g,' ')
+
+    .trim();
+
+}
+
+EAH_WORDS.forEach(line=>{
+
+  const [fr,en,es,de,it]=line.split('|');
+
+  const key=EAH_cleanText(fr);
+
+  const values={en,es,de,it};
+
+  Object.keys(values).forEach(lang=>{
+
+    if(values[lang]){
+
+      EAH_dictionaries[lang].set(
+        key,values[lang]
+      );
+
+    }
+
+  });
+
+});
+
+const EAH_originalTexts=new WeakMap();
+
+const EAH_remoteTranslations={};
+
+const EAH_translationRequests=new Map();
+
+let EAH_translationFrame=0;
+
+function EAH_translatePage(){
+
+  const walker=document.createTreeWalker(
+
+    document.body,
+
+    NodeFilter.SHOW_TEXT
+
+  );
+
+  let node;
+
+  const local=EAH_dictionaries[EAH_language];
+
+  const remote=
+    EAH_remoteTranslations[EAH_language]||new Map();
+
+  while(node=walker.nextNode()){
+
+    const parent=node.parentElement;
+
+    if(!parent)continue;
+
+    if(parent.closest(
+
+      'script,style,textarea,#eahLanguage,'+
+      '[contenteditable=true]'
+
+    ))continue;
+
+    const current=node.nodeValue;
+
+    if(!current.trim())continue;
+
+    let saved=EAH_originalTexts.get(node);
+
+    if(!saved || current!==saved.output){
+
+      saved={
+
+        original:current,
+
+        output:current
+
+      };
+
+      EAH_originalTexts.set(node,saved);
+
+    }
+
+    const source=saved.original;
+
+    const key=EAH_cleanText(source);
+
+    let translated=key;
+
+    if(EAH_language!=='fr'){
+
+      translated=
+
+        local?.get(key)||
+
+        (
+          isPublicPage()
+            ? remote.get(key)
+            : ''
+        )||
+
+        key;
+
+      // Les dates des synchronisations restent exactes.
+
+      if(key.startsWith('● Google Sheets connecté')){
+
+        const time=key.split('·').pop().trim();
+
+        const messages={
+
+          en:'● Google Sheets connected',
+
+          es:'● Google Sheets conectado',
+
+          de:'● Google Sheets verbunden',
+
+          it:'● Google Sheets connesso'
+
+        };
+
+        translated=
+
+          messages[EAH_language]+' · '+time;
+
+      }
+
+    }
+
+    const leading=source.match(/^\s*/)[0];
+
+    const trailing=source.match(/\s*$/)[0];
+
+    const next=EAH_language==='fr'
+
+      ? source
+
+      : leading+translated+trailing;
+
+    saved.output=next;
+
+    if(node.nodeValue!==next){
+
+      node.nodeValue=next;
+
+    }
+
+  }
+
+}
+
+function EAH_scheduleTranslation(){
+
+  if(EAH_translationFrame)return;
+
+  EAH_translationFrame=requestAnimationFrame(()=>{
+
+    EAH_translationFrame=0;
+
+    EAH_translatePage();
+
+  });
+
+}
+
+/* ======================================================
+   TRADUCTIONS DES CONTENUS GOOGLE SHEETS
+   Utilisation de l'ancienne API si disponible.
+====================================================== */
+
+async function EAH_loadTranslations(lang){
+
+  if(lang==='fr')return;
+
+  const key=lang+':'+(catalog.revision||'0');
+
+  if(EAH_translationRequests.has(key))return;
+
+  EAH_translationRequests.set(key,true);
+
+  if(!EAH_remoteTranslations[lang]){
+
+    EAH_remoteTranslations[lang]=new Map();
+
+  }
+
+  try{
+
+    const result=await get({
+
+      action:'translations',
+
+      lang
+
+    },12000);
+
+    Object.entries(result.entries||{})
+
+      .forEach(([source,translated])=>{
+
+        if(typeof translated==='string'){
+
+          EAH_remoteTranslations[lang].set(
+
+            EAH_cleanText(source),
+
+            translated
+
+          );
+
+        }
+
+      });
+
+  }catch(e){
+
+    // Le dictionnaire local continue a fonctionner
+    // meme si la route translations n'existe plus.
+
+    console.info(
+
+      'EAH : traductions distantes indisponibles.'
+
+    );
+
+    EAH_translationRequests.delete(key);
+
+  }
+
+  if(EAH_language===lang){
+
+    EAH_scheduleTranslation();
+
+  }
+
+}
+
+/* ======================================================
+   CHANGEMENT DE LANGUE
+====================================================== */
+
+EAH_languageSelect.addEventListener('change',()=>{
+
+  EAH_language=EAH_languageSelect.value;
+
+  document.documentElement.lang=EAH_language;
+
+  try{
+
+    localStorage.setItem(
+
+      'eah-climbing-language',
+
+      EAH_language
+
+    );
+
+  }catch(e){}
+
+  EAH_scheduleTranslation();
+
+  if(EAH_language!=='fr'){
+
+    EAH_loadTranslations(EAH_language);
+
+  }
+
+});
+
+// Traduit aussi les nouvelles fiches et les nouveaux
+// contenus affiches apres une synchronisation.
+
+const EAH_translationObserver=new MutationObserver(()=>{
+
+  if(EAH_language!=='fr'){
+
+    EAH_scheduleTranslation();
+
+  }
+
+});
+
+EAH_translationObserver.observe(document.body,{
+
+  subtree:true,
+
+  childList:true,
+
+  characterData:true
+
+});
+
+/* ======================================================
+   DEMARRAGE RAPIDE DU SITE
+====================================================== */
+
+function start(){
+
+  // Affichage des derniers contenus publics memorises.
+
+  EAH_restoreCatalog();
+
+  // Le site s'affiche sans attendre Apps Script.
+
+  render().catch(handleError);
+
+  // Actualisation immediate des donnees.
+
+  sync().catch(handleError);
+
+  if(EAH_language!=='fr'){
+
+    EAH_loadTranslations(EAH_language);
+
+  }
+
+  EAH_scheduleTranslation();
+
+}
+
+/* ======================================================
+   ACTUALISATION AUTOMATIQUE
+====================================================== */
 
 setInterval(()=>{
 
   if(
+
     !document.hidden &&
+
     isPublicPage() &&
+
+    !syncing &&
+
     !modal.open
+
   ){
 
     sync().catch(handleError);
 
   }
 
-},45000);
+},20000);
+
+// Synchronisation quand l'utilisateur revient sur le site.
 
 document.addEventListener('visibilitychange',()=>{
 
   if(
+
     !document.hidden &&
-    isPublicPage() &&
-    !modal.open
+
+    !syncing &&
+
+    !modal.open &&
+
+    isPublicPage()
+
   ){
 
     sync().catch(handleError);
+
+  }
+
+});
+
+// Actualisation lors du retour de la connexion internet.
+
+window.addEventListener('online',()=>{
+
+  if(isPublicPage()&&!modal.open){
+
+    sync(true).catch(handleError);
 
   }
 
