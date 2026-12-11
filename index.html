@@ -1,14 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#122019">
+<meta name="theme-color" content="#111f19">
 
 <title>EAH CLIMBING — Chaque prise. Un nouveau sommet.</title>
 
-<meta name="description" content="EAH Climbing : passeport numérique, escalade, blasons, certifications, blocs et suivi sportif.">
+<meta name="description" content="EAH Climbing, le passeport numérique de l'escalade. Blasons, certifications, blocs, vidéos et suivi sportif.">
 
 <style>
 :root{
@@ -33,7 +32,6 @@ body{
   line-height:1.55;
 }
 button,input,select,textarea{font:inherit}
-button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 button,a{touch-action:manipulation}
 a{color:inherit;text-decoration:none}
 button{cursor:pointer}
@@ -44,7 +42,7 @@ header{
   position:sticky;
   top:0;
   z-index:20;
-  background:#111f19f7;
+  background:#111f19;
   border-bottom:1px solid var(--line);
 }
 
@@ -55,7 +53,7 @@ header{
   padding:15px 3%;
   display:flex;
   align-items:center;
-  gap:24px;
+  gap:20px;
   justify-content:space-between;
 }
 
@@ -65,7 +63,6 @@ header{
   gap:13px;
   flex-shrink:0;
 }
-
 .brand svg{width:44px;color:var(--gold)}
 .brand strong{
   display:block;
@@ -73,7 +70,6 @@ header{
   letter-spacing:5px;
   line-height:1;
 }
-
 .brand small{
   display:block;
   color:var(--gold);
@@ -82,11 +78,15 @@ header{
   margin-top:5px;
 }
 
-nav{display:flex;align-items:center;gap:17px}
+nav{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
 nav a{
   color:var(--muted);
   font-size:14px;
-  padding:20px 0;
+  padding:18px 0;
   white-space:nowrap;
 }
 nav a.active{color:var(--gold)}
@@ -111,14 +111,18 @@ nav a:hover{color:var(--white)}
   background:var(--panel2);
   border-color:var(--line);
 }
-.btn.small{font-size:13px;padding:8px 13px;min-height:36px}
+.btn.small{
+  font-size:13px;
+  padding:8px 13px;
+  min-height:36px;
+}
 .btn:disabled{opacity:.5;cursor:wait}
 #menu{display:none}
 
 main{
   width:min(94%,1500px);
-  margin:0 auto;
-  min-height:70vh;
+  margin:auto;
+  min-height:72vh;
   padding-bottom:60px;
 }
 
@@ -141,16 +145,19 @@ main{
   margin-bottom:28px;
   min-height:320px;
 }
-
 .hero-copy{padding:clamp(28px,5vw,75px)}
 .hero h1{
-  font-size:clamp(38px,5vw,80px);
+  font-size:clamp(38px,5vw,76px);
   letter-spacing:-2px;
   line-height:1.04;
   margin:18px 0;
 }
 .hero p{font-size:18px;color:var(--muted)}
-.hero .media{height:100%;min-height:280px;border-radius:0}
+.hero .media{
+  height:100%;
+  min-height:280px;
+  border-radius:0;
+}
 
 .eyebrow{
   font-size:11px;
@@ -161,12 +168,21 @@ main{
 }
 h2{font-size:clamp(23px,3vw,34px);line-height:1.2}
 h3{font-size:21px;line-height:1.25;margin:5px 0 12px}
-p{margin:8px 0 17px;color:var(--muted)}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+p{
+  margin:8px 0 17px;
+  color:var(--muted);
+  overflow-wrap:anywhere;
+}
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:22px;
+}
 
 .grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));
   gap:18px;
   margin:20px 0 35px;
 }
@@ -181,18 +197,19 @@ p{margin:8px 0 17px;color:var(--muted)}
 }
 .tile{min-width:0}
 .tile-body{padding:20px}
-.tile-body p{overflow-wrap:anywhere}
-.panel{padding:clamp(20px,3vw,35px);margin:18px 0}
+.panel{
+  padding:clamp(20px,3vw,35px);
+  margin:18px 0;
+}
 .result{padding:18px;margin:12px 0}
-.result p:last-child{margin-bottom:0}
+
 .media{
   width:100%;
-  height:220px;
+  height:230px;
   position:relative;
   overflow:hidden;
-  background:linear-gradient(145deg,#2c4737,#1b3127);
+  background:#203a2e;
 }
-
 .media img,.media svg{
   position:absolute;
   width:100%;
@@ -201,22 +218,28 @@ p{margin:8px 0 17px;color:var(--muted)}
   object-fit:cover;
 }
 .media.contain{
-  height:260px;
+  height:280px;
   background:#16271f;
 }
 .media.contain img{
   object-fit:contain;
   padding:12px;
 }
-.media .visual{
+.media .visual{opacity:.65}
+.image-button{
+  display:block;
   width:100%;
-  height:100%;
-  opacity:.65;
+  padding:0;
+  border:0;
+  background:none;
 }
-.media img[hidden]{display:none}
-.tile .media{cursor:pointer}
 .link{color:var(--gold);font-weight:bold}
-.price{font-size:25px;font-weight:bold;color:var(--gold)}
+.price{
+  font-size:25px;
+  font-weight:bold;
+  color:var(--gold);
+  margin:10px 0;
+}
 .tag{
   display:inline-flex;
   align-items:center;
@@ -228,9 +251,13 @@ p{margin:8px 0 17px;color:var(--muted)}
   margin:3px 4px 3px 0;
 }
 .dot{
-  width:12px;height:12px;border-radius:50%;
+  width:12px;
+  height:12px;
+  border-radius:50%;
   display:inline-block;
+  border:1px solid #ffffff44;
 }
+
 .stats{
   display:grid;
   grid-template-columns:repeat(4,1fr);
@@ -244,8 +271,13 @@ p{margin:8px 0 17px;color:var(--muted)}
   background:var(--panel);
   text-align:center;
 }
-.stat strong{display:block;font-size:35px;color:var(--gold)}
+.stat strong{
+  display:block;
+  font-size:35px;
+  color:var(--gold);
+}
 .stat small{color:var(--muted)}
+
 .section-title{
   display:flex;
   align-items:center;
@@ -253,6 +285,7 @@ p{margin:8px 0 17px;color:var(--muted)}
   gap:15px;
   margin-top:34px;
 }
+
 .details{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -265,8 +298,12 @@ p{margin:8px 0 17px;color:var(--muted)}
   border-radius:10px;
   padding:12px;
   overflow-wrap:anywhere;
+  white-space:pre-line;
 }
-.detail small{display:block;color:var(--muted)}
+.detail small{
+  display:block;
+  color:var(--muted);
+}
 
 form{margin:15px 0}
 .fields{
@@ -293,7 +330,9 @@ input,select,textarea{
   border-radius:9px;
   outline:none;
 }
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--gold);
+}
 textarea{min-height:100px;resize:vertical}
 .wide{grid-column:1/-1}
 .check{
@@ -303,10 +342,22 @@ textarea{min-height:100px;resize:vertical}
   font-size:14px;
   margin:10px 0;
 }
-.check input{width:18px;height:18px;flex-shrink:0}
+.check input{
+  width:18px;
+  height:18px;
+  flex-shrink:0;
+}
 .form-card{max-width:780px;margin:20px auto}
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
-.tabs .selected{border-color:var(--gold);color:var(--gold)}
+.tabs{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:15px 0;
+}
+.tabs .selected{
+  border-color:var(--gold);
+  color:var(--gold);
+}
 .notice{
   border:1px solid var(--line);
   padding:15px;
@@ -314,7 +365,11 @@ textarea{min-height:100px;resize:vertical}
   color:var(--muted);
   margin:15px 0;
 }
-.status{margin-top:12px;color:var(--green);font-size:14px}
+.status{
+  margin-top:12px;
+  color:var(--green);
+  font-size:14px;
+}
 .bad{color:var(--red)}
 .good{color:var(--green)}
 .section-session{border-left:4px solid #78bf96}
@@ -351,10 +406,11 @@ dialog::backdrop{background:#000c}
 }
 .modal-image{
   width:100%;
-  max-height:72vh;
+  max-height:75vh;
   object-fit:contain;
   margin:auto;
 }
+
 .empty{
   text-align:center;
   color:var(--muted);
@@ -362,32 +418,36 @@ dialog::backdrop{background:#000c}
   border:1px dashed var(--line);
   border-radius:12px;
 }
+.loading{
+  padding:35px 20px;
+  text-align:center;
+  color:var(--muted);
+}
 footer{
   border-top:1px solid var(--line);
   padding:30px 3%;
   text-align:center;
   color:var(--muted);
 }
-footer a,footer button{margin:8px}
+footer a,footer button{
+  display:inline-block;
+  margin:8px;
+}
 footer small{display:block;margin-top:20px}
 .footer-button{
   background:none;
   color:var(--muted);
   border:0;
 }
-.loading{
-  padding:50px 20px;
-  text-align:center;
-  color:var(--muted);
-}
 
-@media(max-width:1250px){
+@media(max-width:1400px){
   #menu{display:inline-flex}
   nav{
     display:none;
     position:absolute;
     top:100%;
-    left:0;right:0;
+    left:0;
+    right:0;
     background:#15291f;
     border-bottom:1px solid var(--line);
     padding:15px 4%;
@@ -401,6 +461,7 @@ footer small{display:block;margin-top:20px}
   nav a{padding:12px}
   .grid.five{grid-template-columns:repeat(3,1fr)}
 }
+
 @media(max-width:760px){
   .header-inner{gap:10px;min-height:76px}
   .brand strong{font-size:28px}
@@ -412,21 +473,30 @@ footer small{display:block;margin-top:20px}
   .hero .media{height:230px;min-height:0}
   .hero-copy{padding:28px}
   .hero h1{font-size:40px}
-  .grid.five,.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid.five,.grid.four{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
   .tile-body{padding:15px}
-  .media{height:180px}
-  .media.contain{height:200px}
+  .media{height:190px}
+  .media.contain{height:220px}
   .stats{grid-template-columns:repeat(2,1fr)}
-  .fields{grid-template-columns:1fr}
-  .details{grid-template-columns:1fr}
+  .fields,.details{grid-template-columns:1fr}
+  .section-title{align-items:flex-start}
+  dialog{padding:16px}
 }
 @media(max-width:420px){
   .grid.five,.grid.four{grid-template-columns:1fr}
-  .toolbar{gap:7px}
 }
 @media print{
   body>*:not(dialog){display:none!important}
-  dialog{position:static;width:100%;color:#111;background:white;border:0}
+  dialog{
+    position:static;
+    width:100%;
+    max-height:none;
+    color:#111;
+    background:white;
+    border:0;
+  }
   dialog button{display:none}
   dialog p{color:#333}
 }
@@ -437,46 +507,93 @@ footer small{display:block;margin-top:20px}
 
 <header>
   <div class="header-inner">
-    <a class="brand" href="#accueil" aria-label="EAH Climbing accueil">
-      <svg viewBox="0 0 70 60" fill="none" stroke="currentColor" stroke-width="3">
+
+    <a class="brand" href="#accueil">
+      <svg viewBox="0 0 70 60" fill="none"
+        stroke="currentColor" stroke-width="3">
         <path d="M3 52L24 15L38 38L49 22L67 52Z"/>
         <path d="M24 15L29 32L35 25"/>
       </svg>
-      <span><strong>EAH</strong><small>CLIMBING</small></span>
+      <span>
+        <strong>EAH</strong>
+        <small>CLIMBING</small>
+      </span>
     </a>
 
-    <button id="menu" class="btn secondary" aria-expanded="false">☰ Menu</button>
+    <button id="menu" class="btn secondary"
+      aria-expanded="false">☰ Menu</button>
 
-    <nav id="nav" aria-label="Navigation principale"></nav>
+    <nav id="nav" aria-label="Navigation principale">
+      <a href="#accueil">Accueil</a>
+      <a href="#videos">Vidéos</a>
+      <a href="#blasons">Blasons</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#population">Population</a>
+      <a href="#disciplines">Disciplines</a>
+      <a href="#blocs">Nos blocs</a>
+      <a href="#actualites">Actualités</a>
+      <a href="#boutique">Boutique</a>
+      <a href="#profil">Mon profil</a>
+    </nav>
 
-    <a id="headerProfile" class="btn secondary" href="#profil">Mon profil ↗</a>
+    <a id="headerProfile" class="btn secondary"
+      href="#profil">Mon profil ↗</a>
+
   </div>
 </header>
 
 <main>
+
   <div class="toolbar">
-    <span id="sync">Connexion à EAH Climbing…</span>
-    <button id="refresh" class="btn secondary small">↻ Actualiser</button>
+    <span id="sync">Connexion à Google Sheets…</span>
+    <button id="refresh" class="btn secondary small">
+      ↻ Actualiser
+    </button>
   </div>
 
   <div id="app">
-    <div class="loading">Chargement des contenus…</div>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">EAH / CLIMBING</div>
+        <h1>Chaque prise.<br>Un nouveau sommet.</h1>
+        <p>Explorez, grimpez, progressez.</p>
+        <div class="actions">
+          <a class="btn" href="#disciplines">
+            Explorer les disciplines
+          </a>
+          <a class="btn secondary" href="#profil">
+            Mon profil
+          </a>
+        </div>
+      </div>
+    </section>
   </div>
+
+  <noscript>
+    Activez JavaScript dans votre navigateur pour utiliser EAH Climbing.
+  </noscript>
+
 </main>
 
 <footer>
   <a href="#mentions">Mentions légales</a>
   <a href="#confidentialite">Confidentialité</a>
-  <button class="footer-button" data-act="preferences">Préférences vidéo</button>
+  <button class="footer-button" data-act="preferences">
+    Préférences vidéo
+  </button>
   <a href="#coach">Accès coach</a>
   <a id="contact" href="mailto:goin.eah@gmail.com">Contact</a>
-  <small>© EAH Climbing — Site réalisé par EAH Conformité</small>
+  <small>
+    © EAH Climbing — Site réalisé par EAH Conformité
+  </small>
 </footer>
 
 <dialog id="modal">
   <div class="modal-top">
     <span class="eyebrow">EAH / CLIMBING</span>
-    <button id="closeModal" class="btn secondary small">Fermer ✕</button>
+    <button id="closeModal" class="btn secondary small">
+      Fermer ✕
+    </button>
   </div>
   <div id="modalBody"></div>
 </dialog>
@@ -490,19 +607,29 @@ footer small{display:block;margin-top:20px}
 
 const API_URL = 'https://script.google.com/macros/s/AKfycbw7YGF6_w88jUtt7rH5R4NneL_Acp7QdNSuunPPFLeE0MIfGWS-Q9HAtMcPhhYwyuc/exec';
 
-const $ = s=>document.querySelector(s);
+const $ = s => document.querySelector(s);
 
-const esc = v=>String(v??'').replace(/[&<>"']/g,c=>({
-  '&':'&amp;','<':'&lt;','>':'&gt;',
-  '"':'&quot;',"'":'&#39;'
-}[c]));
+const esc = v => String(v ?? '').replace(
+  /[&<>"']/g,
+  c => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c])
+);
 
-const text = v=>String(v??'').trim();
-const yes = v=>/^(OUI|TRUE|1|ACTIF)$/i.test(text(v));
-const normalize = v=>text(v).normalize('NFD')
-  .replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const text = v => String(v ?? '').trim();
 
-const NAV=[
+const yes = v => /^(OUI|TRUE|1|ACTIF)$/i.test(text(v));
+
+const normalize = v => text(v)
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g,'')
+  .toLowerCase();
+
+const NAV = [
   ['accueil','Accueil'],
   ['videos','Vidéos'],
   ['blasons','Blasons'],
@@ -515,564 +642,1016 @@ const NAV=[
   ['profil','Mon profil']
 ];
 
-const DISCS=['bloc','voie','vitesse','outdoor','club'];
-const COLORS=['Blanc','Orange','Vert','Bleu','Rouge','Noir','Violet'];
-const HEX=['#f5f4ed','#e88b42','#5ba86b','#5b8fd1','#d45858','#151515','#a177c5'];
+const DISCS = ['bloc','voie','vitesse','outdoor','club'];
 
-let catalog={
-  PAGES:[],DISCIPLINES:[],BLAZONS:[],VIDEOS:[],
-  NOS_BLOCS:[],ACTUALITES:[],BOUTIQUE:[],
-  legal:{},grades:[],colors:COLORS,criteria:{}
+const COLORS = [
+  'Blanc','Orange','Vert','Bleu','Rouge','Noir','Violet'
+];
+
+const HEX = [
+  '#f5f4ed','#e88b42','#5ba86b','#5b8fd1',
+  '#d45858','#151515','#a177c5'
+];
+
+const GRADES = [
+  '3a','3b','3c','4a','4b','4c','5a','5b','5c',
+  '6a','6a+','6b','6b+','6c','6c+',
+  '7a','7a+','7b','7b+','7c','7c+',
+  '8a','8a+','8b','8b+','8c','8c+',
+  '9a','9a+','9b','9b+','9c'
+];
+
+const DEFAULT_CRITERIA = {
+  bloc:[
+    'Départ conforme aux positions imposées',
+    'Enchaînement sans chute ni retour au sol',
+    'Respect des prises et limites du bloc',
+    'Arrivée conforme et stabilisée'
+  ],
+  voie:[
+    'Départ et itinéraire conformes',
+    'Enchaînement sans chute ni aide',
+    'Assurage conforme au mode annoncé',
+    'Fin de voie atteinte conformément aux règles'
+  ]
 };
 
-let connected=false;
-let syncing=false;
-let account=null;
-let role='';
-let session='';
-let token='';
-let profileTab='dashboard';
-let coachTab='queue';
-let routeVersion=0;
-let authMode='login';
-let certRequest=crypto.randomUUID();
+const PUBLIC_TABS = [
+  'PAGES','DISCIPLINES','BLAZONS','VIDEOS',
+  'NOS_BLOCS','ACTUALITES','BOUTIQUE'
+];
 
-const app=$('#app');
-const modal=$('#modal');
-const modalBody=$('#modalBody');
+let catalog = {
+  PAGES:[],
+  DISCIPLINES:[],
+  BLAZONS:[],
+  VIDEOS:[],
+  NOS_BLOCS:[],
+  ACTUALITES:[],
+  BOUTIQUE:[],
+  grades:GRADES,
+  colors:COLORS,
+  criteria:DEFAULT_CRITERIA,
+  legal:{}
+};
 
-const mediaCache=new Map();
-const items=new Map();
+let connected = false;
+let syncing = false;
+let account = null;
+let session = '';
+let token = '';
+let role = '';
+let authMode = 'login';
+let profileTab = 'dashboard';
+let coachTab = 'queue';
+let routeVersion = 0;
+let publicSignature = '';
+let syncFailure = '';
 
-let mediaObserver=null;
-let imageQueue=new Set();
-let imageFlush=null;
+function randomId(){
+  if(window.crypto &&
+    typeof window.crypto.randomUUID === 'function'){
+    return window.crypto.randomUUID();
+  }
+
+  return Date.now().toString(36)+
+    Math.random().toString(36).slice(2);
+}
+
+let certRequest = randomId();
+
+const app = $('#app');
+const modal = $('#modal');
+const modalBody = $('#modalBody');
+
+const items = new Map();
+const publicCerts = new Map();
+const mediaCache = new Map();
+
+let pendingImages = new Set();
+let imageTimer = null;
+let imageJobs = [];
+let imageWorkers = 0;
+
+/* ======================================================
+   OUTILS
+====================================================== */
 
 function date(v){
   if(!v)return '';
-  const d=new Date(v);
+
+  const d = new Date(v);
+
   return Number.isNaN(d.getTime())
-    ? text(v):d.toLocaleDateString('fr-FR');
+    ? text(v)
+    : d.toLocaleDateString('fr-FR');
 }
 
 function safeUrl(v){
   try{
-    const u=new URL(String(v));
-    return u.protocol==='https:'&&!u.username&&!u.password
-      ?u.href:'';
-  }catch(e){return ''}
-}
+    const u = new URL(String(v));
 
-function asset(v){
-  const s=text(v);
-  return safeUrl(s)||(
-    /^(?:[\w-]+\/)*[\w.-]+\.(png|webp|jpe?g|gif|svg)$/i.test(s)
-      && !s.includes('..')?s:''
-  );
-}
+    if(u.protocol !== 'https:' ||
+       u.username || u.password){
+      return '';
+    }
 
-function driveId(v){
-  return text(v).match(/^drive:([\w-]{15,150})$/)?.[1]||'';
-}
-
-function showModal(html){
-  modalBody.innerHTML=html;
-  if(!modal.open)modal.showModal();
-  hydrateImages(modalBody);
-}
-
-$('#closeModal').onclick=()=>modal.close();
-modal.addEventListener('close',()=>{modalBody.innerHTML=''});
-
-function empty(t='Aucun contenu publié.'){
-  return `<div class="empty">${esc(t)}</div>`;
-}
-
-function button(label,act,id='',cls='secondary'){
-  return `<button type="button" class="btn ${cls}"
-    data-act="${esc(act)}" data-id="${esc(id)}">${esc(label)}</button>`;
-}
-
-function link(hash,label,cls=''){
-  return `<a class="btn ${cls}" href="${esc(hash)}">${esc(label)}</a>`;
-}
-
-function optionList(values,selected=''){
-  return values.map(v=>{
-    const a=Array.isArray(v)?v:[v,v];
-    return `<option value="${esc(a[0])}" ${String(a[0])===String(selected)?'selected':''}>
-      ${esc(a[1])}</option>`;
-  }).join('');
-}
-
-function field(label,name,type='text',value='',required=false){
-  return `<label class="field">${esc(label)}
-    <input name="${esc(name)}" type="${type}" value="${esc(value)}"
-    ${required?'required':''}
-    ${type==='password'?'minlength="12" maxlength="128"':''}>
-  </label>`;
-}
-
-function select(label,name,values,value=''){
-  return `<label class="field">${esc(label)}
-    <select name="${esc(name)}">${optionList(values,value)}</select>
-  </label>`;
-}
-
-function area(label,name,value=''){
-  return `<label class="field wide">${esc(label)}
-    <textarea name="${esc(name)}" maxlength="2000">${esc(value)}</textarea>
-  </label>`;
-}
-
-function check(label,name,checked=false,required=false){
-  return `<label class="check wide">
-    <input type="checkbox" name="${esc(name)}"
-    ${checked?'checked':''} ${required?'required':''}>
-    <span>${esc(label)}</span>
-  </label>`;
-}
-
-function form(action,fields,label='Enregistrer',id=''){
-  return `<form data-form="${esc(action)}" data-id="${esc(id)}">
-    <div class="fields">${fields}</div>
-    <button type="submit" class="btn">${esc(label)}</button>
-    <div class="status" role="status"></div>
-  </form>`;
-}
-
-function formData(f){
-  const d=Object.fromEntries(new FormData(f));
-  f.querySelectorAll('input[type=checkbox]').forEach(x=>d[x.name]=x.checked);
-  return d;
-}
-
-function colorTag(c){
-  const color=HEX[COLORS.indexOf(c)]||'#879989';
-  return `<span class="tag"><i class="dot" style="background:${color}"></i>${esc(c)}</span>`;
-}
-
-function detail(k,v){
-  return v?`<div class="detail"><small>${esc(k)}</small>${esc(v)}</div>`:'';
-}
-
-/* ======================================================
-   CONNEXION API
-====================================================== */
-
-async function fetchJSON(url,options={},timeout=35000){
-  const ctrl=new AbortController();
-  const timer=setTimeout(()=>ctrl.abort(),timeout);
-
-  try{
-    const r=await fetch(url,{
-      ...options,
-      redirect:'follow',
-      credentials:'omit',
-      signal:ctrl.signal
-    });
-
-    if(!r.ok)throw Error('Connexion HTTP '+r.status);
-
-    const x=await r.json();
-
-    if(!x.ok)throw Error(x.error||'Demande indisponible.');
-
-    return x;
-  }finally{
-    clearTimeout(timer);
+    return u.href;
+  }catch(e){
+    return '';
   }
 }
 
-async function get(params={}){
-  const u=new URL(API_URL);
+function asset(v){
+  const s = text(v);
 
-  Object.entries(params).forEach(([k,v])=>{
-    if(v!==undefined&&v!=='')u.searchParams.set(k,v);
-  });
+  if(safeUrl(s))return safeUrl(s);
 
-  u.searchParams.set('_',Date.now());
+  if(
+    /^(?:[\w-]+\/)*[\w.-]+\.(png|webp|jpe?g|gif|svg)$/i.test(s)
+    && !s.includes('..')
+  ){
+    return s;
+  }
 
-  return fetchJSON(u.href,{cache:'no-store'});
+  return '';
 }
 
-async function post(action,data={},extra={}){
-  return fetchJSON(API_URL,{
-    method:'POST',
-    headers:{'Content-Type':'text/plain;charset=UTF-8'},
-    body:JSON.stringify({
-      action,data,session,token:extra.token||token
-    })
-  },45000);
+function driveId(v){
+  const s = text(v);
+
+  const encoded = s.match(/^drive:([\w-]{15,150})$/);
+
+  if(encoded)return encoded[1];
+
+  if(/^[\w-]{20,150}$/.test(s)){
+    return s;
+  }
+
+  try{
+    const u = new URL(s);
+
+    if(!['drive.google.com','docs.google.com']
+      .includes(u.hostname)){
+      return '';
+    }
+
+    const m = u.pathname.match(/\/d\/([\w-]{15,150})/);
+
+    return m ? m[1] : (u.searchParams.get('id') || '');
+
+  }catch(e){
+    return '';
+  }
 }
 
 function currentPage(){
-  return location.hash.slice(1).split('/')[0]||'accueil';
+  return location.hash.slice(1).split('/')[0] || 'accueil';
 }
 
 function isPublicPage(){
   return !['profil','coach','population'].includes(currentPage());
 }
 
-async function sync(force=false){
-  if(syncing)return;
+function button(label,act,id='',cls='secondary'){
+  return `<button type="button"
+    class="btn ${cls}"
+    data-act="${esc(act)}"
+    data-id="${esc(id)}">${esc(label)}</button>`;
+}
 
-  syncing=true;
-  $('#refresh').disabled=true;
+function link(hash,label,cls=''){
+  return `<a class="btn ${cls}"
+    href="${esc(hash)}">${esc(label)}</a>`;
+}
+
+function empty(message='Aucun contenu publié.'){
+  return `<div class="empty">${esc(message)}</div>`;
+}
+
+function contentEmpty(){
+  if(!connected){
+    return empty(
+      syncFailure
+        ? 'Contenus momentanément indisponibles. Utilisez Actualiser.'
+        : 'Synchronisation des contenus…'
+    );
+  }
+
+  return empty();
+}
+
+function showModal(html){
+  modalBody.innerHTML = html;
+
+  if(!modal.open){
+    modal.showModal();
+  }
+
+  hydrateImages(modalBody);
+}
+
+$('#closeModal').onclick = () => modal.close();
+
+modal.addEventListener('close',()=>{
+  modalBody.innerHTML = '';
+});
+
+function optionList(values,selected=''){
+  return values.map(v=>{
+    const a = Array.isArray(v) ? v : [v,v];
+
+    return `<option value="${esc(a[0])}"
+      ${String(a[0])===String(selected)?'selected':''}>
+      ${esc(a[1])}</option>`;
+  }).join('');
+}
+
+function field(label,name,type='text',value='',required=false){
+  return `<label class="field">
+    ${esc(label)}
+    <input name="${esc(name)}"
+      type="${type}"
+      value="${esc(value)}"
+      ${required?'required':''}
+      ${type==='password'?'minlength="12" maxlength="128"':''}>
+  </label>`;
+}
+
+function select(label,name,values,value=''){
+  return `<label class="field">
+    ${esc(label)}
+    <select name="${esc(name)}">
+      ${optionList(values,value)}
+    </select>
+  </label>`;
+}
+
+function area(label,name,value=''){
+  return `<label class="field wide">
+    ${esc(label)}
+    <textarea name="${esc(name)}"
+      maxlength="2000">${esc(value)}</textarea>
+  </label>`;
+}
+
+function check(label,name,checked=false,required=false){
+  return `<label class="check wide">
+    <input type="checkbox"
+      name="${esc(name)}"
+      ${checked?'checked':''}
+      ${required?'required':''}>
+    <span>${esc(label)}</span>
+  </label>`;
+}
+
+function form(action,fields,label='Enregistrer',id=''){
+  return `<form data-form="${esc(action)}"
+    data-id="${esc(id)}">
+
+    <div class="fields">${fields}</div>
+
+    <button type="submit" class="btn">
+      ${esc(label)}
+    </button>
+
+    <div class="status" role="status"></div>
+  </form>`;
+}
+
+function formData(f){
+  const d = Object.fromEntries(new FormData(f));
+
+  f.querySelectorAll('input[type=checkbox]').forEach(x=>{
+    d[x.name] = x.checked;
+  });
+
+  return d;
+}
+
+function colorTag(c){
+  const color = HEX[COLORS.indexOf(c)] || '#879989';
+
+  return `<span class="tag">
+    <i class="dot" style="background:${color}"></i>
+    ${esc(c)}
+  </span>`;
+}
+
+function detail(k,v){
+  if(v===undefined || v===null || v==='')return '';
+
+  return `<div class="detail">
+    <small>${esc(k)}</small>
+    ${esc(v)}
+  </div>`;
+}
+
+/* ======================================================
+   CONNEXION APPS SCRIPT
+====================================================== */
+
+async function fetchJSON(url,options={},timeout=25000){
+
+  const controller = new AbortController();
+
+  const timer = setTimeout(
+    ()=>controller.abort(),
+    timeout
+  );
 
   try{
-    const fresh=await get({action:'public'});
+    const response = await fetch(url,{
+      ...options,
+      redirect:'follow',
+      credentials:'omit',
+      signal:controller.signal
+    });
 
-    if(!fresh.PAGES||!fresh.DISCIPLINES||!fresh.BLAZONS){
-      throw Error('Format API incompatible.');
+    if(!response.ok){
+      throw Error('Connexion HTTP '+response.status);
     }
 
-    const changed=!connected||
-      JSON.stringify(fresh)!==JSON.stringify(catalog);
+    const raw = await response.text();
 
-    catalog=fresh;
-    connected=true;
+    let data;
 
-    $('#sync').textContent='● Google Sheets connecté · '+
-      new Date().toLocaleTimeString('fr-FR');
-
-    const mail=text(catalog.legal.CONTACT)||'goin.eah@gmail.com';
-    $('#contact').href='mailto:'+mail;
-
-    if(changed||force)mediaCache.clear();
-
-    if(isPublicPage()&&(changed||force)){
-      render();
-    }
-
-  }catch(e){
-    $('#sync').textContent=connected
-      ?'Dernière version conservée · actualisation indisponible'
-      :'Synchronisation indisponible · Réessayer';
-
-    if(!connected&&isPublicPage()){
-      app.innerHTML=empty(
-        'Le site attend la connexion à Google Sheets.'
+    try{
+      data = JSON.parse(raw);
+    }catch(e){
+      throw Error(
+        'Réponse Apps Script non valide. Vérifiez le déploiement Web.'
       );
     }
 
-    console.warn(e);
+    if(!data || data.ok!==true){
+      throw Error(data?.error || 'Service indisponible.');
+    }
+
+    return data;
+
+  }catch(e){
+
+    if(e.name==='AbortError'){
+      throw Error('Google Sheets met trop de temps à répondre.');
+    }
+
+    throw e;
 
   }finally{
-    syncing=false;
-    $('#refresh').disabled=false;
+    clearTimeout(timer);
   }
 }
 
-$('#refresh').onclick=async()=>{
-  await sync(true);
+async function get(params={},timeout=25000){
+
+  const u = new URL(API_URL);
+
+  Object.entries(params).forEach(([k,v])=>{
+    if(v!==undefined && v!==''){
+      u.searchParams.set(k,String(v));
+    }
+  });
+
+  u.searchParams.set('_',Date.now());
+
+  return fetchJSON(
+    u.href,
+    {cache:'no-store'},
+    timeout
+  );
+}
+
+async function post(action,data={},extra={}){
+
+  return fetchJSON(API_URL,{
+    method:'POST',
+    headers:{
+      'Content-Type':'text/plain;charset=UTF-8'
+    },
+    body:JSON.stringify({
+      action,
+      data,
+      session,
+      token:extra.token ?? token
+    })
+  },45000);
+}
+
+function normalizeCatalog(fresh){
+
+  if(!Array.isArray(fresh.PAGES) ||
+     !Array.isArray(fresh.DISCIPLINES) ||
+     !Array.isArray(fresh.BLAZONS)){
+    throw Error('Format API incompatible.');
+  }
+
+  const result = {...fresh};
+
+  PUBLIC_TABS.forEach(n=>{
+    result[n] = Array.isArray(fresh[n])
+      ? fresh[n].filter(r=>r && typeof r==='object')
+      : [];
+  });
+
+  result.legal = fresh.legal || {};
+
+  result.criteria = {
+    ...DEFAULT_CRITERIA,
+    ...(fresh.criteria || {})
+  };
+
+  result.grades =
+    Array.isArray(fresh.grades) && fresh.grades.length
+      ? fresh.grades
+      : GRADES;
+
+  result.colors = COLORS;
+
+  return result;
+}
+
+async function sync(force=false){
+
+  if(syncing)return;
+
+  syncing = true;
+  $('#refresh').disabled = true;
+
+  if(force || !connected){
+    $('#sync').textContent = 'Synchronisation Google Sheets…';
+  }
 
   try{
-    if(account&&currentPage()==='profil'){
-      account=await post('member');
-      render();
-    }else if(account&&currentPage()==='coach'){
-      account=await post('coachRead');
-      render();
-    }else if(currentPage()==='population'){
-      render();
+
+    const fresh = normalizeCatalog(
+      await get({action:'public'})
+    );
+
+    const signature = JSON.stringify(fresh);
+
+    const changed = signature !== publicSignature;
+
+    const first = !connected;
+
+    catalog = fresh;
+    connected = true;
+    syncFailure = '';
+    publicSignature = signature;
+
+    $('#sync').textContent =
+      '● Google Sheets connecté · '+
+      new Date().toLocaleTimeString('fr-FR');
+
+    const mail = text(catalog.legal.CONTACT);
+
+    if(/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(mail)){
+      $('#contact').href = 'mailto:'+mail;
     }
+
+    if(changed || force){
+      mediaCache.clear();
+    }
+
+    if(isPublicPage() && !modal.open &&
+       (changed || force || first)){
+
+      const filterValues = {};
+
+      app.querySelectorAll(
+        '#filters input,#filters select'
+      ).forEach(el=>{
+        filterValues[el.name] = el.value;
+      });
+
+      await render();
+
+      Object.entries(filterValues).forEach(([k,v])=>{
+
+        const el = app.querySelector(
+          '#filters [name="'+k+'"]'
+        );
+
+        if(el)el.value = v;
+
+      });
+
+      const filter = app.querySelector('#filters input');
+
+      if(filter){
+        filter.dispatchEvent(new Event('input'));
+      }
+    }
+
+    if(first && currentPage()==='population' &&
+      !app.querySelector('#populationResults')?.children.length){
+
+      const f = app.querySelector(
+        'form[data-form="search"]'
+      );
+
+      if(f && !f.querySelector('[name=q]').value){
+        await render();
+      }
+    }
+
   }catch(e){
-    showModal(`<p>${esc(e.message)}</p>`);
+
+    syncFailure = e.message || 'Connexion indisponible.';
+
+    $('#sync').textContent = connected
+      ? 'Derniers contenus conservés · actualisation indisponible'
+      : 'Connexion indisponible · '+syncFailure;
+
+    console.warn('EAH SYNC',e);
+
+    if(!connected && isPublicPage() && !modal.open){
+      await render();
+    }
+
+  }finally{
+
+    syncing = false;
+    $('#refresh').disabled = false;
+
   }
-};
+}
 
 /* ======================================================
-   IMAGES — DRIVE ET GITHUB
+   IMAGES DRIVE ET GITHUB
 ====================================================== */
 
 function mountain(){
-  return `<svg class="visual" viewBox="0 0 700 420"
-    preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+
+  return `<svg class="visual"
+    viewBox="0 0 700 420"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true">
+
     <rect width="700" height="420" fill="#728472"/>
+
     <circle cx="550" cy="85" r="52" fill="#dfce99"/>
+
     <path d="M0 330L145 100L260 250L390 50L540 240L700 110V420H0Z"
       fill="#3c5847"/>
+
     <path d="M0 390L220 215L370 350L525 200L700 330V420H0Z"
       fill="#203c30"/>
+
     <path d="M0 0H120L225 120L180 225L260 420H0Z"
       fill="#a99b78"/>
+
     <path d="M95 0L175 135L130 230L195 420"
       fill="none" stroke="#685f4c" stroke-width="5"/>
+
   </svg>`;
 }
 
 function media(src,label='',contain=false){
-  const id=driveId(src);
-  const url=asset(src);
+
+  const id = driveId(src);
+  const url = id ? '' : asset(src);
 
   return `<div class="media ${contain?'contain':''}">
+
     ${mountain()}
-    ${id?`<img data-drive="${esc(id)}" alt="${esc(label)}" hidden>`:
-      url?`<img data-src="${esc(url)}" alt="${esc(label)}" hidden>`:''}
+
+    ${id?`
+      <img data-drive="${esc(id)}"
+        alt="${esc(label)}" hidden>
+    `:url?`
+      <img data-src="${esc(url)}"
+        alt="${esc(label)}" hidden>
+    `:''}
+
   </div>`;
 }
 
 function validDataImage(v){
-  return typeof v==='string'&&
+
+  return typeof v==='string' &&
     /^data:image\/(?:jpeg|png|webp|gif);base64,/.test(v);
+
 }
 
 function displayImage(im,url){
-  if(!im.isConnected||!url)return;
 
-  im.onload=()=>{
-    im.hidden=false;
-    const fallback=im.parentElement?.querySelector('.visual');
-    if(fallback)fallback.hidden=true;
+  if(!im.isConnected || !url)return;
+
+  const fallback =
+    im.parentElement?.querySelector('.visual');
+
+  im.onload = ()=>{
+    im.hidden = false;
+    if(fallback)fallback.hidden = true;
   };
 
-  im.onerror=()=>{
-    im.hidden=true;
-    const fallback=im.parentElement?.querySelector('.visual');
-    if(fallback)fallback.hidden=false;
+  im.onerror = ()=>{
+    im.hidden = true;
+    if(fallback)fallback.hidden = false;
   };
 
-  im.src=url;
+  im.src = url;
+
 }
 
 function requestImages(ids,full=false){
-  const newIds=ids.filter(id=>!mediaCache.has((full?'full:':'')+id));
+
+  ids = [...new Set(ids)];
+
+  const prefix = full ? 'full:' : 'thumb:';
+
+  const newIds = ids.filter(
+    id=>!mediaCache.has(prefix+id)
+  );
 
   if(newIds.length){
-    const req=get({
+
+    const request = get({
       action:'images',
       ids:newIds.join(','),
       full:full?'1':''
-    }).then(x=>x.images||{});
+    },40000).then(x=>x.images || {});
 
     newIds.forEach(id=>{
-      const key=(full?'full:':'')+id;
 
-      mediaCache.set(key,
-        req.then(images=>{
-          const raw=images[id];
+      const key = prefix+id;
 
-          // Compatible avec les deux formats de l'ancienne API.
-          const value=typeof raw==='string'?raw:raw?.image;
+      const promise = request.then(images=>{
 
-          if(!validDataImage(value)){
-            mediaCache.delete(key);
-            return '';
-          }
+        const raw = images[id];
 
-          return value;
+        // Compatible API 2, 3 et 4.
+        const value = typeof raw==='string'
+          ? raw
+          : raw?.image;
 
-        }).catch(()=>{
+        if(!validDataImage(value)){
           mediaCache.delete(key);
           return '';
-        })
-      );
+        }
+
+        return value;
+
+      }).catch(e=>{
+
+        console.warn('EAH IMAGE',e.message);
+        mediaCache.delete(key);
+        return '';
+
+      });
+
+      mediaCache.set(key,promise);
+
     });
+
   }
 
-  return Promise.all(ids.map(id=>
-    mediaCache.get((full?'full:':'')+id)||Promise.resolve('')
-  ));
+  return Promise.all(
+    ids.map(id=>
+      mediaCache.get(prefix+id) ||
+      Promise.resolve('')
+    )
+  );
+
 }
 
-function flushImageQueue(){
-  imageFlush=null;
+function runImageWorkers(){
 
-  const all=[...imageQueue].filter(im=>im.isConnected);
-  imageQueue.clear();
+  while(imageWorkers<2 && imageJobs.length){
 
-  const groups=[];
+    const group = imageJobs.shift();
 
-  while(all.length)groups.push(all.splice(0,3));
+    imageWorkers++;
 
-  // Deux groupes en parallèle au maximum.
-  let index=0;
+    (async()=>{
 
-  async function worker(){
-    while(index<groups.length){
-      const group=groups[index++];
-      const ids=[...new Set(group.map(im=>im.dataset.drive))];
-      const values=await requestImages(ids);
+      try{
 
-      group.forEach(im=>{
-        displayImage(im,values[ids.indexOf(im.dataset.drive)]);
-      });
-    }
+        const nodes = group.filter(im=>im.isConnected);
+
+        if(!nodes.length)return;
+
+        const ids = [
+          ...new Set(nodes.map(im=>im.dataset.drive))
+        ];
+
+        const values = await requestImages(ids);
+
+        nodes.forEach(im=>{
+          displayImage(
+            im,
+            values[ids.indexOf(im.dataset.drive)]
+          );
+        });
+
+      }finally{
+
+        imageWorkers--;
+        runImageWorkers();
+
+      }
+
+    })();
+
   }
 
-  worker();
-  worker();
+}
+
+function flushImages(){
+
+  imageTimer = null;
+
+  const all = [...pendingImages]
+    .filter(im=>im.isConnected);
+
+  pendingImages.clear();
+
+  while(all.length){
+    imageJobs.push(all.splice(0,3));
+  }
+
+  runImageWorkers();
+
 }
 
 function queueImage(im){
+
   if(im.dataset.queued)return;
-  im.dataset.queued='1';
+
+  im.dataset.queued = '1';
 
   if(im.dataset.src){
-    const u=asset(im.dataset.src);
-    if(u)displayImage(im,u);
+
+    const url = asset(im.dataset.src);
+
+    if(url)displayImage(im,url);
+
     return;
   }
 
   if(im.dataset.drive){
-    imageQueue.add(im);
 
-    if(!imageFlush){
-      imageFlush=setTimeout(flushImageQueue,40);
+    pendingImages.add(im);
+
+    if(!imageTimer){
+      imageTimer = setTimeout(flushImages,30);
     }
+
   }
+
 }
 
+let observer = null;
+
 function hydrateImages(root=app){
-  if(!mediaObserver&&'IntersectionObserver' in window){
-    mediaObserver=new IntersectionObserver(entries=>{
+
+  if(!observer && 'IntersectionObserver' in window){
+
+    observer = new IntersectionObserver(entries=>{
+
       entries.forEach(e=>{
+
         if(e.isIntersecting){
-          mediaObserver.unobserve(e.target);
-          queueImage(e.target);
+
+          observer.unobserve(e.target);
+
+          e.target.querySelectorAll(
+            'img[data-src],img[data-drive]'
+          ).forEach(queueImage);
+
         }
+
       });
+
     },{rootMargin:'500px'});
+
   }
 
-  root.querySelectorAll('img[data-drive],img[data-src]').forEach(im=>{
-    // Les images masquées ont besoin d'être chargées immédiatement.
-    // Le chargement est groupé pour éviter un appel par image.
-    queueImage(im);
+  root.querySelectorAll('.media').forEach(box=>{
+
+    if(observer){
+
+      observer.observe(box);
+
+    }else{
+
+      box.querySelectorAll(
+        'img[data-src],img[data-drive]'
+      ).forEach(queueImage);
+
+    }
+
   });
+
 }
 
 async function enlarge(src,label){
-  const id=driveId(src);
-  const u=asset(src);
 
-  showModal(`<h2>${esc(label)}</h2>
-    <div id="largeMedia" class="loading">Chargement du visuel…</div>`);
+  showModal(`
+    <h2>${esc(label)}</h2>
+    <div id="largeMedia" class="loading">
+      Chargement du visuel…
+    </div>
+  `);
 
-  const box=$('#largeMedia');
-  let value=u;
+  const box = $('#largeMedia');
+
+  const id = driveId(src);
+
+  let value = id ? '' : asset(src);
 
   if(id){
-    [value]=await requestImages([id],true);
 
-    if(!value)[value]=await requestImages([id]);
+    [value] = await requestImages([id],true);
+
+    if(!value){
+      [value] = await requestImages([id]);
+    }
+
   }
 
-  if(!box||!box.isConnected)return;
+  if(!box || !box.isConnected)return;
 
   if(!value){
-    box.innerHTML=empty('Visuel à ajouter dans Google Sheets.');
+
+    box.innerHTML = empty(
+      'Visuel momentanément indisponible.'
+    );
+
     return;
   }
 
-  box.className='';
-  box.innerHTML='<img class="modal-image" alt="">';
+  box.className = '';
 
-  const im=box.querySelector('img');
-  im.alt=label;
-  im.onerror=()=>{box.innerHTML=empty('Visuel momentanément indisponible.')};
-  im.src=value;
+  const im = document.createElement('img');
+
+  im.className = 'modal-image';
+  im.alt = label;
+
+  im.onerror = ()=>{
+    box.innerHTML = empty('Impossible de charger ce visuel.');
+  };
+
+  box.replaceChildren(im);
+
+  im.src = value;
+
 }
 
 /* ======================================================
    VIDEOS
 ====================================================== */
 
-let videoConsent=false;
+let videoConsent = false;
 
 try{
-  videoConsent=localStorage.getItem('eah-video-consent')==='yes';
+
+  videoConsent =
+    localStorage.getItem('eah-video-consent')==='yes';
+
 }catch(e){}
 
 function setVideoConsent(v){
-  videoConsent=v;
+
+  videoConsent = v;
 
   try{
-    localStorage.setItem('eah-video-consent',v?'yes':'no');
+
+    localStorage.setItem(
+      'eah-video-consent',
+      v?'yes':'no'
+    );
+
   }catch(e){}
+
 }
 
 function youtubeId(v){
+
   try{
-    const u=new URL(v);
-    const host=u.hostname.replace(/^www\./,'');
 
-    if(host==='youtu.be')return u.pathname.split('/')[1]||'';
+    const u = new URL(v);
 
-    if(['youtube.com','m.youtube.com','youtube-nocookie.com'].includes(host)){
-      return u.searchParams.get('v')||
-        u.pathname.match(/\/(?:embed|shorts|live)\/([^/]+)/)?.[1]||'';
+    const host = u.hostname.replace(/^www\./,'');
+
+    if(host==='youtu.be'){
+      return u.pathname.split('/')[1] || '';
+    }
+
+    if([
+      'youtube.com',
+      'm.youtube.com',
+      'youtube-nocookie.com'
+    ].includes(host)){
+
+      return u.searchParams.get('v') ||
+        u.pathname.match(
+          /\/(?:embed|shorts|live)\/([^/]+)/
+        )?.[1] || '';
+
     }
 
   }catch(e){}
+
   return '';
+
 }
 
 function videoHTML(v){
-  const u=safeUrl(v);
 
-  if(!u)return '';
+  const url = safeUrl(v);
 
-  const y=youtubeId(u);
+  if(!url)return '';
 
-  if(/\.(mp4|webm|ogg)(?:[?#]|$)/i.test(u)){
+  if(/\.(mp4|webm|ogg)(?:[?#]|$)/i.test(url)){
+
     return `<div class="video-wrap">
-      <video controls playsinline preload="metadata" src="${esc(u)}"></video>
+      <video controls playsinline
+        preload="metadata"
+        src="${esc(url)}">
+      </video>
     </div>`;
+
   }
 
-  let src='';
+  let src = '';
+
+  const y = youtubeId(url);
 
   if(/^[\w-]{11}$/.test(y)){
-    src='https://www.youtube-nocookie.com/embed/'+y+'?rel=0';
+
+    src = 'https://www.youtube-nocookie.com/embed/'+y+
+      '?rel=0';
+
   }else{
-    try{
-      const parsed=new URL(u);
 
-      if(parsed.hostname==='drive.google.com'){
-        const id=parsed.pathname.match(/\/file\/d\/([\w-]+)/)?.[1]
-          ||parsed.searchParams.get('id');
+    const u = new URL(url);
 
-        if(id&&/^[\w-]+$/.test(id)){
-          src='https://drive.google.com/file/d/'+id+'/preview';
+    if(u.hostname==='drive.google.com'){
 
-          if(parsed.searchParams.get('resourcekey')){
-            src+='?resourcekey='+encodeURIComponent(
-              parsed.searchParams.get('resourcekey')
-            );
-          }
+      const id = driveId(url);
+
+      if(/^[\w-]{15,150}$/.test(id)){
+
+        src = 'https://drive.google.com/file/d/'+id+
+          '/preview';
+
+        const key = u.searchParams.get('resourcekey');
+
+        if(key){
+          src += '?resourcekey='+encodeURIComponent(key);
         }
+
       }
-    }catch(e){}
+
+    }
+
   }
 
-  if(src&&videoConsent){
+  if(src && videoConsent){
+
     return `<div class="video-wrap">
       <iframe src="${esc(src)}"
-        title="Lecteur vidéo externe"
+        title="Vidéo EAH Climbing"
         allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-        allowfullscreen referrerpolicy="strict-origin-when-cross-origin">
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin">
       </iframe>
     </div>
-    <a class="link" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Ouvrir la vidéo ↗</a>`;
+
+    <a class="link"
+      href="${esc(url)}"
+      target="_blank"
+      rel="noopener noreferrer">
+      Ouvrir la vidéo ↗
+    </a>`;
+
   }
 
   if(src){
+
     return `<div class="notice">
       Ce lecteur externe peut utiliser des traceurs.
       <br><br>
-      <button class="btn" data-act="allowVideo" data-id="${esc(u)}">
-        Autoriser et lire la vidéo
-      </button>
+      ${button('Autoriser et lire la vidéo','allowVideo',url)}
     </div>`;
+
   }
 
-  return `<a class="btn secondary" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Voir la vidéo ↗</a>`;
+  return `<a class="btn secondary"
+    href="${esc(url)}"
+    target="_blank"
+    rel="noopener noreferrer">
+    Voir la vidéo ↗
+  </a>`;
+
 }
 
 function openVideo(v){
+
   showModal('<h2>Vidéo</h2>'+videoHTML(v));
+
 }
 
 /* ======================================================
@@ -1080,401 +1659,757 @@ function openVideo(v){
 ====================================================== */
 
 function hero(id){
-  const p=catalog.PAGES.find(x=>x.ID===id)||{};
-  const title=p.TITRE||NAV.find(x=>x[0]===id)?.[1]||'EAH Climbing';
+
+  const p = catalog.PAGES.find(x=>x.ID===id) || {};
+
+  const title = p.TITRE ||
+    (id==='accueil'
+      ?'Chaque prise. Un nouveau sommet.'
+      :NAV.find(x=>x[0]===id)?.[1] || 'EAH Climbing');
+
+  const description = p.TEXTE ||
+    (id==='accueil'?'Explorez, grimpez, progressez.':'');
 
   return `<section class="hero">
+
     <div class="hero-copy">
+
       <div class="eyebrow">EAH / CLIMBING</div>
+
       <h1>${esc(title)}</h1>
-      <p>${esc(p.TEXTE||'')}</p>
 
-      ${id==='accueil'?`<div class="actions">
-        ${link('#disciplines','Explorer les disciplines')}
-        ${link('#profil/creation','Créer mon profil','secondary')}
-      </div>`:''}
+      <p>${esc(description)}</p>
 
-      ${p.URL_VIDEO?button('Vidéo de présentation','video',p.URL_VIDEO):''}
+      ${id==='accueil'?`
+        <div class="actions">
+
+          ${link(
+            '#disciplines',
+            'Explorer les disciplines'
+          )}
+
+          ${link(
+            '#profil/creation',
+            'Créer mon profil',
+            'secondary'
+          )}
+
+        </div>
+      `:''}
+
+      ${p.URL_VIDEO?button(
+        'Vidéo de présentation',
+        'video',
+        p.URL_VIDEO
+      ):''}
+
     </div>
-    ${media(p.IMAGE,title)}
+
+    ${media(
+      p.IMAGE || (id==='accueil'?'accueil.webp':''),
+      title
+    )}
+
   </section>`;
+
 }
 
 function cards(rows,type,cls=''){
-  if(!rows.length)return empty();
+
+  if(!rows.length)return contentEmpty();
 
   return `<div class="grid ${cls}">
+
     ${rows.map((r,i)=>{
-      const key=type+':'+(r.ID||r.COULEUR||i);
+
+      const key = type+':'+
+        (r.ID || r.COULEUR || '')+':'+i;
+
       items.set(key,{...r,_type:type});
 
-      const title=r.TITRE||r.COULEUR||'EAH Climbing';
+      const title = r.TITRE ||
+        r.COULEUR || 'EAH Climbing';
 
       return `<article class="tile">
-        <div data-act="enlarge" data-id="${esc(key)}"
-          role="button" tabindex="0" aria-label="Agrandir ${esc(title)}">
-          ${media(r.IMAGE,title,type==='blazon')}
-        </div>
+
+        <button class="image-button"
+          data-act="${type==='video'?'detail':'enlarge'}"
+          data-id="${esc(key)}"
+          aria-label="Découvrir ${esc(title)}">
+
+          ${media(
+            r.IMAGE,
+            title,
+            type==='blazon'
+          )}
+
+        </button>
 
         <div class="tile-body">
+
           <h3>${esc(title)}</h3>
 
           ${r.COULEUR?colorTag(r.COULEUR):''}
-          ${r.COTATION?`<span class="tag">${esc(r.COTATION)}</span>`:''}
-          ${r.COTATIONS?`<span class="tag">${esc(r.COTATIONS)}</span>`:''}
+
+          ${r.COTATION?`
+            <span class="tag">${esc(r.COTATION)}</span>
+          `:''}
+
+          ${r.COTATIONS?`
+            <span class="tag">${esc(r.COTATIONS)}</span>
+          `:''}
+
+          ${r.DISCIPLINE?`
+            <span class="tag">${esc(r.DISCIPLINE)}</span>
+          `:''}
+
           ${r.DATE?`<p>${esc(date(r.DATE))}</p>`:''}
 
-          ${type==='bloc'?`<div class="details">
-            ${detail('Salle',r.SALLE)}
-            ${detail('Ouvreur',r.OUVREUR)}
-            ${detail('Couleur des prises',r.COULEUR_PRISES)}
-          </div>`:''}
+          ${type==='bloc'?`
+            <div class="details">
 
-          <p>${esc(r.DESCRIPTION||r.TEXTE||'')}</p>
+              ${detail('Salle',r.SALLE)}
+              ${detail('Ouvreur',r.OUVREUR)}
+              ${detail('Couleur des prises',r.COULEUR_PRISES)}
 
-          ${r.PRIX_EUR!==undefined&&text(r.PRIX_EUR)
-            ?`<div class="price">${esc(r.PRIX_EUR)} €</div>`:''}
+            </div>
+          `:''}
 
-          ${button('Découvrir ↗','detail',key,'secondary small')}
+          <p>${esc(r.DESCRIPTION || r.TEXTE || '')}</p>
+
+          ${r.PRIX_EUR!==undefined && text(r.PRIX_EUR)?`
+            <div class="price">
+              ${esc(r.PRIX_EUR)} €
+            </div>
+          `:''}
+
+          ${button(
+            type==='video'?'Voir la vidéo ▶':'Découvrir ↗',
+            'detail',
+            key,
+            'secondary small'
+          )}
+
         </div>
+
       </article>`;
+
     }).join('')}
+
   </div>`;
+
 }
 
 function openItem(key){
-  const r=items.get(key);
+
+  const r = items.get(key);
+
   if(!r)return;
 
-  const title=r.TITRE||r.COULEUR||'EAH Climbing';
+  const title = r.TITRE || r.COULEUR || 'EAH Climbing';
 
   showModal(`
-    <h2>${esc(title)}</h2>
-    ${r.IMAGE?`<div data-act="enlarge" data-id="${esc(key)}">
-      ${media(r.IMAGE,title,r._type==='blazon')}
-    </div>`:''}
 
-    <p>${esc(r.DESCRIPTION||r.TEXTE||'')}</p>
+    <h2>${esc(title)}</h2>
+
+    ${r._type==='video' && r.URL_VIDEO
+      ?videoHTML(r.URL_VIDEO)
+      :r.IMAGE?`
+        <button class="image-button"
+          data-act="enlarge"
+          data-id="${esc(key)}">
+
+          ${media(r.IMAGE,title,r._type==='blazon')}
+
+        </button>
+      `:''}
+
+    <p>${esc(r.DESCRIPTION || r.TEXTE || '')}</p>
 
     ${r.COULEUR?colorTag(r.COULEUR):''}
 
     <div class="details">
-      ${detail('Cotation',r.COTATION||r.COTATIONS)}
+
+      ${detail('Cotation',r.COTATION || r.COTATIONS)}
       ${detail('Salle',r.SALLE)}
       ${detail('Ouvreur',r.OUVREUR)}
       ${detail('Couleur des prises',r.COULEUR_PRISES)}
       ${detail('Critères bloc',r.CRITERES_BLOC)}
       ${detail('Critères voie',r.CRITERES_VOIE)}
       ${detail('Date',date(r.DATE))}
+
     </div>
 
-    ${r.URL_VIDEO?videoHTML(r.URL_VIDEO):''}
+    ${r.URL_VIDEO && r._type!=='video'
+      ?videoHTML(r.URL_VIDEO):''}
 
     ${r._type==='article'?`
       <div class="price">${esc(r.PRIX_EUR)} €</div>
-      <a class="btn" href="mailto:${esc(catalog.legal.CONTACT||'goin.eah@gmail.com')}">
+
+      <a class="btn"
+        href="mailto:goin.eah@gmail.com?subject=${encodeURIComponent(
+          'EAH Climbing - '+title
+        )}">
+
         Demander des informations
-      </a>`:''}
+
+      </a>
+    `:''}
+
   `);
+
 }
 
 function home(){
-  app.innerHTML=hero('accueil')+`
+
+  app.innerHTML = hero('accueil')+`
+
     <div class="stats">
+
       ${[
-        [catalog.DISCIPLINES.length,'Disciplines'],
-        [catalog.BLAZONS.length,'Blasons'],
+        [connected?catalog.DISCIPLINES.length:'—','Disciplines'],
+        [connected?catalog.BLAZONS.length:'—','Blasons'],
         [2,'Types de certification'],
         [50,'Cartes NFC']
-      ].map(([n,t])=>`<div class="stat"><strong>${n}</strong><small>${t}</small></div>`).join('')}
+      ].map(([n,t])=>`
+
+        <div class="stat">
+          <strong>${n}</strong>
+          <small>${esc(t)}</small>
+        </div>
+
+      `).join('')}
+
     </div>
 
     <div class="panel">
+
       <div class="eyebrow">PASSEPORT NUMÉRIQUE EAH</div>
+
       <h2>Créez votre profil de grimpeur</h2>
-      <p>Retrouvez vos certifications, vos blasons, vos séances et votre progression.</p>
+
+      <p>
+        Retrouvez vos certifications, vos blasons,
+        vos séances et votre progression dans un seul espace.
+      </p>
+
       <div class="actions">
+
         ${link('#profil/creation','Créer mon profil')}
+
         ${link('#profil','Me connecter','secondary')}
+
       </div>
+
     </div>
 
     <div class="section-title">
+
       <h2>Cinq univers. Une même passion.</h2>
-      <a class="link" href="#disciplines">Tout explorer ↗</a>
+
+      <a class="link" href="#disciplines">
+        Tout explorer ↗
+      </a>
+
     </div>
+
     ${cards(catalog.DISCIPLINES,'discipline','five')}
 
     <div class="section-title">
+
       <h2>Chaque étape compte.</h2>
-      <a class="link" href="#blasons">Tous les blasons ↗</a>
+
+      <a class="link" href="#blasons">
+        Tous les blasons ↗
+      </a>
+
     </div>
+
     ${cards(catalog.BLAZONS,'blazon','four')}
 
     <div class="section-title">
+
       <h2>Les derniers blocs</h2>
-      <a class="link" href="#blocs">Tous les blocs ↗</a>
+
+      <a class="link" href="#blocs">
+        Tous les blocs ↗
+      </a>
+
     </div>
-    ${cards(catalog.NOS_BLOCS.slice(-4).reverse(),'bloc')}
+
+    ${cards(
+      catalog.NOS_BLOCS.slice(-4).reverse(),
+      'bloc'
+    )}
+
   `;
+
 }
 
 function filtersPage(id,rows,type){
-  app.innerHTML=hero(id)+`
-    <div class="panel">
+
+  app.innerHTML = hero(id)+`
+
+    <div id="filters" class="panel">
+
       <div class="fields">
+
         ${field('Rechercher','q')}
-        ${id==='blocs'?select('Couleur','color',[['','Toutes'],...COLORS]):''}
-        ${id==='blocs'?select('Cotation','grade',[['','Toutes'],...(catalog.grades||[])]):''}
-        ${id==='videos'?select('Discipline','discipline',[['','Toutes'],...DISCS]):''}
+
+        ${id==='blocs'?select(
+          'Couleur','color',[['','Toutes'],...COLORS]
+        ):''}
+
+        ${id==='blocs'?select(
+          'Cotation','grade',[['','Toutes'],...catalog.grades]
+        ):''}
+
+        ${id==='videos'?select(
+          'Discipline','discipline',[['','Toutes'],...DISCS]
+        ):''}
+
       </div>
+
     </div>
-    <div id="results"></div>`;
 
-  const draw=()=>{
-    const q=normalize(app.querySelector('[name=q]').value);
-    const c=app.querySelector('[name=color]')?.value||'';
-    const g=app.querySelector('[name=grade]')?.value||'';
-    const d=app.querySelector('[name=discipline]')?.value||'';
+    <div id="results"></div>
 
-    const filtered=rows.filter(r=>
-      (!q||normalize([
-        r.TITRE,r.DESCRIPTION,r.SALLE,r.OUVREUR
-      ].join(' ')).includes(q))&&
-      (!c||r.COULEUR===c)&&
-      (!g||r.COTATION===g)&&
-      (!d||normalize(r.DISCIPLINE)===d)
+  `;
+
+  function draw(){
+
+    const q = normalize(
+      app.querySelector('[name=q]').value
     );
 
-    $('#results').innerHTML=cards(filtered,type);
-    hydrateImages($('#results'));
-  };
+    const color =
+      app.querySelector('[name=color]')?.value || '';
 
-  app.querySelectorAll('input,select').forEach(el=>{
+    const grade =
+      app.querySelector('[name=grade]')?.value || '';
+
+    const disc =
+      app.querySelector('[name=discipline]')?.value || '';
+
+    const filtered = rows.filter(r=>{
+
+      const haystack = normalize([
+        r.TITRE,
+        r.DESCRIPTION,
+        r.SALLE,
+        r.OUVREUR,
+        r.COULEUR_PRISES
+      ].join(' '));
+
+      return (!q || haystack.includes(q)) &&
+        (!color || normalize(r.COULEUR)===normalize(color)) &&
+        (!grade || normalize(r.COTATION)===normalize(grade)) &&
+        (!disc || normalize(r.DISCIPLINE)===disc);
+
+    });
+
+    items.clear();
+
+    $('#results').innerHTML = cards(filtered,type);
+
+    hydrateImages($('#results'));
+
+  }
+
+  app.querySelectorAll(
+    '#filters input,#filters select'
+  ).forEach(el=>{
+
     el.addEventListener('input',draw);
+    el.addEventListener('change',draw);
+
   });
 
   draw();
+
 }
 
 function certifications(){
- Le code HTML précédent a été interrompu au milieu. **Ne le publie pas encore sur GitHub : il est incomplet.**
 
-Voici la suite du fichier `index.html`, à partir de la ligne `function certifications(){`. Elle termine les espaces personnels, les accès NFC, les fonctions coach et la synchronisation automatique.
+  app.innerHTML = hero('certifications')+`
 
-<CodeBlock language="html" editable>
-function certifications(){
-  app.innerHTML=hero('certifications')+`
     <div class="panel">
-      <div class="eyebrow">REFERENTIEL EAH CLIMBING</div>
+
+      <div class="eyebrow">
+        RÉFÉRENTIEL EAH CLIMBING
+      </div>
+
       <h2>Faire certifier une performance</h2>
-      <p>Une réalisation, des critères observables et une validation par un coach EAH.</p>
+
+      <p>
+        Une réalisation, des critères observables
+        et une validation par un coach EAH.
+      </p>
+
       ${link('#profil','Accéder à mon profil')}
+
     </div>
 
     <div class="grid">
+
       ${['bloc','voie'].map(d=>`
+
         <div class="panel">
+
           <h2>${d==='bloc'?'Bloc':'Voie'}</h2>
-          ${(catalog.criteria[d]||[]).map((c,i)=>`
+
+          ${(catalog.criteria[d] || []).map((c,i)=>`
+
             <div class="result">
+
               <strong>Critère ${i+1}</strong>
+
               <p>${esc(c)}</p>
+
             </div>
+
           `).join('')}
+
         </div>
+
       `).join('')}
+
     </div>
 
     <div class="notice">
+
       Les certifications EAH sont internes.
       Elles ne constituent ni un diplôme fédéral
       ni une attestation de sécurité.
-    </div>`;
+
+    </div>
+
+  `;
+
 }
 
 function population(){
-  app.innerHTML=hero('population')+`
+
+  app.innerHTML = hero('population')+`
+
     <div class="panel">
-      ${form('search',
+
+      ${form(
+        'search',
+
         field('Prénom, nom ou identifiant','q')+
-        select('Discipline','discipline',[['','Toutes'],...DISCS])+
-        select('Couleur','color',[['','Toutes'],...COLORS])+
-        select('Cotation','grade',[['','Toutes'],...catalog.grades]),
+
+        select(
+          'Discipline',
+          'discipline',
+          [['','Toutes'],...DISCS]
+        )+
+
+        select(
+          'Couleur',
+          'color',
+          [['','Toutes'],...COLORS]
+        )+
+
+        select(
+          'Cotation',
+          'grade',
+          [['','Toutes'],...catalog.grades]
+        ),
+
         'Rechercher'
       )}
+
+      <p>
+        Seuls les profils dont la publication est autorisée
+        sont accessibles.
+      </p>
+
     </div>
-    <div id="populationResults"></div>`;
+
+    <div id="populationResults"></div>
+
+  `;
+
 }
 
-function populationResults(items){
-  const box=$('#populationResults');
+function populationResults(rows){
+
+  const box = $('#populationResults');
+
   if(!box)return;
 
-  box.innerHTML=items.length?items.map(p=>`
+  publicCerts.clear();
+
+  box.innerHTML = rows.length?rows.map(p=>`
+
     <div class="panel">
+
       <div class="eyebrow">${esc(p.ID)}</div>
+
       <h2>${esc(p.PRENOM)} ${esc(p.NOM)}</h2>
+
       <p>${esc(p.DISCIPLINE)}</p>
+
       <p>${esc(p.PRESENTATION)}</p>
 
-      ${(p.badges||[]).map(b=>
+      ${(p.badges || []).map(b=>
         colorTag(b.COULEUR)+
         `<span class="tag">${esc(b.DISCIPLINE)}</span>`
       ).join('')}
 
       <h3>Performances certifiées</h3>
 
-      ${(p.certifications||[]).map(c=>
-        certCard(c,false)
-      ).join('')||empty('Aucune certification publiée.')}
+      ${(p.certifications || []).map(c=>{
+
+        publicCerts.set(c.ID,{
+          ...c,
+          person:p.PRENOM+' '+p.NOM
+        });
+
+        return certCard(c,false);
+
+      }).join('') || empty('Aucune certification publiée.')}
+
     </div>
+
   `).join(''):empty('Aucun profil correspondant.');
+
 }
 
 /* ======================================================
-   CONNEXION ET ACTIVATION NFC
+   CONNEXION ET NFC
 ====================================================== */
 
 function authPage(mode='login'){
-  authMode=mode;
 
-  let fields='';
-  let title='';
-  let submit='';
+  if(mode==='claim' && !token){
+    mode = 'login';
+  }
 
-  if(mode==='claim'||mode==='register'){
-    title=mode==='claim'
+  authMode = mode;
+
+  let title = '';
+  let fields = '';
+  let submit = '';
+
+  if(mode==='claim' || mode==='register'){
+
+    title = mode==='claim'
       ?'Activer ma carte NFC'
       :'Créer mon profil';
 
-    fields=
+    fields =
       field('Prénom','first','text','',true)+
       field('Nom','last','text','',true)+
       field('Adresse e-mail','email','email','',true)+
       select('Discipline','discipline',DISCS)+
-      area('Présentation','description')+
-      check('Je confirme avoir 18 ans ou plus.','adult',false,true)+
-      check('J’accepte la création de mon profil.','consent',false,true);
+      check(
+        'Je confirme avoir 18 ans ou plus.',
+        'adult',false,true
+      )+
+      check(
+        'J’accepte la création de mon profil.',
+        'consent',false,true
+      );
 
-    if(mode==='register'){
-      fields+=check(
+    if(mode==='claim'){
+
+      fields += area('Présentation','description')+
+        check('Rendre mon profil public.','public');
+
+    }else{
+
+      fields += check(
         'Je comprends que le paiement est simulé.',
         'simulation',false,true
       );
-    }else{
-      fields+=check('Rendre mon profil public.','public');
+
     }
 
-    submit=mode==='claim'
+    submit = mode==='claim'
       ?'Recevoir mon code'
       :'Envoyer ma demande';
 
-  }else if(mode==='activate'||mode==='reset'){
-    title=mode==='activate'
+  }else if(mode==='activate' || mode==='reset'){
+
+    title = mode==='activate'
       ?'Finaliser mon activation'
       :'Réinitialiser mon mot de passe';
 
-    fields=
+    fields =
       field('Adresse e-mail','email','email','',true)+
       field('Code reçu par e-mail','code','text','',true)+
       field('Nouveau mot de passe','password','password','',true);
 
-    submit='Valider';
+    submit = 'Valider';
 
   }else if(mode==='forgot'){
-    title='Mot de passe oublié';
-    fields=field('Adresse e-mail','email','email','',true);
-    submit='Demander la récupération';
+
+    title = 'Mot de passe oublié';
+
+    fields = field(
+      'Adresse e-mail','email','email','',true
+    );
+
+    submit = 'Demander la récupération';
 
   }else{
-    title='Connexion à mon espace';
 
-    fields=
+    title = 'Connexion à mon espace';
+
+    fields =
       field('Adresse e-mail','email','email','',true)+
       field('Mot de passe','password','password','',true);
 
-    submit='Me connecter';
+    submit = 'Me connecter';
+
   }
 
-  app.innerHTML=hero('profil')+`
+  app.innerHTML = hero('profil')+`
+
     <div class="panel form-card">
+
       <h2>${esc(title)}</h2>
 
       ${mode==='register'?`
+
         <div class="notice">
+
           Création du profil :
-          <strong>${esc(catalog.legal.PRIX_PROFIL||'40')} €</strong>
-          <br>Simulation uniquement. Aucun paiement encaissé.
-        </div>`:''}
+          <strong>${esc(catalog.legal.PRIX_PROFIL || '40')} €</strong>
+
+          <br>
+
+          Simulation uniquement. Aucun paiement encaissé.
+
+        </div>
+
+      `:''}
 
       ${form(mode,fields,submit)}
 
       <div class="tabs">
+
+        ${token?button(
+          'Activer ma carte','auth','claim'
+        ):''}
+
         ${button('Connexion','auth','login')}
+
         ${button('Créer mon profil','auth','register')}
+
         ${button('Mot de passe oublié','auth','forgot')}
+
         ${button('Code d’activation reçu','auth','activate')}
+
         ${button('Code de récupération reçu','auth','reset')}
+
       </div>
-    </div>`;
+
+    </div>
+
+  `;
 
   hydrateImages();
+
 }
 
 async function openNFC(arg,epoch){
-  token='';
+
+  token = '';
 
   try{
-    token=decodeURIComponent(arg).trim().toLowerCase();
+
+    token = decodeURIComponent(arg)
+      .trim()
+      .toLowerCase();
+
   }catch(e){}
 
   if(!/^[a-f0-9]{32,64}$/.test(token)){
-    app.innerHTML=empty('Le lien NFC est incomplet.');
+
+    app.innerHTML = empty(
+      'Le lien NFC est incomplet ou invalide.'
+    );
+
     return;
+
   }
 
-  app.innerHTML='<div class="loading">Vérification de la carte NFC…</div>';
+  app.innerHTML = `
+    <div class="loading">
+      Vérification de votre carte NFC…
+    </div>
+  `;
 
   try{
-    const x=await post('cardRead',{}, {token});
+
+    const x = await post(
+      'cardRead',
+      {},
+      {token}
+    );
 
     if(epoch!==routeVersion)return;
 
-    const status=text(x.status).toUpperCase();
+    const status = text(x.status).toUpperCase();
 
     if(['DISPONIBLE','EN ACTIVATION'].includes(status)){
+
       authPage('claim');
+
     }else if(status==='ACTIF'){
+
       authPage('login');
+
     }else{
-      app.innerHTML=empty('Cette carte est désactivée.');
+
+      app.innerHTML = empty('Cette carte est indisponible.');
+
     }
+
   }catch(e){
+
     if(epoch!==routeVersion)return;
 
-    app.innerHTML=`
+    app.innerHTML = `
+
       <div class="panel">
-        <h2>Vérification de la carte</h2>
+
+        <h2>Vérification de la carte NFC</h2>
+
         <p>${esc(e.message)}</p>
+
         ${button('Réessayer','retry')}
+
         ${link('#profil','Me connecter','secondary')}
-      </div>`;
+
+      </div>
+
+    `;
+
   }
+
 }
 
 function saveAccount(x,newRole){
-  account=x;
-  session=x.session||session;
-  role=newRole;
-  profileTab='dashboard';
-  coachTab='queue';
 
-  // Les tokens NFC ne restent pas visibles dans l’adresse.
-  token='';
+  account = x;
+  session = x.session || '';
+  role = newRole;
+
+  profileTab = 'dashboard';
+  coachTab = 'queue';
+
+  token = '';
+
   history.replaceState(
-    null,'',newRole==='coach'?'#coach':'#profil'
+    null,
+    '',
+    newRole==='coach'?'#coach':'#profil'
   );
+
 }
 
 /* ======================================================
@@ -1482,8 +2417,13 @@ function saveAccount(x,newRole){
 ====================================================== */
 
 function certCard(c,privateView=true){
+
   return `<div class="result section-cert">
-    <div class="eyebrow">${esc(date(c.DATE))}</div>
+
+    <div class="eyebrow">
+      ${esc(date(c.DATE))}
+    </div>
+
     <h3>${esc(c.TITRE)}</h3>
 
     ${colorTag(c.COULEUR)}
@@ -1492,72 +2432,110 @@ function certCard(c,privateView=true){
     <span class="tag">${esc(c.DISCIPLINE)}</span>
 
     ${privateView?`
+
       <span class="tag">${esc(c.STATUT)}</span>
-      <p>${esc(c.COMMENTAIRE||'')}</p>
-      ${c.RETOUR?`<p>Retour du coach : ${esc(c.RETOUR)}</p>`:''}
+
+      <p>${esc(c.COMMENTAIRE || '')}</p>
+
+      ${c.RETOUR?`
+        <p>Retour du coach : ${esc(c.RETOUR)}</p>
+      `:''}
+
     `:''}
 
-    ${c.VIDEO?button('Voir la vidéo','video',c.VIDEO):''}
+    ${c.VIDEO?button(
+      'Voir la vidéo','video',c.VIDEO
+    ):''}
 
-    ${c.STATUT==='VALIDE'||!privateView
-      ?button('Certificat EAH','certificate',c.ID):''}
+    ${c.STATUT==='VALIDE' || !privateView?button(
+      'Certificat EAH',
+      privateView?'certificate':'publicCertificate',
+      c.ID
+    ):''}
 
-    ${privateView&&!c.ARCHIVE_LE&&
-      ['VALIDE','REFUSE'].includes(c.STATUT)
-      ?button('Archiver','archiveCert',c.ID):''}
+    ${privateView && !c.ARCHIVE_LE &&
+      ['VALIDE','REFUSE'].includes(c.STATUT)?button(
+      'Archiver','archiveCert',c.ID
+    ):''}
+
   </div>`;
+
 }
 
 function certForm(){
+
   return form(
+
     'submit',
+
     select('Discipline','discipline',['bloc','voie'])+
+
     field('Nom du bloc ou de la voie','title','text','',true)+
+
     select('Cotation','grade',catalog.grades)+
+
     select('Couleur du blason','color',COLORS)+
+
     select('Mode de réussite','mode',[
       ['FLASH','Flash'],
-      ['APRES_TRAVAIL','Après travail'],
-      ['A_VUE','À vue — voie uniquement']
+      ['APRES_TRAVAIL','Après travail']
     ])+
+
     field('Nombre d’essais','attempts','number','1',true)+
+
     field('Lien vidéo HTTPS','video','url','',true)+
+
     area('Commentaire','comment')+
+
     check(
-      'Je dispose des droits pour transmettre la vidéo.',
+      'Je dispose des droits pour transmettre cette vidéo.',
       'rights',false,true
     )+
+
     check(
       'Autoriser la publication de la vidéo sur mon profil public.',
       'publicVideo'
     ),
+
     'Envoyer ma certification'
+
   );
+
 }
 
 /* ======================================================
-   SEANCES ET INFORMATIONS
+   SEANCES
 ====================================================== */
 
 function trainingGroups(rows,archive=false){
-  const groups=new Map();
 
-  rows.filter(r=>Boolean(r.ARCHIVE_LE)===archive).forEach(r=>{
+  const groups = new Map();
+
+  rows.filter(
+    r=>Boolean(r.ARCHIVE_LE)===archive
+  ).forEach(r=>{
+
     if(!groups.has(r.ID_SEANCE)){
       groups.set(r.ID_SEANCE,[]);
     }
 
     groups.get(r.ID_SEANCE).push(r);
+
   });
 
   return [...groups.values()];
+
 }
 
 function trainingCard(group,archive=false){
-  const r=group[0];
 
-  return `<div class="panel ${r.TYPE==='SEANCE'
-    ?'section-session':'section-info'}">
+  const r = group[0];
+
+  return `<div class="panel ${
+    r.TYPE==='SEANCE'
+      ?'section-session'
+      :'section-info'
+  }">
 
     <div class="eyebrow">
       ${esc(r.TYPE)} / ${esc(date(r.DATE))}
@@ -1566,30 +2544,52 @@ function trainingCard(group,archive=false){
     <h2>${esc(r.TITRE)}</h2>
 
     ${group.map(x=>`
+
       <div class="result">
+
         <h3>${esc(x.EXERCICE)}</h3>
+
         <p>${esc(x.REPETITIONS)}</p>
+
         <p>${esc(x.CONSEIL)}</p>
 
-        ${x.URL_VIDEO?videoHTML(x.URL_VIDEO):''}
+        ${x.URL_VIDEO?button(
+          'Voir la vidéo','video',x.URL_VIDEO
+        ):''}
 
         ${x.RESULTAT?`
-          <strong class="${x.RESULTAT==='REUSSI'?'good':'bad'}">
-            ${x.RESULTAT==='REUSSI'?'✓ Réussi':'✕ Non réussi'}
+
+          <strong class="${
+            x.RESULTAT==='REUSSI'?'good':'bad'
+          }">
+
+            ${x.RESULTAT==='REUSSI'
+              ?'✓ Réussi'
+              :'✕ Non réussi'}
+
           </strong>
+
         `:''}
 
-        ${x.TYPE==='SEANCE'&&!archive?form(
+        ${x.TYPE==='SEANCE' && !archive?form(
+
           'feedback',
+
           select('Résultat','result',[
+            ['','Choisir'],
             ['REUSSI','✓ Réussi'],
             ['NON REUSSI','✕ Non réussi']
           ],x.RESULTAT)+
+
           area('Mon commentaire','comment',x.COMMENTAIRE),
+
           'Enregistrer',
           x.ID
-        ):`<p>${esc(x.COMMENTAIRE||'')}</p>`}
+
+        ):`<p>${esc(x.COMMENTAIRE || '')}</p>`}
+
       </div>
+
     `).join('')}
 
     ${!archive?button(
@@ -1599,7 +2599,9 @@ function trainingCard(group,archive=false){
       'archiveTraining',
       r.ID_SEANCE
     ):''}
+
   </div>`;
+
 }
 
 /* ======================================================
@@ -1607,24 +2609,37 @@ function trainingCard(group,archive=false){
 ====================================================== */
 
 function member(){
-  const p=account.profile;
-  const certs=account.certifications||[];
-  const training=account.training||[];
 
-  app.innerHTML=`
+  if(!account?.profile){
+
+    authPage('login');
+    return;
+
+  }
+
+  const p = account.profile;
+
+  const certs = account.certifications || [];
+
+  const training = account.training || [];
+
+  app.innerHTML = `
+
     <div class="panel">
+
       <div class="eyebrow">
-        PASSEPORT NUMERIQUE / ${esc(p.ID)}
+        PASSEPORT NUMÉRIQUE / ${esc(p.ID)}
       </div>
 
       <h1>${esc(p.PRENOM)} ${esc(p.NOM)}</h1>
 
-      ${(p.badges||[]).map(b=>
+      ${(p.badges || []).map(b=>
         colorTag(b.COULEUR)+
         `<span class="tag">${esc(b.DISCIPLINE)}</span>`
       ).join('')}
 
       <div class="tabs">
+
         ${[
           ['dashboard','Tableau de bord'],
           ['cert','Certifications'],
@@ -1636,136 +2651,263 @@ function member(){
         )).join('')}
 
         ${button('Déconnexion','logout')}
-      </div>
-    </div>
-    <div id="memberBody"></div>`;
 
-  const box=$('#memberBody');
+      </div>
+
+    </div>
+
+    <div id="memberBody"></div>
+
+  `;
+
+  const box = $('#memberBody');
 
   if(profileTab==='cert'){
-    box.innerHTML=`
+
+    box.innerHTML = `
+
       <div class="panel section-cert">
+
         <h2>Nouvelle certification</h2>
+
         ${certForm()}
+
       </div>
+
       <div class="panel">
+
         <h2>Mes demandes</h2>
+
         ${certs.filter(c=>!c.ARCHIVE_LE)
-          .map(c=>certCard(c)).join('')||empty()}
-      </div>`;
+          .map(c=>certCard(c)).join('') || empty()}
+
+      </div>
+
+    `;
+
+    const f = box.querySelector('form[data-form="submit"]');
+
+    f.querySelector('[name=discipline]').onchange = ()=>{
+
+      const disc = f.querySelector('[name=discipline]').value;
+
+      const options = [
+        ['FLASH','Flash'],
+        ['APRES_TRAVAIL','Après travail']
+      ];
+
+      if(disc==='voie'){
+        options.unshift(['A_VUE','À vue']);
+      }
+
+      f.querySelector('[name=mode]').innerHTML =
+        optionList(options);
+
+    };
 
   }else if(profileTab==='history'){
-    box.innerHTML=`
+
+    box.innerHTML = `
+
       <h2>Historique des séances et informations</h2>
+
       ${trainingGroups(training,true)
-        .map(g=>trainingCard(g,true)).join('')||empty()}
+        .map(g=>trainingCard(g,true)).join('') || empty()}
 
       <h2>Historique des certifications</h2>
+
       ${certs.filter(c=>c.ARCHIVE_LE)
-        .map(c=>certCard(c)).join('')||empty()}`;
+        .map(c=>certCard(c)).join('') || empty()}
+
+    `;
 
   }else if(profileTab==='account'){
-    box.innerHTML=`<div class="panel">
-      <h2>Mon compte</h2>
 
-      <p>${esc(p.EMAIL)}</p>
+    box.innerHTML = `
 
-      ${form(
-        'profileUpdate',
-        select('Discipline','discipline',DISCS,p.DISCIPLINE)+
-        area('Présentation','description',p.PRESENTATION)+
-        check('Rendre mon profil public','public',yes(p.PUBLICATION))
-      )}
-    </div>`;
+      <div class="panel">
+
+        <h2>Mon compte</h2>
+
+        <p>${esc(p.EMAIL)}</p>
+
+        ${form(
+          'profileUpdate',
+
+          select('Discipline','discipline',DISCS,p.DISCIPLINE)+
+
+          area('Présentation','description',p.PRESENTATION)+
+
+          check(
+            'Rendre mon profil public',
+            'public',
+            yes(p.PUBLICATION)
+          )
+        )}
+
+      </div>
+
+    `;
 
   }else{
-    const activeTraining=trainingGroups(training);
 
-    box.innerHTML=`
+    const activeTraining = trainingGroups(training);
+
+    box.innerHTML = `
+
       <h2>Mes séances</h2>
 
       ${activeTraining.filter(g=>g[0].TYPE==='SEANCE')
-        .map(g=>trainingCard(g)).join('')||
+        .map(g=>trainingCard(g)).join('') ||
         empty('Aucune séance active.')}
 
       <h2>Informations du coach</h2>
 
       ${activeTraining.filter(g=>g[0].TYPE==='INFORMATION')
-        .map(g=>trainingCard(g)).join('')||
+        .map(g=>trainingCard(g)).join('') ||
         empty('Aucune information active.')}
 
       <h2>Mes certifications</h2>
 
       ${certs.filter(c=>!c.ARCHIVE_LE)
-        .map(c=>certCard(c)).join('')||
-        empty('Aucune certification active.')}`;
+        .map(c=>certCard(c)).join('') ||
+        empty('Aucune certification active.')}
+
+    `;
+
   }
+
 }
 
 /* ======================================================
-   ESPACE COACH NFC
+   ESPACE COACH
 ====================================================== */
 
 async function openCoach(arg,epoch){
-  if(role==='coach'&&account){
+
+  if(!arg && role==='coach' && account){
+
     coach();
     return;
+
   }
 
   if(!arg){
-    app.innerHTML=`
+
+    app.innerHTML = `
+
       <div class="panel">
+
         <h2>Accès coach NFC</h2>
-        <p>Scannez votre carte coach personnelle.</p>
-      </div>`;
+
+        <p>
+          Scannez votre carte coach personnelle.
+          Ne communiquez jamais son lien.
+        </p>
+
+      </div>
+
+    `;
+
     return;
+
   }
 
-  app.innerHTML='<div class="loading">Vérification de la carte coach…</div>';
+  app.innerHTML = `
+
+    <div class="loading">
+      Vérification de la carte coach…
+    </div>
+
+  `;
 
   try{
-    const t=decodeURIComponent(arg).trim().toLowerCase();
 
-    const x=await post('coachEnter',{}, {token:t});
+    const t = decodeURIComponent(arg)
+      .trim()
+      .toLowerCase();
+
+    if(!/^[a-f0-9]{32,64}$/.test(t)){
+      throw Error('Lien coach invalide.');
+    }
+
+    const x = await post(
+      'coachEnter',
+      {},
+      {token:t}
+    );
 
     if(epoch!==routeVersion)return;
 
     saveAccount(x,'coach');
+
     coach();
 
   }catch(e){
-    if(epoch===routeVersion){
-      app.innerHTML=`
-        <div class="panel">
-          <h2>Accès coach indisponible</h2>
-          <p>${esc(e.message)}</p>
-          ${button('Réessayer','retry')}
-        </div>`;
-    }
+
+    if(epoch!==routeVersion)return;
+
+    app.innerHTML = `
+
+      <div class="panel">
+
+        <h2>Accès coach indisponible</h2>
+
+        <p>${esc(e.message)}</p>
+
+        ${button('Réessayer','retry')}
+
+      </div>
+
+    `;
+
   }
+
 }
 
 function coach(){
-  const people=account.athletes||[];
-  const queue=account.queue||[];
-  const requests=account.requests||[];
 
-  const personOptions=people.map(p=>[
-    p.ID,p.PRENOM+' '+p.NOM
-  ]);
+  if(!account?.coach)return;
 
-  app.innerHTML=`
+  const people = account.athletes || [];
+
+  const queue = account.queue || [];
+
+  const requests = account.requests || [];
+
+  const personOptions = people.map(
+    p=>[p.ID,p.PRENOM+' '+p.NOM]
+  );
+
+  app.innerHTML = `
+
     <div class="panel">
-      <div class="eyebrow">EAH / ADMINISTRATION SPORTIVE</div>
+
+      <div class="eyebrow">
+        EAH / ADMINISTRATION SPORTIVE
+      </div>
+
       <h1>${esc(account.coach.NOM)}</h1>
 
       <div class="stats">
-        <div class="stat"><strong>${people.length}</strong><small>Grimpeurs</small></div>
-        <div class="stat"><strong>${queue.length}</strong><small>Certifications</small></div>
-        <div class="stat"><strong>${requests.length}</strong><small>Demandes de compte</small></div>
+
+        ${[
+          [people.length,'Grimpeurs'],
+          [queue.length,'Certifications'],
+          [requests.length,'Demandes de compte']
+        ].map(([n,t])=>`
+
+          <div class="stat">
+            <strong>${n}</strong>
+            <small>${esc(t)}</small>
+          </div>
+
+        `).join('')}
+
       </div>
 
       <div class="tabs">
+
         ${[
           ['queue','Certifications'],
           ['badges','Blasons'],
@@ -1778,176 +2920,310 @@ function coach(){
         )).join('')}
 
         ${button('Déconnexion','logout')}
+
       </div>
+
     </div>
 
-    <div id="coachBody"></div>`;
+    <div id="coachBody"></div>
 
-  const box=$('#coachBody');
+  `;
+
+  const box = $('#coachBody');
 
   if(coachTab==='queue'){
-    box.innerHTML=`
+
+    box.innerHTML = `
+
       <h2>Certifications à valider</h2>
 
       ${queue.map(c=>{
-        const p=people.find(x=>x.ID===c.ID_PROFIL)||{};
+
+        const p = people.find(
+          x=>x.ID===c.ID_PROFIL
+        ) || {};
 
         return `<div class="panel section-cert">
+
           <h3>${esc(c.TITRE)}</h3>
-          <p>${esc(p.PRENOM||'')} ${esc(p.NOM||'')}</p>
+
+          <p>${esc(p.PRENOM)} ${esc(p.NOM)}</p>
 
           ${colorTag(c.COULEUR)}
+
           <span class="tag">${esc(c.COTATION)}</span>
 
           <p>${esc(c.MODE)} · ${esc(c.ESSAIS)} essai(s)</p>
+
           <p>${esc(c.COMMENTAIRE)}</p>
 
-          ${videoHTML(c.VIDEO)}
+          ${button('Voir la vidéo','video',c.VIDEO)}
 
           ${form(
+
             'coachDecision',
-            (catalog.criteria[c.DISCIPLINE]||[])
+
+            (catalog.criteria[c.DISCIPLINE] || [])
               .map((t,i)=>check(t,'c'+i)).join('')+
+
             select('Décision','status',[
               ['VALIDE','Valider'],
               ['REFUSE','Refuser']
             ])+
+
             area('Retour au grimpeur','feedback'),
+
             'Enregistrer la décision',
+
             c.ID
+
           )}
+
         </div>`;
-      }).join('')||empty('Aucune certification en attente.')}`;
+
+      }).join('') ||
+        empty('Aucune certification en attente.')}
+
+    `;
 
   }else if(coachTab==='badges'){
-    box.innerHTML=`<div class="panel">
-      <h2>Attribuer un blason</h2>
 
-      ${people.length?form(
-        'coachBadge',
-        select('Grimpeur','profileId',personOptions)+
-        select('Discipline','discipline',['bloc','voie'])+
-        select('Couleur','color',COLORS),
-        'Attribuer'
-      ):empty('Aucun grimpeur actif.')}
-    </div>`;
+    box.innerHTML = `
+
+      <div class="panel">
+
+        <h2>Attribuer un blason</h2>
+
+        ${people.length?form(
+
+          'coachBadge',
+
+          select('Grimpeur','profileId',personOptions)+
+
+          select('Discipline','discipline',['bloc','voie'])+
+
+          select('Couleur','color',COLORS),
+
+          'Attribuer'
+
+        ):empty('Aucun grimpeur actif.')}
+
+      </div>
+
+    `;
 
   }else if(coachTab==='training'){
-    box.innerHTML=`<div class="panel">
-      <h2>Transmettre une séance ou une information</h2>
 
-      ${people.length?form(
-        'coachSend',
-        select('Grimpeur','profileId',personOptions)+
-        select('Type','type',[
-          ['SEANCE','Séance'],
-          ['INFORMATION','Information']
-        ])+
-        field('Titre','title','text','',true)+
-        area(
-          'Exercices : une ligne par exercice. Format : exercice | répétitions | conseil | URL vidéo',
-          'exercises'
-        )+
-        area('Texte de l’information','info'),
-        'Transmettre'
-      ):empty('Aucun grimpeur actif.')}
-    </div>`;
+    box.innerHTML = `
+
+      <div class="panel">
+
+        <h2>Transmettre une séance ou une information</h2>
+
+        ${people.length?form(
+
+          'coachSend',
+
+          select('Grimpeur','profileId',personOptions)+
+
+          select('Type','type',[
+            ['SEANCE','Séance'],
+            ['INFORMATION','Information']
+          ])+
+
+          field('Titre','title','text','',true)+
+
+          area(
+            'Une ligne par exercice : exercice | répétitions | conseil | URL vidéo',
+            'exercises'
+          )+
+
+          area('Texte de l’information','info'),
+
+          'Transmettre'
+
+        ):empty('Aucun grimpeur actif.')}
+
+      </div>
+
+    `;
 
   }else if(coachTab==='accounts'){
-    box.innerHTML=`
+
+    box.innerHTML = `
+
       <h2>Demandes de compte</h2>
 
       ${requests.map(q=>`
+
         <div class="panel">
+
           <h3>${esc(q.TYPE)}</h3>
+
           <p>${esc(q.PRENOM)} ${esc(q.NOM)}</p>
+
           <p>${esc(q.EMAIL)}</p>
+
           <p>${esc(q.PAIEMENT)}</p>
 
           ${button('Approuver','approveAccount',q.ID)}
+
           ${button('Refuser','refuseAccount',q.ID)}
+
         </div>
-      `).join('')||empty('Aucune demande en attente.')}
+
+      `).join('') || empty('Aucune demande en attente.')}
 
       <h2>Grimpeurs et accès</h2>
 
       ${people.map(p=>`
+
         <div class="result">
+
           <h3>${esc(p.PRENOM)} ${esc(p.NOM)}</h3>
+
           <p>${esc(p.EMAIL)}</p>
-          <p>${p.blocked?'Connexion bloquée':'Accès disponible'}</p>
+
+          <p>${p.blocked
+            ?'Connexion bloquée'
+            :'Accès disponible'}</p>
 
           ${button('Débloquer','coachUnlock',p.ID)}
+
         </div>
-      `).join('')}`;
+
+      `).join('')}
+
+    `;
 
   }else{
-    box.innerHTML=`
+
+    box.innerHTML = `
+
       <h2>Suivi des exercices</h2>
 
-      ${(account.training||[]).map(r=>{
-        const p=people.find(x=>x.ID===r.ID_PROFIL)||{};
+      ${(account.training || []).map(r=>{
+
+        const p = people.find(
+          x=>x.ID===r.ID_PROFIL
+        ) || {};
 
         return `<div class="result">
-          <strong>${esc(p.PRENOM||'')} ${esc(p.NOM||'')}</strong>
+
+          <strong>
+            ${esc(p.PRENOM)} ${esc(p.NOM)}
+          </strong>
+
           <h3>${esc(r.TITRE)}</h3>
+
           <p>${esc(r.EXERCICE)}</p>
 
-          <strong class="${r.RESULTAT==='REUSSI'?'good':'bad'}">
-            ${esc(r.RESULTAT||'À réaliser')}
+          <strong class="${
+            r.RESULTAT==='REUSSI'
+              ?'good'
+              :r.RESULTAT==='NON REUSSI'?'bad':''
+          }">
+
+            ${esc(r.RESULTAT || 'À réaliser')}
+
           </strong>
 
           <p>${esc(r.COMMENTAIRE)}</p>
+
         </div>`;
-      }).join('')||empty('Aucun exercice enregistré.')}`;
+
+      }).join('') || empty('Aucun exercice enregistré.')}
+
+    `;
+
   }
+
 }
 
 /* ======================================================
-   INFORMATIONS LEGALES
+   MENTIONS LEGALES
 ====================================================== */
 
 function legal(privacy=false){
-  const l=catalog.legal||{};
 
-  app.innerHTML=`
+  const l = catalog.legal || {};
+
+  app.innerHTML = `
+
     <div class="panel">
+
       <div class="eyebrow">EAH / INFORMATIONS</div>
 
       <h1>${privacy?'Confidentialité':'Mentions légales'}</h1>
 
       ${privacy?`
-        <p>Les données personnelles sont utilisées pour la gestion des profils, des séances et des certifications.</p>
 
-        <p>La publication des profils est facultative.
-        Les vidéos personnelles nécessitent une autorisation distincte.</p>
+        <p>
+          Les données personnelles sont utilisées pour
+          la gestion des profils, des séances et certifications.
+        </p>
 
-        <p>Les lecteurs externes sont soumis à leurs propres conditions et règles de confidentialité.</p>
+        <p>
+          La publication des profils est facultative.
+          Les vidéos personnelles nécessitent une
+          autorisation distincte.
+        </p>
 
-        <p>Vous pouvez exercer vos droits en contactant :
-        ${esc(l.CONTACT||'goin.eah@gmail.com')}</p>
+        <p>
+          Les lecteurs externes sont soumis à leurs
+          propres conditions et règles de confidentialité.
+        </p>
 
-        ${detail('Durée de conservation',l.CONSERVATION||'À compléter')}
+        <p>
+          Contact pour l’exercice de vos droits :
+          ${esc(l.CONTACT || 'goin.eah@gmail.com')}
+        </p>
+
+        ${detail(
+          'Durée de conservation',
+          l.CONSERVATION || 'À compléter'
+        )}
+
       `:`
+
         <div class="details">
-          ${detail('Éditeur',l.EDITEUR||'Emeric GOIN — EAH Conformité')}
-          ${detail('Statut juridique',l.STATUT_JURIDIQUE||'À compléter')}
-          ${detail('Adresse',l.ADRESSE||'À compléter')}
-          ${detail('SIREN',l.SIREN||'À compléter')}
+
+          ${detail('Éditeur',l.EDITEUR || 'Emeric GOIN — EAH Conformité')}
+
+          ${detail('Statut juridique',l.STATUT_JURIDIQUE || 'À compléter')}
+
+          ${detail('Adresse',l.ADRESSE || 'À compléter')}
+
+          ${detail('SIREN',l.SIREN || 'À compléter')}
+
           ${detail('Téléphone',l.TELEPHONE)}
-          ${detail('Contact',l.CONTACT)}
-          ${detail('Hébergeur',l.HEBERGEUR||'À compléter')}
+
+          ${detail('Contact',l.CONTACT || 'goin.eah@gmail.com')}
+
+          ${detail('Hébergeur',l.HEBERGEUR || 'À compléter')}
+
           ${detail('Adresse hébergeur',l.HEBERGEUR_ADRESSE)}
+
           ${detail('Téléphone hébergeur',l.HEBERGEUR_TELEPHONE)}
+
           ${detail('Médiateur',l.MEDIATEUR)}
+
         </div>
 
         <p>Site réalisé par EAH Conformité.</p>
 
-        <p>Le référentiel EAH Climbing est interne.
-        Aucun paiement bancaire réel n’est effectué depuis cette version.</p>
+        <p>
+          Le référentiel EAH Climbing est interne.
+          Aucun paiement bancaire réel n’est effectué
+          depuis cette version.
+        </p>
+
       `}
-    </div>`;
+
+    </div>
+
+  `;
+
 }
 
 /* ======================================================
@@ -1955,399 +3231,712 @@ function legal(privacy=false){
 ====================================================== */
 
 async function render(){
-  const epoch=++routeVersion;
 
-  const [page,arg='']=location.hash.slice(1).split('/');
-  const id=page||'accueil';
+  const epoch = ++routeVersion;
+
+  const parts = location.hash.slice(1).split('/');
+
+  const id = parts[0] || 'accueil';
+
+  const arg = parts[1] || '';
 
   items.clear();
 
-  $('#nav').innerHTML=NAV.map(([k,t])=>`
+  $('#nav').innerHTML = NAV.map(([k,t])=>`
+
     <a href="#${k}" class="${id===k?'active':''}">
+
       ${esc(t)}
+
     </a>
+
   `).join('');
 
   $('#nav').classList.remove('open');
+
   $('#menu').setAttribute('aria-expanded','false');
 
+  if(id!=='profil' || !arg){
+    token = '';
+  }
+
   if(id==='accueil'){
+
     home();
 
   }else if(id==='disciplines'){
-    app.innerHTML=hero(id)+cards(
+
+    app.innerHTML = hero(id)+cards(
       catalog.DISCIPLINES,'discipline','five'
     );
 
   }else if(id==='blasons'){
-    app.innerHTML=hero(id)+cards(
+
+    app.innerHTML = hero(id)+cards(
       catalog.BLAZONS,'blazon','four'
     );
 
   }else if(id==='certifications'){
+
     certifications();
 
   }else if(id==='population'){
+
     population();
 
   }else if(id==='blocs'){
+
     filtersPage(id,catalog.NOS_BLOCS,'bloc');
 
   }else if(id==='videos'){
+
     filtersPage(id,catalog.VIDEOS,'video');
 
   }else if(id==='actualites'){
-    filtersPage(id,[...catalog.ACTUALITES].reverse(),'actualite');
+
+    filtersPage(
+      id,
+      [...catalog.ACTUALITES].reverse(),
+      'actualite'
+    );
 
   }else if(id==='boutique'){
+
     filtersPage(id,catalog.BOUTIQUE,'article');
 
   }else if(id==='profil'){
+
     if(arg==='creation'){
+
       authPage('register');
+
     }else if(arg){
+
       await openNFC(arg,epoch);
-    }else if(role==='member'&&account){
+
+    }else if(role==='member' && account){
+
       member();
+
     }else{
-      authPage(authMode);
+
+      authPage(authMode==='claim'?'login':authMode);
+
     }
 
   }else if(id==='coach'){
+
     await openCoach(arg,epoch);
 
-  }else if(id==='mentions'||id==='confidentialite'){
+  }else if(id==='mentions' || id==='confidentialite'){
+
     legal(id==='confidentialite');
 
   }else{
+
     home();
+
   }
 
   hydrateImages();
+
 }
 
 /* ======================================================
-   TRAITEMENT DES FORMULAIRES
+   FORMULAIRES
 ====================================================== */
 
 document.addEventListener('submit',async e=>{
-  const f=e.target.closest('form[data-form]');
+
+  const f = e.target.closest('form[data-form]');
 
   if(!f)return;
 
   e.preventDefault();
 
-  const action=f.dataset.form;
-  const d=formData(f);
-  const status=f.querySelector('.status');
-  const submit=f.querySelector('[type=submit]');
+  const action = f.dataset.form;
+
+  const d = formData(f);
+
+  const status = f.querySelector('.status');
+
+  const submit = f.querySelector('[type=submit]');
+
+  const epoch = routeVersion;
 
   if(submit.disabled)return;
 
-  submit.disabled=true;
-  status.className='status';
-  status.textContent='En cours…';
+  submit.disabled = true;
+
+  status.className = 'status';
+  status.textContent = 'En cours…';
 
   try{
+
     if(action==='search'){
-      const x=await get({
+
+      const x = await get({
         action:'search',
         ...d
       });
 
-      populationResults(x.items||[]);
-      status.textContent='Recherche terminée.';
+      if(epoch===routeVersion && f.isConnected){
+
+        populationResults(x.items || []);
+
+        status.textContent = 'Recherche terminée.';
+
+      }
+
       return;
+
     }
 
-    if(f.dataset.id)d.id=f.dataset.id;
+    if(f.dataset.id){
+      d.id = f.dataset.id;
+    }
 
     if(action==='submit'){
-      d.attempts=Number(d.attempts);
-      d.requestId=certRequest;
+
+      d.attempts = Number(d.attempts);
+      d.requestId = certRequest;
+
     }
 
     if(action==='coachDecision'){
-      d.criteria=[0,1,2,3].map(i=>d['c'+i]===true);
+
+      d.criteria = [0,1,2,3].map(
+        i=>d['c'+i]===true
+      );
+
+    }
+
+    if(action==='feedback' && !d.result){
+
+      throw Error('Choisissez un résultat.');
+
     }
 
     if(action==='coachSend'){
-      d.items=text(d.exercises).split('\n')
+
+      d.items = text(d.exercises)
+        .split('\n')
         .filter(x=>x.trim())
         .map(line=>{
-          const [exercise,reps='',advice='',video='']=
-            line.split('|').map(x=>x.trim());
+
+          const [
+            exercise,
+            reps='',
+            advice='',
+            video=''
+          ] = line.split('|').map(x=>x.trim());
 
           return {exercise,reps,advice,video};
+
         });
+
     }
 
-    const x=await post(action,d);
+    const x = await post(action,d);
+
+    if(action==='submit'){
+      certRequest = randomId();
+    }
+
+    if(epoch!==routeVersion || !f.isConnected){
+      return;
+    }
 
     if(['login','activate','reset'].includes(action)){
+
       saveAccount(x,'member');
-      render();
+
+      await render();
 
     }else if(action==='claim'){
-      authPage('activate');
-      app.querySelector('[name=email]').value=d.email;
 
-      app.querySelector('.status').textContent=
+      authPage('activate');
+
+      app.querySelector('[name=email]').value = d.email;
+
+      app.querySelector('.status').textContent =
         'Code envoyé. Consultez votre messagerie.';
 
     }else if(['register','forgot'].includes(action)){
-      status.textContent=x.message||'Demande enregistrée.';
+
+      status.textContent =
+        x.message || 'Demande enregistrée.';
+
+    }else if(x.profile || x.coach){
+
+      account = x;
+      session = x.session || session;
+
+      await render();
 
     }else{
-      if(action==='submit'){
-        certRequest=crypto.randomUUID();
-      }
 
-      if(x.profile||x.coach){
-        account=x;
-        session=x.session||session;
-        render();
-      }else{
-        status.textContent='Enregistrement effectué.';
-      }
+      status.textContent = 'Enregistrement effectué.';
+
     }
 
   }catch(err){
-    status.className='status bad';
-    status.textContent=err.message||
-      'Opération momentanément indisponible.';
+
+    status.className = 'status bad';
+
+    status.textContent =
+      err.message || 'Opération indisponible.';
 
   }finally{
-    submit.disabled=false;
+
+    submit.disabled = false;
+
   }
+
 });
 
 /* ======================================================
-   BOUTONS
+   CERTIFICATS
+====================================================== */
+
+function showCertificate(c,name){
+
+  if(!c){
+
+    showModal('<p>Certificat indisponible.</p>');
+    return;
+
+  }
+
+  showModal(`
+
+    <div class="panel">
+
+      <div class="eyebrow">
+        CERTIFICATION INTERNE EAH
+      </div>
+
+      <h1>Certificat de performance</h1>
+
+      <h2>${esc(name)}</h2>
+
+      <h3>${esc(c.TITRE)}</h3>
+
+      ${colorTag(c.COULEUR)}
+
+      <p>Cotation : ${esc(c.COTATION)}</p>
+
+      <p>Discipline : ${esc(c.DISCIPLINE)}</p>
+
+      <p>Date : ${esc(date(c.DATE_DECISION))}</p>
+
+      <p>Référence : ${esc(c.ID)}</p>
+
+      <p>
+        Validation interne EAH Climbing.
+        Ne constitue pas un diplôme ou une
+        homologation officielle.
+      </p>
+
+      ${button('Imprimer / PDF','print')}
+
+    </div>
+
+  `);
+
+}
+
+/* ======================================================
+   ACTIONS BOUTONS
 ====================================================== */
 
 document.addEventListener('click',async e=>{
-  const b=e.target.closest('[data-act]');
+
+  const b = e.target.closest('[data-act]');
 
   if(!b)return;
 
-  const a=b.dataset.act;
-  const id=b.dataset.id||'';
+  const a = b.dataset.act;
+
+  const id = b.dataset.id || '';
 
   try{
+
     if(a==='detail'){
+
       openItem(id);
       return;
+
     }
 
     if(a==='enlarge'){
-      const r=items.get(id);
+
+      const r = items.get(id);
 
       if(r){
-        await enlarge(r.IMAGE,r.TITRE||r.COULEUR||'EAH');
+
+        await enlarge(
+          r.IMAGE,
+          r.TITRE || r.COULEUR || 'EAH'
+        );
+
       }
+
       return;
+
     }
 
     if(a==='video'){
+
       openVideo(id);
       return;
+
     }
 
     if(a==='allowVideo'){
+
       setVideoConsent(true);
+
       openVideo(id);
+
       return;
+
     }
 
     if(a==='preferences'){
+
       showModal(`
+
         <h2>Préférences vidéo</h2>
-        <p>Vous pouvez autoriser ou refuser les lecteurs vidéo externes.</p>
+
+        <p>
+          Vous pouvez autoriser ou refuser les lecteurs
+          vidéo externes.
+        </p>
+
+        <p>
+          Préférence actuelle :
+          ${videoConsent?'Autorisé':'Non autorisé'}
+        </p>
+
         ${button('Autoriser','consentYes')}
+
         ${button('Refuser','consentNo')}
+
       `);
+
       return;
+
     }
 
-    if(a==='consentYes'||a==='consentNo'){
+    if(a==='consentYes' || a==='consentNo'){
+
       setVideoConsent(a==='consentYes');
+
       modal.close();
-      render();
+
+      if(isPublicPage())await render();
+
       return;
+
     }
 
     if(a==='retry'){
-      render();
+
+      await render();
       return;
+
     }
 
     if(a==='auth'){
+
       authPage(id);
       return;
+
     }
 
     if(a==='profileTab'){
-      profileTab=id;
+
+      profileTab = id;
       member();
       return;
+
     }
 
     if(a==='coachTab'){
-      coachTab=id;
+
+      coachTab = id;
       coach();
       return;
+
     }
 
     if(a==='logout'){
+
+      const oldSession = session;
+
+      account = null;
+      session = '';
+      role = '';
+      token = '';
+      authMode = 'login';
+
+      history.replaceState(null,'','#profil');
+
+      await render();
+
       try{
-        await post('logout');
-      }finally{
-        account=null;
-        session='';
-        role='';
-        token='';
-        authMode='login';
-        history.replaceState(null,'','#profil');
-        render();
-      }
+
+        await fetchJSON(API_URL,{
+          method:'POST',
+          headers:{
+            'Content-Type':'text/plain;charset=UTF-8'
+          },
+          body:JSON.stringify({
+            action:'logout',
+            data:{},
+            session:oldSession,
+            token:''
+          })
+        });
+
+      }catch(e){}
+
       return;
+
     }
 
     if(a==='certificate'){
-      const c=(account?.certifications||[])
-        .find(x=>x.ID===id);
 
-      if(!c||c.STATUT!=='VALIDE'){
-        showModal('<p>Ce certificat est accessible depuis le compte du grimpeur.</p>');
-        return;
-      }
+      const c = (account?.certifications || [])
+        .find(x=>x.ID===id && x.STATUT==='VALIDE');
 
-      showModal(`
-        <div class="panel">
-          <div class="eyebrow">CERTIFICATION INTERNE EAH</div>
-          <h1>Certificat de performance</h1>
-          <h2>${esc(account.profile.PRENOM)} ${esc(account.profile.NOM)}</h2>
-          <h3>${esc(c.TITRE)}</h3>
+      const p = account?.profile || {};
 
-          ${colorTag(c.COULEUR)}
+      showCertificate(
+        c,
+        text(p.PRENOM+' '+p.NOM)
+      );
 
-          <p>Cotation : ${esc(c.COTATION)}</p>
-          <p>Discipline : ${esc(c.DISCIPLINE)}</p>
-          <p>Date : ${esc(date(c.DATE_DECISION))}</p>
-
-          <p>Référence : ${esc(c.ID)}</p>
-
-          <p>Validation interne EAH Climbing.
-          Ne constitue pas un diplôme ou une homologation officielle.</p>
-
-          ${button('Imprimer / PDF','print')}
-        </div>
-      `);
       return;
+
+    }
+
+    if(a==='publicCertificate'){
+
+      const c = publicCerts.get(id);
+
+      showCertificate(c,c?.person || '');
+
+      return;
+
     }
 
     if(a==='print'){
+
       window.print();
       return;
+
     }
 
-    b.disabled=true;
+    b.disabled = true;
+
+    const epoch = routeVersion;
 
     let x;
 
-    if(a==='archiveTraining'||a==='archiveCert'){
-      x=await post(a,{id});
+    if(a==='archiveTraining' || a==='archiveCert'){
+
+      x = await post(a,{id});
 
     }else if(a==='coachUnlock'){
-      x=await post(a,{profileId:id});
+
+      x = await post(a,{profileId:id});
 
     }else if(a==='approveAccount'){
-      if(!confirm(
-        'Avez-vous vérifié la demande et, si nécessaire, l’identité du titulaire ?'
-      ))return;
 
-      x=await post('coachAccount',{
-        id,approve:true,checked:true
+      if(!confirm(
+        'Avez-vous vérifié la demande et l’identité du titulaire si nécessaire ?'
+      )){
+        return;
+      }
+
+      x = await post('coachAccount',{
+        id,
+        approve:true,
+        checked:true
       });
 
     }else if(a==='refuseAccount'){
-      if(!confirm('Refuser cette demande ?'))return;
 
-      x=await post('coachAccount',{
-        id,approve:false
+      if(!confirm('Refuser cette demande ?')){
+        return;
+      }
+
+      x = await post('coachAccount',{
+        id,
+        approve:false
       });
+
     }
 
-    if(x&&(x.profile||x.coach)){
-      account=x;
-      session=x.session||session;
-      render();
+    if(epoch===routeVersion && x && (x.profile || x.coach)){
+
+      account = x;
+      session = x.session || session;
+
+      await render();
+
     }
 
   }catch(err){
+
     showModal(`
+
       <h2>Information</h2>
+
       <p>${esc(err.message)}</p>
+
     `);
 
   }finally{
-    b.disabled=false;
+
+    b.disabled = false;
+
   }
-});
 
-document.addEventListener('keydown',e=>{
-  if(e.key==='Enter'||e.key===' '){
-    const t=e.target;
-
-    if(t.matches('[role=button][data-act]')){
-      e.preventDefault();
-      t.click();
-    }
-  }
-});
-
-$('#menu').onclick=()=>{
-  const nav=$('#nav');
-  const open=nav.classList.toggle('open');
-
-  $('#menu').setAttribute('aria-expanded',String(open));
-};
-
-window.addEventListener('hashchange',()=>{
-  if(modal.open)modal.close();
-
-  window.scrollTo({top:0,behavior:'instant'});
-
-  render();
 });
 
 /* ======================================================
-   DEMARRAGE ET SYNCHRONISATION AUTOMATIQUE
+   MENU MOBILE
 ====================================================== */
 
-async function start(){
-  $('#nav').innerHTML=NAV.map(([k,t])=>
-    `<a href="#${k}">${esc(t)}</a>`
-  ).join('');
+$('#menu').onclick = ()=>{
 
-  await sync();
+  const open = $('#nav').classList.toggle('open');
 
-  await render();
+  $('#menu').setAttribute(
+    'aria-expanded',
+    String(open)
+  );
+
+};
+
+/* ======================================================
+   BOUTON ACTUALISER
+====================================================== */
+
+$('#refresh').onclick = async()=>{
+
+  await sync(true);
+
+  try{
+
+    if(currentPage()==='profil'){
+
+      if(role==='member' && account){
+
+        account = await post('member');
+
+        await render();
+
+      }else if(!app.querySelector('form')){
+
+        await render();
+
+      }
+
+    }else if(currentPage()==='coach'){
+
+      if(role==='coach' && account){
+
+        account = await post('coachRead');
+
+      }
+
+      await render();
+
+    }else if(currentPage()==='population'){
+
+      await render();
+
+    }
+
+  }catch(e){
+
+    showModal('<p>'+esc(e.message)+'</p>');
+
+  }
+
+};
+
+/* ======================================================
+   CHANGEMENT DE PAGE
+====================================================== */
+
+window.addEventListener('hashchange',()=>{
+
+  if(modal.open)modal.close();
+
+  window.scrollTo(0,0);
+
+  render().catch(handleError);
+
+});
+
+function handleError(e){
+
+  console.error('EAH CLIMBING',e);
+
+  $('#sync').textContent =
+    'Un problème est survenu. Utilisez Actualiser.';
+
 }
 
-// Actualisation des contenus sans réinitialiser
-// les formulaires personnels en cours de saisie.
+/* ======================================================
+   DEMARRAGE IMMEDIAT
+====================================================== */
+
+function start(){
+
+  // Le menu et la page s'affichent sans attendre Google Sheets.
+
+  render().catch(handleError);
+
+  // La récupération des contenus se fait indépendamment.
+
+  sync().catch(handleError);
+
+}
+
+// Actualisation automatique des pages publiques.
+
 setInterval(()=>{
-  if(!document.hidden&&isPublicPage()&&!modal.open){
-    sync();
+
+  if(
+    !document.hidden &&
+    isPublicPage() &&
+    !modal.open
+  ){
+
+    sync().catch(handleError);
+
   }
+
 },45000);
 
 document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden&&isPublicPage()&&!modal.open){
-    sync();
+
+  if(
+    !document.hidden &&
+    isPublicPage() &&
+    !modal.open
+  ){
+
+    sync().catch(handleError);
+
   }
+
 });
 
 start();
