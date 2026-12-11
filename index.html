@@ -1255,66 +1255,151 @@ function displayImage(im,url){
 
 }
 
+
+function testDriveImage(id,full=false){
+
+  const size = full ? 2400 : 1000;
+
+  const url =
+    'https://drive.google.com/thumbnail?id='+
+    encodeURIComponent(id)+'&sz=w'+size;
+
+  return new Promise(resolve=>{
+
+    const img = new Image();
+
+    let finished = false;
+
+    const finish = value=>{
+
+      if(finished)return;
+
+      finished = true;
+
+      clearTimeout(timer);
+
+      img.onload = null;
+      img.onerror = null;
+
+      resolve(value);
+
+    };
+
+    const timer = setTimeout(
+      ()=>finish(''),6000
+    );
+
+    img.onload = ()=>finish(url);
+
+    img.onerror = ()=>finish('');
+
+    img.src = url;
+
+  });
+
+}
+
 function requestImages(ids,full=false){
 
   ids = [...new Set(ids)];
 
   const prefix = full ? 'full:' : 'thumb:';
 
-  const newIds = ids.filter(
-    id=>!mediaCache.has(prefix+id)
-  );
+  ids.forEach(id=>{
 
-  if(newIds.length){
+    const key = prefix+id;
 
-    const request = get({
-      action:'images',
-      ids:newIds.join(','),
-      full:full?'1':''
-    },40000).then(x=>x.images || {});
+    if(mediaCache.has(key))return;
 
-    newIds.forEach(id=>{
+    const task = (async()=>{
 
-      const key = prefix+id;
+      // 1. Chargement rapide des photos publiques.
+      if(!full){
 
-      const promise = request.then(images=>{
+        const direct = await testDriveImage(id,false);
 
-        const raw = images[id];
+        if(direct)return direct;
 
-        // Compatible API 2, 3 et 4.
+      }
+
+      // 2. Recuperation par Apps Script.
+      // Compatible avec les API 2, 3 et 4.
+      try{
+
+        const result = await get({
+
+          action:'images',
+          ids:id,
+          full:full?'1':''
+
+        },25000);
+
+        const raw = result.images?.[id];
+
         const value = typeof raw==='string'
           ? raw
           : raw?.image;
 
-        if(!validDataImage(value)){
-          mediaCache.delete(key);
-          return '';
+        if(
+          typeof value==='string' &&
+          /^data:image\/(?:jpeg|png|webp|gif);base64,/i.test(value)
+        ){
+
+          return value;
+
         }
 
-        return value;
+        console.warn(
+          'EAH DRIVE :',
+          id,
+          raw?.error || 'Image non transmise'
+        );
 
-      }).catch(e=>{
+      }catch(e){
 
-        console.warn('EAH IMAGE',e.message);
+        console.warn(
+          'EAH API IMAGE :',
+          e.message
+        );
+
+      }
+
+      // 3. Derniere tentative par miniature Drive.
+      return await testDriveImage(id,full);
+
+    })().then(value=>{
+
+      if(!value){
+
         mediaCache.delete(key);
-        return '';
 
-      });
+      }
 
-      mediaCache.set(key,promise);
+      return value;
+
+    }).catch(()=>{
+
+      mediaCache.delete(key);
+
+      return '';
 
     });
 
-  }
+    mediaCache.set(key,task);
+
+  });
 
   return Promise.all(
+
     ids.map(id=>
       mediaCache.get(prefix+id) ||
       Promise.resolve('')
     )
+
   );
 
 }
+
 
 function runImageWorkers(){
 
