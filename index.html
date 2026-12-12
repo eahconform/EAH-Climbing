@@ -5,724 +5,572 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111f19">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 
 <title>EAH CLIMBING — Chaque prise. Un nouveau sommet.</title>
-
-<meta name="description" content="EAH Climbing, le passeport numérique de l'escalade. Blasons, certifications, cartes NFC et suivi sportif.">
-<meta property="og:title" content="EAH CLIMBING">
-<meta property="og:description" content="Chaque prise. Un nouveau sommet.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://eahconform.github.io/EAH-Climbing/">
+<meta name="description" content="EAH Climbing, votre passeport numérique de l'escalade. Blasons, certifications, cartes NFC et suivi sportif.">
 
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
-<link rel="preconnect" href="https://drive.google.com">
 
 <style>
 :root{
-  --bg:#111f19;
-  --panel:#192c23;
-  --panel2:#203a2e;
-  --line:#395247;
-  --gold:#dfc58e;
-  --white:#f7f3e8;
-  --muted:#b6c4b8;
-  --green:#77c997;
-  --red:#ef9898;
+ --bg:#111f19;
+ --panel:#192c23;
+ --panel2:#203a2e;
+ --line:#395247;
+ --gold:#dfc58e;
+ --white:#f7f3e8;
+ --muted:#b6c4b8;
+ --green:#77c997;
+ --red:#ef9898;
 }
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;color-scheme:dark}
 body{
-  margin:0;
-  background:var(--bg);
-  color:var(--white);
-  font-family:Arial,Helvetica,sans-serif;
-  line-height:1.6;
+ margin:0;
+ background:var(--bg);
+ color:var(--white);
+ font:15px/1.65 Arial,Helvetica,sans-serif;
 }
 
 a{color:inherit;text-decoration:none}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 img{display:block;max-width:100%}
-[hidden]{display:none!important}
 h1,h2,h3{line-height:1.2}
-p{color:var(--muted)}
-h1,h2,h3,p{overflow-wrap:anywhere}
+p{color:var(--muted);white-space:pre-line}
+small{color:var(--muted)}
+[hidden]{display:none!important}
 
 header{
-  position:sticky;
-  top:0;
-  z-index:50;
-  background:#111f19;
-  border-bottom:1px solid var(--line);
+ position:sticky;
+ top:0;
+ z-index:50;
+ background:#111f19;
+ border-bottom:1px solid var(--line);
 }
 
-.header-inner{
-  max-width:1700px;
-  min-height:84px;
-  padding:15px 3%;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
+.header{
+ max-width:1700px;
+ margin:auto;
+ padding:17px 3%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:22px;
 }
 
 .brand{
-  display:flex;
-  align-items:center;
-  gap:13px;
-  flex-shrink:0;
+ display:flex;
+ gap:13px;
+ align-items:center;
+ flex-shrink:0;
 }
 
-.brand svg{width:46px;color:var(--gold)}
+.brand svg{width:48px;color:var(--gold)}
 .brand strong{
-  display:block;
-  font:36px Georgia,serif;
-  letter-spacing:5px;
-  line-height:1;
+ font:36px Georgia,serif;
+ display:block;
+ letter-spacing:5px;
+ line-height:1;
 }
 
 .brand small{
-  display:block;
-  color:var(--gold);
-  font-size:11px;
-  letter-spacing:4px;
-  margin-top:5px;
+ color:var(--gold);
+ letter-spacing:4px;
+ font-size:11px;
 }
 
 nav{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:8px 17px;
+ display:flex;
+ gap:18px;
+ flex-wrap:wrap;
+ align-items:center;
 }
 
 nav a{
-  color:var(--muted);
-  font-size:13px;
-  padding:10px 0;
-  white-space:nowrap;
+ font-size:13px;
+ color:var(--muted);
+ padding:10px 0;
 }
 
-nav a:hover,nav a.active{color:var(--gold)}
+nav a.active,nav a:hover{color:var(--gold)}
 
-.header-actions{
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-
-#language,#menuButton{
-  border:1px solid var(--line);
-  background:var(--panel);
-  border-radius:9px;
-  color:var(--gold);
-  padding:10px;
-  width:auto;
-}
-
-#menuButton{display:none;font-size:21px}
-
-main{
-  max-width:1500px;
-  margin:auto;
-  padding:24px 4% 65px;
-  min-height:75vh;
-}
-
-.hero{
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  min-height:330px;
-  display:flex;
-  align-items:flex-end;
-  border:1px solid var(--line);
-  border-radius:20px;
-  margin-bottom:28px;
-  background:linear-gradient(140deg,#385445,#111f19);
-}
-
-.hero.home{min-height:570px}
-
-.hero-media{
-  position:absolute;
-  inset:0;
-  z-index:-2;
-}
-
-.hero-media .media{
-  width:100%;
-  height:100%;
-  border-radius:0;
-}
-
-.hero::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  background:linear-gradient(
-    90deg,
-    rgba(10,22,16,.91),
-    rgba(10,22,16,.48),
-    rgba(10,22,16,.12)
-  );
-}
-
-.hero-content{
-  max-width:900px;
-  padding:clamp(25px,6vw,80px);
-}
-
-.hero h1{
-  font:normal clamp(37px,5.2vw,75px)/1.12 Georgia,serif;
-  margin:14px 0 20px;
-}
-
-.hero p{
-  color:#e4e9e2;
-  font-size:18px;
-  max-width:650px;
-}
-
-.eyebrow{
-  color:var(--gold);
-  font-size:11px;
-  letter-spacing:3px;
-  font-weight:bold;
-  text-transform:uppercase;
-}
-
-.section-title{
-  margin:40px 0 22px;
-  font:normal clamp(27px,3vw,39px) Georgia,serif;
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:20px;
-}
-
-.grid.two{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-}
-
-.card{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:17px;
-  overflow:hidden;
-  box-shadow:0 10px 26px #0002;
-}
-
-.card-photo{
-  display:block;
-  width:100%;
-  border:0;
-  padding:0;
-  background:var(--panel2);
-  aspect-ratio:4/3;
-  overflow:hidden;
-}
-
-.media{
-  width:100%;
-  height:100%;
-  position:relative;
-  overflow:hidden;
-  background:
-    linear-gradient(145deg,#2c493a,#16291f);
-}
-
-.media img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  position:relative;
-  z-index:1;
-}
-
-.media.contain img{
-  object-fit:contain;
-  padding:14px;
-}
-
-.media-placeholder{
-  position:absolute;
-  inset:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  opacity:.3;
-}
-
-.media-placeholder svg{width:25%;max-width:130px}
-
-.media.ready .media-placeholder{
-  display:none;
-}
-
-.card-photo img{
-  transition:transform .35s;
-}
-
-.card-photo:hover img{
-  transform:scale(1.035);
-}
-
-.card-content{padding:22px}
-.card-content h3{margin:8px 0 12px;font-size:22px}
-.card-content p{white-space:pre-line}
-
-.panel{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:clamp(20px,4vw,36px);
-  margin:18px 0;
-}
-
-.panel h2,.panel h3{margin-top:0}
-.form-card{max-width:850px;margin:25px auto}
-
-.actions,.tabs{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:10px;
-  margin:18px 0;
-}
-
-.btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:45px;
-  padding:12px 19px;
-  background:var(--gold);
-  color:#17291f;
-  border:1px solid var(--gold);
-  border-radius:9px;
-  font-size:14px;
-  font-weight:bold;
-}
-
-.btn:hover{filter:brightness(1.1)}
-
-.btn.secondary{
-  color:var(--gold);
-  background:transparent;
-  border-color:var(--line);
-}
-
-.btn.secondary:hover,.btn.selected{
-  background:var(--panel2);
-  border-color:var(--gold);
-}
-
-.btn:disabled{
-  opacity:.55;
-  cursor:wait;
-}
-
-.fields{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:16px;
-  margin:15px 0;
-}
-
-.field{
-  display:flex;
-  flex-direction:column;
-  gap:7px;
-  color:var(--muted);
-  font-size:13px;
-}
+.header-actions{display:flex;gap:8px;align-items:center}
 
-.wide{grid-column:1/-1}
-
-input,select,textarea{
-  width:100%;
-  min-width:0;
-  padding:12px;
-  background:#112219;
-  color:var(--white);
-  border:1px solid var(--line);
-  border-radius:8px;
-  outline:none;
-}
-
-input:focus,select:focus,textarea:focus{
-  border-color:var(--gold);
-}
-
-textarea{min-height:100px;resize:vertical}
-
-.check{
-  display:flex;
-  align-items:flex-start;
-  gap:10px;
-  color:var(--muted);
-  font-size:14px;
-}
-
-.check input{
-  flex:0 0 18px;
-  width:18px;
-  height:18px;
-  accent-color:var(--gold);
-}
-
-.status{
-  font-size:14px;
-  color:var(--gold);
-  margin-top:12px;
-  white-space:pre-line;
-}
-
-.status.error{color:var(--red)}
-.status.success{color:var(--green)}
-
-.notice{
-  background:#23382c;
-  border:1px solid var(--line);
-  border-left:3px solid var(--gold);
-  padding:16px;
-  border-radius:8px;
-  margin:16px 0;
-  color:var(--muted);
-}
-
-.empty{
-  text-align:center;
-  padding:28px;
-  border:1px dashed var(--line);
-  border-radius:12px;
-  color:var(--muted);
-}
-
-.tags{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin:12px 0;
-}
-
-.tag{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  background:var(--panel2);
-  border:1px solid var(--line);
-  border-radius:30px;
-  padding:5px 12px;
-  font-size:12px;
-}
-
-.dot{
-  width:12px;
-  height:12px;
-  border:1px solid #ffffff50;
-  border-radius:50%;
-  display:inline-block;
-}
-
-.details{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
-  margin:16px 0;
-}
-
-.detail{
-  background:#12241b;
-  border:1px solid var(--line);
-  border-radius:9px;
-  padding:13px;
-  overflow-wrap:anywhere;
-}
-
-.detail small{
-  display:block;
-  color:var(--gold);
-  font-size:10px;
-  letter-spacing:1px;
-  text-transform:uppercase;
-  margin-bottom:5px;
-}
-
-.price{
-  font:30px Georgia,serif;
-  color:var(--gold);
-  margin:15px 0;
-}
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;
-  margin:20px 0;
-}
-
-.stat{
-  text-align:center;
-  background:var(--panel2);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:20px 10px;
+#menu{
+ display:none;
+ color:var(--gold);
+ border:1px solid var(--line);
+ background:var(--panel);
+ border-radius:9px;
+ padding:9px 14px;
+ font-size:21px;
 }
 
-.stat strong{
-  display:block;
-  color:var(--gold);
-  font-size:30px;
-}
-
-.stat small{font-size:12px;color:var(--muted)}
-
-.nfc-card{
-  margin:20px 0;
-  padding:25px;
-  border:1px solid #af9562;
-  border-radius:16px;
-  background:linear-gradient(130deg,#34513f,#1a3025);
-}
-
-.nfc-card h2{
-  color:var(--gold);
-  font:36px Georgia,serif;
-  letter-spacing:2px;
-  margin:14px 0;
-}
-
-.exercise{
-  margin:14px 0;
-  padding:20px;
-  background:#14271d;
-  border:1px solid var(--line);
-  border-radius:11px;
-}
-
-.exercise.good{
-  background:#193a28;
-  border-color:#518b63;
-}
-
-.exercise.bad{
-  background:#382424;
-  border-color:#925757;
-}
-
-.video-wrap{
-  width:100%;
-  aspect-ratio:16/9;
-  border-radius:12px;
-  overflow:hidden;
-  background:#000;
-  margin:15px 0;
-}
-
-.video-wrap iframe,.video-wrap video{
-  width:100%;
-  height:100%;
-  border:0;
-}
-
-dialog{
-  width:min(950px,95vw);
-  max-height:92dvh;
-  background:var(--panel);
-  color:var(--white);
-  border:1px solid #a68e5c;
-  border-radius:17px;
-  padding:0;
-  overflow:hidden;
-  box-shadow:0 20px 80px #0008;
-}
-
-dialog[open]{
-  display:flex;
-  flex-direction:column;
-}
-
-dialog::backdrop{
-  background:rgba(0,0,0,.8);
-  backdrop-filter:blur(4px);
-}
-
-.modal-head{
-  flex-shrink:0;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:13px 20px;
-  border-bottom:1px solid var(--line);
-}
-
-.modal-close{
-  color:var(--gold);
-  background:var(--panel2);
-  border:1px solid var(--line);
-  border-radius:50%;
-  height:39px;
-  width:39px;
-  font-size:24px;
-}
-
-#modalBody{
-  padding:24px;
-  overflow:auto;
-  min-height:0;
-}
-
-.modal-image{
-  margin:18px 0;
-  height:clamp(200px,42vh,420px);
-  border-radius:12px;
-  overflow:hidden;
-}
-
-.modal-image .media img{
-  object-fit:contain;
-  padding:10px;
-}
-
-.modal-layout{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  align-items:start;
-  gap:24px;
-}
+#lang{width:auto;padding:10px}
 
 #connection{
-  padding:6px 12px;
-  text-align:center;
-  font-size:11px;
-  color:var(--muted);
+ font-size:11px;
+ text-align:center;
+ padding:6px 12px;
+ background:#15251c;
+ color:var(--muted);
 }
 
 #connection.online{color:var(--green)}
 #connection.offline{color:var(--red)}
 
-.loading{
-  padding:30px;
-  text-align:center;
-  color:var(--gold);
+main{
+ max-width:1500px;
+ margin:auto;
+ padding:25px 4% 65px;
+ min-height:75vh;
 }
 
+.hero{
+ position:relative;
+ min-height:315px;
+ isolation:isolate;
+ display:flex;
+ align-items:center;
+ overflow:hidden;
+ background:linear-gradient(125deg,#294535,#111f19);
+ border:1px solid var(--line);
+ border-radius:20px;
+ margin-bottom:30px;
+}
+
+.hero.home{min-height:570px}
+.hero-media{position:absolute;inset:0;z-index:-2}
+.hero-media .media{height:100%;width:100%;aspect-ratio:auto}
+.hero-media img{width:100%;height:100%;object-fit:cover}
+
+.hero:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:-1;
+ background:linear-gradient(
+  90deg,rgba(9,24,16,.91),
+  rgba(9,24,16,.5),
+  rgba(9,24,16,.14)
+ );
+}
+
+.hero-content{
+ padding:clamp(25px,6vw,80px);
+ max-width:950px;
+}
+
+.hero h1{
+ font:normal clamp(38px,5vw,76px)/1.08 Georgia,serif;
+ margin:14px 0 20px;
+}
+
+.hero p{
+ color:#e4e9e2;
+ font-size:17px;
+ max-width:680px;
+}
+
+.eyebrow{
+ text-transform:uppercase;
+ color:var(--gold);
+ letter-spacing:3px;
+ font-size:11px;
+ font-weight:bold;
+}
+
+.section{
+ margin:36px 0 20px;
+ font:normal clamp(28px,4vw,40px) Georgia,serif;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:20px;
+}
+
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.card{
+ overflow:hidden;
+ border:1px solid var(--line);
+ border-radius:16px;
+ background:var(--panel);
+ box-shadow:0 10px 30px #00000017;
+}
+
+.card-photo{
+ padding:0;
+ margin:0;
+ border:0;
+ display:block;
+ width:100%;
+ background:var(--panel2);
+}
+
+.media{
+ width:100%;
+ aspect-ratio:4/3;
+ overflow:hidden;
+ position:relative;
+ background:linear-gradient(135deg,#294738,#17291f);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.media img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ position:relative;
+ transition:transform .3s;
+}
+
+.media.contain img{
+ object-fit:contain;
+ padding:15px;
+}
+
+.card-photo:hover img{transform:scale(1.035)}
+
+.media-status{
+ position:absolute;
+ inset:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ color:#c0caba;
+ font-size:12px;
+ text-align:center;
+}
+
+.media.loaded .media-status{display:none}
+.media.loaded img{visibility:visible}
+.media:not(.loaded) img{visibility:hidden}
+
+.card-body{padding:22px}
+.card h3{margin:8px 0 12px;font-size:23px}
+.card p{margin:9px 0 16px}
+
+.panel{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:clamp(20px,4vw,35px);
+ margin:20px 0;
+}
+
+.panel h2,.panel h3{margin-top:0}
+
+.actions,.tabs{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ margin:18px 0;
+}
+
+.btn{
+ display:inline-flex;
+ justify-content:center;
+ align-items:center;
+ border:1px solid var(--gold);
+ background:var(--gold);
+ color:var(--bg);
+ border-radius:9px;
+ min-height:44px;
+ padding:12px 19px;
+ font-weight:bold;
+ font-size:13px;
+}
+
+.btn.secondary{
+ background:transparent;
+ border-color:var(--line);
+ color:var(--gold);
+}
+
+.btn:hover{filter:brightness(1.15)}
+.btn.selected{border-color:var(--gold);background:var(--panel2)}
+.btn:disabled{opacity:.55;cursor:wait}
+
+.tag{
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ border:1px solid var(--line);
+ border-radius:30px;
+ padding:5px 13px;
+ font-size:12px;
+ background:var(--panel2);
+}
+
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.dot{width:12px;height:12px;border-radius:50%;border:1px solid #fff5}
+.price{font:32px Georgia,serif;color:var(--gold)}
+
+.form-card{max-width:850px;margin:25px auto}
+
+.fields{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px;
+ margin:18px 0;
+}
+
+.field{
+ display:flex;
+ flex-direction:column;
+ gap:6px;
+ color:var(--muted);
+ font-size:13px;
+}
+
+.wide{grid-column:1/-1}
+
+input,textarea,select{
+ background:#12241b;
+ border:1px solid var(--line);
+ color:var(--white);
+ border-radius:8px;
+ padding:12px;
+ width:100%;
+ min-width:0;
+ outline:none;
+}
+
+input:focus,textarea:focus,select:focus{
+ border-color:var(--gold);
+}
+
+textarea{min-height:100px;resize:vertical}
+
+.check{
+ display:flex;
+ align-items:flex-start;
+ gap:10px;
+ color:var(--muted);
+ font-size:13px;
+}
+
+.check input{
+ width:18px;
+ height:18px;
+ flex-shrink:0;
+ accent-color:var(--gold);
+}
+
+.notice,.empty{
+ border:1px solid var(--line);
+ border-radius:9px;
+ background:#20362a;
+ color:var(--muted);
+ padding:18px;
+ margin:16px 0;
+}
+
+.empty{text-align:center;border-style:dashed}
+
+.status{margin-top:12px;color:var(--gold);white-space:pre-line}
+.status.error{color:var(--red)}
+
+.nfc{
+ border:1px solid var(--gold);
+ background:linear-gradient(125deg,#2c493a,#172c21);
+ border-radius:18px;
+ padding:25px;
+ margin:20px 0;
+}
+
+.nfc h2{
+ font:36px Georgia,serif;
+ color:var(--gold);
+ margin:14px 0;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:12px;
+ margin:20px 0;
+}
+
+.stat{
+ background:var(--panel2);
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:19px 10px;
+ text-align:center;
+}
+
+.stat strong{display:block;font-size:28px;color:var(--gold)}
+
+.exercise{
+ padding:20px;
+ background:#14271d;
+ border:1px solid var(--line);
+ border-radius:12px;
+ margin:15px 0;
+}
+
+.exercise.good{background:#173626;border-color:#528d63}
+.exercise.bad{background:#352323;border-color:#925252}
+
+.video{
+ width:100%;
+ aspect-ratio:16/9;
+ background:#000;
+ border-radius:10px;
+ overflow:hidden;
+ margin:20px 0;
+}
+
+.video iframe,.video video{
+ width:100%;
+ height:100%;
+ border:0;
+}
+
+dialog{
+ padding:0;
+ color:var(--white);
+ background:var(--panel);
+ border:1px solid var(--gold);
+ border-radius:17px;
+ width:min(940px,94vw);
+ max-height:90dvh;
+ overflow:auto;
+}
+
+dialog::backdrop{background:#000c}
+
+.modal-head{
+ position:sticky;
+ top:0;
+ z-index:5;
+ padding:13px 20px;
+ background:var(--panel);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid var(--line);
+}
+
+#close{
+ border-radius:50%;
+ border:1px solid var(--line);
+ background:var(--panel2);
+ color:var(--gold);
+ font-size:24px;
+ width:40px;
+ height:40px;
+}
+
+#modalBody{padding:24px}
+
+.modal-image{
+ margin:18px 0;
+ background:#13251c;
+ border-radius:12px;
+ overflow:hidden;
+}
+
+.modal-image .media{
+ aspect-ratio:auto;
+ min-height:180px;
+ max-height:440px;
+}
+
+.modal-image img{
+ max-height:440px;
+ object-fit:contain;
+}
+
+.link{color:var(--gold);text-decoration:underline;overflow-wrap:anywhere}
+
 footer{
-  padding:40px 5%;
-  background:#0d1913;
-  text-align:center;
-  border-top:1px solid var(--line);
+ border-top:1px solid var(--line);
+ background:#0d1913;
+ padding:45px 5%;
+ text-align:center;
 }
 
 footer .actions{justify-content:center}
-footer p{font-size:12px}
 
 .footer-brand{
-  color:var(--gold);
-  font:25px Georgia,serif;
-  letter-spacing:4px;
+ font:27px Georgia,serif;
+ letter-spacing:4px;
+ color:var(--gold);
 }
 
 @media(max-width:1150px){
 
-  #menuButton{display:block}
+ #menu{display:block}
 
-  nav{
-    display:none;
-    position:absolute;
-    top:100%;
-    left:0;
-    right:0;
-    padding:15px 5%;
-    background:#15251c;
-    border-bottom:1px solid var(--line);
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    max-height:75dvh;
-    overflow:auto;
-  }
+ nav{
+  display:none;
+  position:absolute;
+  top:100%;
+  left:0;
+  right:0;
+  background:var(--panel);
+  padding:18px 4%;
+  border-bottom:1px solid var(--line);
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  max-height:75dvh;
+  overflow:auto;
+  gap:8px;
+ }
 
-  nav.open{display:grid}
+ nav.open{display:grid}
 
-  nav a{
-    background:var(--panel2);
-    border:1px solid var(--line);
-    border-radius:8px;
-    padding:12px;
-  }
+ nav a{
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:12px;
+ }
 }
 
 @media(max-width:850px){
 
-  .grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-
-  .hero.home{min-height:460px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero.home{min-height:480px}
 }
 
-@media(max-width:580px){
+@media(max-width:550px){
 
-  main{padding:15px 4% 45px}
-  .header-inner{min-height:74px;padding:12px 4%}
+ .brand svg{width:34px}
+ .brand strong{font-size:27px}
+ .brand small{font-size:9px;letter-spacing:3px}
+ .header{padding:12px 4%;gap:8px}
 
-  .brand strong{font-size:27px}
-  .brand small{font-size:9px}
-  .brand svg{width:35px}
+ main{padding:15px 4% 45px}
 
-  .hero{min-height:260px}
-  .hero.home{min-height:440px}
-  .hero-content{padding:25px}
-  .hero p{font-size:15px}
+ .grid,.grid.two,.fields{
+  grid-template-columns:1fr;
+ }
 
-  .grid,.grid.two,.fields,.details,.modal-layout{
-    grid-template-columns:1fr;
-  }
+ .hero{min-height:270px;border-radius:14px}
+ .hero.home{min-height:475px}
+ .hero-content{padding:24px}
+ .hero h1{font-size:40px}
 
-  .card-photo{aspect-ratio:16/11}
-  .panel{padding:19px}
-  .stats{gap:7px}
-  .stat{padding:12px 5px}
-  .stat strong{font-size:23px}
-  .stat small{font-size:10px}
+ .media{aspect-ratio:16/11}
 
-  #modalBody{padding:17px}
-  .modal-image{height:240px}
+ .stat{padding:12px 5px}
+ .stat strong{font-size:23px}
+ .stat small{font-size:10px}
+
+ .btn{padding:11px 14px}
+ #modalBody{padding:16px}
 }
-
-@media print{
-
-  body *{visibility:hidden}
-
-  dialog[open],dialog[open] *{
-    visibility:visible;
-    background:white!important;
-    color:black!important;
-  }
-
-  dialog[open]{
-    position:absolute;
-    inset:0;
-    width:100%;
-    margin:0;
-    max-width:none;
-    max-height:none;
-    border:0;
-    overflow:visible;
-  }
-
-  #modalBody{overflow:visible}
-  .modal-head,.no-print{display:none!important}
-}
-
 </style>
 </head>
 
@@ -730,292 +578,165 @@ footer p{font-size:12px}
 
 <header>
 
-  <div class="header-inner">
+ <div class="header">
 
-    <a class="brand" href="#accueil">
+  <a class="brand" href="#accueil">
 
-      <svg viewBox="0 0 60 60" fill="none">
-        <path d="M4 49L22 12L33 32L42 18L56 49H4Z"
-          stroke="currentColor"
-          stroke-width="2.5"
-          stroke-linejoin="round"/>
-        <path d="M15 29L22 34L29 25M36 29L42 34L47 29"
-          stroke="currentColor"
-          stroke-width="2"/>
-      </svg>
+   <svg viewBox="0 0 60 60" fill="none" aria-hidden="true">
+    <path d="M4 49L22 12L33 32L42 18L56 49H4Z"
+     stroke="currentColor"
+     stroke-width="2.5"
+     stroke-linejoin="round"/>
+    <path d="M15 29L22 34L29 25M36 29L42 34L47 29"
+     stroke="currentColor" stroke-width="2"/>
+   </svg>
 
-      <div>
-        <strong>EAH</strong>
-        <small>CLIMBING</small>
-      </div>
+   <div>
+    <strong>EAH</strong>
+    <small>CLIMBING</small>
+   </div>
 
-    </a>
+  </a>
 
-    <nav id="nav"></nav>
+  <nav id="nav"></nav>
 
-    <div class="header-actions">
+  <div class="header-actions">
 
-      <select id="language" aria-label="Langue">
-        <option value="fr">FR</option>
-        <option value="en">EN</option>
-        <option value="es">ES</option>
-        <option value="de">DE</option>
-        <option value="it">IT</option>
-      </select>
+   <select id="lang" aria-label="Langue">
+    <option value="fr">FR</option>
+    <option value="en">EN</option>
+    <option value="es">ES</option>
+    <option value="de">DE</option>
+    <option value="it">IT</option>
+   </select>
 
-      <button id="menuButton" type="button"
-        aria-label="Menu" aria-expanded="false">
-        ☰
-      </button>
-
-    </div>
+   <button id="menu" aria-label="Menu" type="button">☰</button>
 
   </div>
 
+ </div>
+
 </header>
 
-<div id="connection" role="status"></div>
+<div id="connection" role="status">Connexion à EAH Climbing…</div>
 
 <main id="app"></main>
 
 <footer>
 
-  <div class="footer-brand">EAH CLIMBING</div>
+ <div class="footer-brand">EAH CLIMBING</div>
+ <p>Chaque prise. Un nouveau sommet.</p>
 
-  <div class="actions">
+ <div class="actions">
 
-    <button class="btn secondary" data-action="legal"
-      data-label="Mentions légales"></button>
+  <button class="btn secondary" data-act="legal">Mentions légales</button>
+  <button class="btn secondary" data-act="privacy">Confidentialité</button>
+  <a class="btn secondary" href="mailto:goin.eah@gmail.com">Contact</a>
+  <a class="btn secondary" href="#coach">Espace coach</a>
 
-    <button class="btn secondary" data-action="privacy"
-      data-label="Confidentialité"></button>
+ </div>
 
-    <a class="btn secondary"
-      href="mailto:goin.eah@gmail.com"
-      data-label="Contact"></a>
-
-    <a class="btn secondary"
-      href="#coach"
-      data-label="Espace coach"></a>
-
-  </div>
-
-  <p>© <span id="year"></span> Emeric GOIN — EAH Conformité</p>
-  <p>Site réalisé par EAH Conformité.</p>
+ <small>© Emeric GOIN — EAH Conformité</small>
+ <p>Site réalisé par EAH Conformité.</p>
 
 </footer>
 
 <dialog id="modal">
 
-  <div class="modal-head">
+ <div class="modal-head">
+  <span class="eyebrow">EAH CLIMBING</span>
+  <button id="close" type="button" aria-label="Fermer">×</button>
+ </div>
 
-    <span class="eyebrow">EAH CLIMBING</span>
-
-    <button class="modal-close"
-      data-action="close"
-      aria-label="Fermer">×</button>
-
-  </div>
-
-  <div id="modalBody"></div>
+ <div id="modalBody"></div>
 
 </dialog>
 
 <script>
 "use strict";
 
-/********************************************************
- CONFIGURATION EAH CLIMBING UNIQUEMENT
-********************************************************/
+/************************************************************
+ CONFIGURATION
+************************************************************/
 
-const SITE_URL =
-  'https://eahconform.github.io/EAH-Climbing/';
+const SITE='https://eahconform.github.io/EAH-Climbing/';
 
-const API_URL =
-  'https://script.google.com/macros/s/AKfycbw7YGF6_w88jUtt7rH5R4NneL_Acp7QdNSuunPPFLeE0MIfGWS-Q9HAtMcPhhYwyuc/exec';
+const API='https://script.google.com/macros/library/d/1nCXKUsXjRT4zPSU1SqObOuJvPJt1en-UDQ9CZipIJuM_wZoOdVh3X_fi/1';
 
 const CONTACT='goin.eah@gmail.com';
-
-const CACHE_KEY='EAH_CLIMBING_PUBLIC_V6';
-const SESSION_KEY='EAH_CLIMBING_SESSION_V6';
-const LANG_KEY='EAH_CLIMBING_LANG_V6';
-
-const SYNC_INTERVAL=20000;
+const VERSION='EAH-CLIMBING-NEW-2026';
 
 const NAV=[
-  ['accueil','Accueil'],
-  ['videos','Vidéos'],
-  ['blasons','Blasons'],
-  ['certifications','Certifications'],
-  ['population','Population'],
-  ['disciplines','Disciplines'],
-  ['blocs','Nos blocs'],
-  ['actualites','Actualités'],
-  ['boutique','Boutique'],
-  ['profil','Mon profil']
+ ['accueil','Accueil'],
+ ['videos','Vidéos'],
+ ['blasons','Blasons'],
+ ['certifications','Certifications'],
+ ['population','Population'],
+ ['disciplines','Disciplines'],
+ ['blocs','Nos blocs'],
+ ['actualites','Actualités'],
+ ['boutique','Boutique'],
+ ['profil','Mon profil']
 ];
 
 const DISCS=[
-  ['bloc','Bloc'],
-  ['voie','Voie'],
-  ['vitesse','Vitesse'],
-  ['outdoor','Outdoor'],
-  ['club','Club']
+ ['bloc','Bloc'],['voie','Voie'],
+ ['vitesse','Vitesse'],['outdoor','Outdoor'],
+ ['club','Club']
 ];
 
 const COLORS=[
-  'Blanc','Orange','Vert','Bleu','Rouge','Noir','Violet'
+ 'Blanc','Orange','Vert','Bleu',
+ 'Rouge','Noir','Violet'
 ];
 
 const HEX=[
-  '#e9ebe5','#e68b36','#5c9b65',
-  '#5285ca','#c94646','#171717','#9664b7'
+ '#f2f1e9','#e58b39','#5ca568','#5489cf',
+ '#cf4e4e','#171717','#9666bc'
 ];
 
 const GRADES=[
-  '3a','3b','3c','4a','4b','4c',
-  '5a','5b','5c','6a','6a+','6b','6b+',
-  '6c','6c+','7a','7a+','7b','7b+',
-  '7c','7c+','8a','8a+','8b','8b+',
-  '8c','8c+','9a','9a+','9b','9b+','9c'
+ '3a','3b','3c','4a','4b','4c',
+ '5a','5b','5c','6a','6a+','6b','6b+',
+ '6c','6c+','7a','7a+','7b','7b+',
+ '7c','7c+','8a','8a+','8b','8b+',
+ '8c','8c+','9a','9a+','9b','9b+','9c'
 ];
 
 const BOUNDS=[
-  ['3a','3c'],
-  ['4a','4c'],
-  ['5a','5c'],
-  ['6a','6b+'],
-  ['6c','7a'],
-  ['7a','7b'],
-  ['7b+','9c']
+ ['3a','3c'],['4a','4c'],['5a','5c'],
+ ['6a','6b+'],['6c','7a'],['7a','7b'],
+ ['7b+','9c']
 ];
 
-const CRITERIA={
-  bloc:[
-    'Départ conforme aux positions imposées',
-    'Enchaînement sans chute ni retour au sol',
-    'Respect des prises et limites du bloc',
-    'Arrivée conforme et stabilisée'
-  ],
-  voie:[
-    'Départ et itinéraire conformes',
-    'Enchaînement sans chute ni aide',
-    'Assurage conforme au mode annoncé',
-    'Fin de voie atteinte conformément aux règles'
-  ]
+const TABS={
+ videos:'VIDEOS',
+ blasons:'BLAZONS',
+ disciplines:'DISCIPLINES',
+ blocs:'NOS_BLOCS',
+ actualites:'ACTUALITES',
+ boutique:'BOUTIQUE'
 };
 
-const PUBLIC_TABS=[
-  'PAGES','DISCIPLINES','BLAZONS',
-  'VIDEOS','NOS_BLOCS','ACTUALITES','BOUTIQUE'
-];
-
-const CONTENT={
-  disciplines:'DISCIPLINES',
-  blasons:'BLAZONS',
-  videos:'VIDEOS',
-  blocs:'NOS_BLOCS',
-  actualites:'ACTUALITES',
-  boutique:'BOUTIQUE'
+const PHOTOS={
+ bloc:'drive:1WgKc8BPcC-3eAN2an1WWf2VWXPmZHEBJ',
+ voie:'drive:15ByQHD1IC-DEP7OBYGpxR94SolHvnBQy',
+ vitesse:'drive:1dgYHY7e2kjEheZBepMFOKZw4n6lZmdip',
+ outdoor:'drive:11UEyzFz8SS_zkBCx_pjHxv1x9z7KcsLz',
+ club:'drive:12vI0hcldHsGhv6WpbniK9PlNFv0NO8iY'
 };
 
-/********************************************************
- VRAIES IMAGES CLIMBING
- Secours avant la synchronisation Google Sheets.
-********************************************************/
-
-const CLIMBING_PHOTOS={
-
-  bloc:'drive:1WgKc8BPcC-3eAN2an1WWf2VWXPmZHEBJ',
-
-  voie:'drive:15ByQHD1IC-DEP7OBYGpxR94SolHvnBQy',
-
-  vitesse:'drive:1dgYHY7e2kjEheZBepMFOKZw4n6lZmdip',
-
-  outdoor:'drive:11UEyzFz8SS_zkBCx_pjHxv1x9z7KcsLz',
-
-  club:'drive:12vI0hcldHsGhv6WpbniK9PlNFv0NO8iY'
-};
-
-const BADGES={
-
-  Blanc:SITE_URL+'blazon-blanc.png',
-  Orange:SITE_URL+'blazon-orange.png',
-  Vert:SITE_URL+'blazon-vert.png',
-  Bleu:SITE_URL+'blazon-bleu.png',
-  Rouge:SITE_URL+'blazon-rouge.png',
-  Noir:SITE_URL+'blazon-noir.png',
-  Violet:SITE_URL+'blazon-violet.png'
-};
-
-const PAGE_FALLBACK={
-
-  accueil:'outdoor',
-  disciplines:'bloc',
-  population:'club',
-  certifications:'voie',
-  videos:'voie',
-  blocs:'bloc',
-  actualites:'club',
-  boutique:'outdoor',
-  profil:'outdoor'
-};
-
-/********************************************************
- DONNEES INITIALES
-********************************************************/
-
-let catalog={
-
-  revision:'initial',
-
-  colors:COLORS,
-  grades:GRADES,
-  criteria:CRITERIA,
-
-  legal:{
-    EDITEUR:'Emeric GOIN — EAH Conformité',
-    CONTACT,
-    PRIX_PROFIL:'40'
-  },
-
-  PAGES:[],
-
-  DISCIPLINES:DISCS.map(([ID,TITRE])=>({
-
-    ID,TITRE,
-
-    DESCRIPTION:({
-
-      bloc:'Des mouvements courts et intenses.',
-      voie:'Technique, endurance et maîtrise.',
-      vitesse:'Précision et rapidité.',
-      outdoor:'Escalade en milieu naturel.',
-      club:'Apprendre et progresser ensemble.'
-
-    })[ID],
-
-    IMAGE:CLIMBING_PHOTOS[ID],
-
-    ACTIF:'OUI'
-  })),
-
-  BLAZONS:COLORS.map((COULEUR,i)=>({
-
-    ID:'BZ-'+COULEUR.toLowerCase(),
-    COULEUR,
-    COTATIONS:BOUNDS[i].join(' – '),
-    DESCRIPTION:'Niveau '+(i+1),
-    IMAGE:BADGES[COULEUR],
-    CRITERES_BLOC:CRITERIA.bloc.join('\n'),
-    CRITERES_VOIE:CRITERIA.voie.join('\n'),
-    ACTIF:'OUI'
-  })),
-
-  VIDEOS:[],
-  NOS_BLOCS:[],
-  ACTUALITES:[],
-  BOUTIQUE:[]
+const FALLBACK={
+ accueil:'outdoor',
+ disciplines:'bloc',
+ population:'club',
+ blasons:'bloc',
+ videos:'voie',
+ certifications:'voie',
+ blocs:'bloc',
+ actualites:'club',
+ boutique:'outdoor',
+ profil:'outdoor'
 };
 
 const $=s=>document.querySelector(s);
@@ -1024,41 +745,59 @@ const app=$('#app');
 const modal=$('#modal');
 const modalBody=$('#modalBody');
 
-let account=null;
+let catalog={
+ app:'EAH_CLIMBING',
+ revision:'initial',
+ legal:{},
+ colors:COLORS,
+ grades:GRADES,
+ criteria:{bloc:[],voie:[]},
+ PAGES:[],
+ DISCIPLINES:DISCS.map(([ID,TITRE])=>({
+  ID,TITRE,IMAGE:PHOTOS[ID],ACTIF:'OUI'
+ })),
+ BLAZONS:COLORS.map((COULEUR,i)=>({
+  ID:'BZ-'+COULEUR,
+  COULEUR,
+  COTATIONS:BOUNDS[i].join(' – '),
+  IMAGE:SITE+'blazon-'+COULEUR.toLowerCase()+'.png'
+ })),
+ VIDEOS:[],
+ NOS_BLOCS:[],
+ ACTUALITES:[],
+ BOUTIQUE:[]
+};
+
+let page='accueil';
+let token='';
 let session='';
 let role='';
-let token='';
-
-let currentPage='accueil';
-let authMode='login';
-let authEmail='';
-let authMessage='';
+let account=null;
 
 let profileTab='dashboard';
 let coachTab='queue';
 
-let routeVersion=0;
-let connected=false;
-let syncing=false;
+let routeEpoch=0;
+let authMode='loginRequest';
+let emailMemory='';
+let requestId=crypto.randomUUID();
+
+let syncPromise=null;
+let online=false;
 let pendingRefresh=false;
 
-let searchResults=[];
-let searchDone=false;
-
-let certRequest=makeId();
-
-const items=new Map();
+const detailsMap=new Map();
 const imageCache=new Map();
-const imagePending=new Map();
+const imageRequests=new Map();
 
+let imageQueue=[];
 let imageWorkers=0;
-const imageJobs=[];
 
-/********************************************************
- LANGUES
-********************************************************/
+/************************************************************
+ LANGUES — INTERFACE PRINCIPALE
+************************************************************/
 
-const translationRows=`
+const LANG=`
 Accueil|Home|Inicio|Startseite|Home
 Vidéos|Videos|Vídeos|Videos|Video
 Blasons|Badges|Insignias|Abzeichen|Distintivi
@@ -1070,4068 +809,3020 @@ Actualités|News|Noticias|Aktuelles|Notizie
 Boutique|Shop|Tienda|Shop|Negozio
 Mon profil|My profile|Mi perfil|Mein Profil|Il mio profilo
 Chaque prise. Un nouveau sommet.|Every hold. A new summit.|Cada presa. Una nueva cima.|Jeder Griff. Ein neuer Gipfel.|Ogni presa. Una nuova vetta.
-Explorez, grimpez, progressez.|Explore, climb, improve.|Explora, escala, progresa.|Entdecken, klettern, verbessern.|Esplora, arrampicati, migliora.
 Explorer|Explore|Explorar|Entdecken|Esplora
 Créer mon profil|Create my profile|Crear mi perfil|Profil erstellen|Crea il mio profilo
 Connexion|Sign in|Iniciar sesión|Anmelden|Accedi
-Me connecter|Sign in|Iniciar sesión|Anmelden|Accedi
 Déconnexion|Sign out|Cerrar sesión|Abmelden|Esci
 Prénom|First name|Nombre|Vorname|Nome
 Nom|Last name|Apellido|Nachname|Cognome
 Adresse e-mail|Email address|Correo electrónico|E-Mail-Adresse|Indirizzo email
-Mot de passe|Password|Contraseña|Passwort|Password
-Mot de passe oublié|Forgot password|Olvidé mi contraseña|Passwort vergessen|Password dimenticata
-Code reçu par e-mail|Email verification code|Código recibido por correo|E-Mail-Code|Codice ricevuto via email
-Nouveau mot de passe|New password|Nueva contraseña|Neues Passwort|Nuova password
-Finaliser mon activation|Complete activation|Completar activación|Aktivierung abschließen|Completa attivazione
-Réinitialiser mon mot de passe|Reset password|Restablecer contraseña|Passwort zurücksetzen|Reimposta password
+Code reçu par e-mail|Email verification code|Código por correo|E-Mail-Code|Codice email
 Recevoir mon code|Receive my code|Recibir mi código|Code erhalten|Ricevi il codice
-Activer ma carte NFC|Activate my NFC card|Activar mi tarjeta NFC|NFC-Karte aktivieren|Attiva la carta NFC
-Code d’activation reçu|Activation code received|Código de activación recibido|Aktivierungscode erhalten|Codice di attivazione ricevuto
-Code de récupération reçu|Recovery code received|Código de recuperación recibido|Wiederherstellungscode erhalten|Codice di recupero ricevuto
+Valider|Confirm|Validar|Bestätigen|Conferma
+Enregistrer|Save|Guardar|Speichern|Salva
 Discipline|Discipline|Disciplina|Disziplin|Disciplina
 Présentation|About me|Presentación|Vorstellung|Presentazione
 Description|Description|Descripción|Beschreibung|Descrizione
-Rendre mon profil public|Make my profile public|Hacer público mi perfil|Profil veröffentlichen|Rendi pubblico il mio profilo
-Bloc|Bouldering|Bloque|Bouldern|Boulder
-Voie|Lead climbing|Escalada de dificultad|Seilklettern|Arrampicata con corda
-Vitesse|Speed climbing|Velocidad|Speedklettern|Velocità
-Outdoor|Outdoor|Al aire libre|Outdoor|Outdoor
-Club|Club|Club|Verein|Club
 Voir la fiche|View details|Ver ficha|Details ansehen|Vedi scheda
 Voir la vidéo|Watch video|Ver vídeo|Video ansehen|Guarda video
-Critères de réussite|Success criteria|Criterios de éxito|Erfolgskriterien|Criteri di riuscita
-Couleur|Color|Color|Farbe|Colore
-Cotation|Grade|Grado|Schwierigkeit|Grado
-Salle|Climbing gym|Rocódromo|Kletterhalle|Palestra
-Ouvreur|Route setter|Equipador|Routenbauer|Tracciatore
+Bloc|Bouldering|Bloque|Bouldern|Boulder
+Voie|Lead climbing|Dificultad|Seilklettern|Arrampicata
+Vitesse|Speed|Velocidad|Geschwindigkeit|Velocità
+Outdoor|Outdoor|Al aire libre|Outdoor|Outdoor
+Club|Club|Club|Verein|Club
 Rechercher|Search|Buscar|Suchen|Cerca
 Tous|All|Todos|Alle|Tutti
+Couleur|Color|Color|Farbe|Colore
+Cotation|Grade|Grado|Schwierigkeit|Grado
 Tableau de bord|Dashboard|Panel de control|Übersicht|Dashboard
 Historiques|History|Historial|Verlauf|Cronologia
 Mon compte|My account|Mi cuenta|Mein Konto|Il mio account
-Mes séances|My training sessions|Mis sesiones|Meine Trainingseinheiten|Le mie sessioni
+Mes séances|My sessions|Mis sesiones|Trainingseinheiten|Allenamenti
 Mes certifications|My certifications|Mis certificaciones|Meine Zertifizierungen|Le mie certificazioni
-Informations du coach|Coach information|Información del entrenador|Trainerinformationen|Informazioni del coach
-Nouvelle certification|New certification|Nueva certificación|Neue Zertifizierung|Nuova certificazione
-Enregistrer|Save|Guardar|Speichern|Salva
-Valider|Confirm|Validar|Bestätigen|Conferma
-Résultat|Result|Resultado|Ergebnis|Risultato
-Réussi|Successful|Superado|Geschafft|Riuscito
-Non réussi|Not completed|No superado|Nicht geschafft|Non riuscito
-Commentaire|Comment|Comentario|Kommentar|Commento
-Archiver|Archive|Archivar|Archivieren|Archivia
-Terminer et archiver|Complete and archive|Finalizar y archivar|Abschließen und archivieren|Termina e archivia
-Marquer comme lu|Mark as read|Marcar como leído|Als gelesen markieren|Segna come letto
-Séances|Training sessions|Sesiones|Trainingseinheiten|Sessioni
-Information|Information|Información|Information|Informazione
 Espace coach|Coach area|Área del entrenador|Trainerbereich|Area coach
 Grimpeurs|Climbers|Escaladores|Kletterer|Arrampicatori
-Attribuer un blason|Award a badge|Otorgar una insignia|Abzeichen vergeben|Assegna un distintivo
-Débloquer|Unlock|Desbloquear|Entsperren|Sblocca
-Transmettre|Send|Enviar|Senden|Invia
+Séances|Training|Sesiones|Training|Allenamenti
 Mentions légales|Legal notice|Aviso legal|Impressum|Note legali
 Confidentialité|Privacy|Privacidad|Datenschutz|Privacy
 Contact|Contact|Contacto|Kontakt|Contatto
-Fermer|Close|Cerrar|Schließen|Chiudi
-Réessayer|Try again|Reintentar|Erneut versuchen|Riprova
-Synchronisé|Synchronized|Sincronizado|Synchronisiert|Sincronizzato
-Hors connexion|Offline|Sin conexión|Offline|Offline
-En cours…|In progress…|En curso…|Wird bearbeitet…|In corso…
-Aucun contenu publié.|No content published.|No hay contenido publicado.|Keine Inhalte veröffentlicht.|Nessun contenuto pubblicato.
-Passeport NFC personnel|Personal NFC passport|Pasaporte NFC personal|Persönlicher NFC-Pass|Passaporto NFC personale
-Copier mon lien NFC|Copy my NFC link|Copiar mi enlace NFC|NFC-Link kopieren|Copia il link NFC
-Ouvrir mon lien NFC|Open my NFC link|Abrir mi enlace NFC|NFC-Link öffnen|Apri il link NFC
 `.trim();
 
-const DICT=new Map();
+const dictionary=new Map();
 
-translationRows.split('\n').forEach(line=>{
-
-  const [fr,en,es,de,it]=line.split('|');
-
-  DICT.set(fr,{fr,en,es,de,it});
+LANG.split('\n').forEach(line=>{
+ const [fr,en,es,de,it]=line.split('|');
+ dictionary.set(fr,{fr,en,es,de,it});
 });
 
 let language='fr';
 
 try{
-  language=localStorage.getItem(LANG_KEY)||'fr';
+ language=localStorage.getItem('EAH_CLIMBING_LANG')||'fr';
 }catch(e){}
 
 if(!['fr','en','es','de','it'].includes(language)){
-  language='fr';
+ language='fr';
 }
 
 function tr(v){
-
-  const s=String(v??'');
-
-  return DICT.get(s.trim())?.[language]||s;
+ const s=String(v??'');
+ return dictionary.get(s)?.[language]||s;
 }
 
-/********************************************************
+/************************************************************
  OUTILS
-********************************************************/
+************************************************************/
 
 function esc(v){
 
-  return String(v??'').replace(
-    /[&<>"']/g,
-    c=>({
-      '&':'&amp;',
-      '<':'&lt;',
-      '>':'&gt;',
-      '"':'&quot;',
-      "'":'&#39;'
-    }[c])
-  );
+ return String(v??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ })[c]);
 }
 
 function t(v){return esc(tr(v))}
+function txt(v){return String(v??'').trim()}
+function yes(v){return /^(oui|true|1|actif)$/i.test(txt(v))}
 
-function text(v){return String(v??'').trim()}
+function safeUrl(v){
 
-function norm(v){
+ try{
 
-  return text(v).normalize('NFD')
-    .replace(/[\u0300-\u036f]/g,'')
-    .toLowerCase();
-}
+  const u=new URL(String(v));
 
-function yes(v){
+  if(
+   u.protocol!=='https:'||
+   u.username||u.password||
+   /EAH-CLUB-DIVING/i.test(u.href)
+  )return '';
 
-  return /^(oui|true|1|actif)$/i.test(text(v));
-}
+  return u.href;
 
-function visible(r){
-
-  return !text(r.ACTIF)||yes(r.ACTIF);
-}
-
-function makeId(){
-
-  return window.crypto?.randomUUID
-    ?crypto.randomUUID()
-    :Date.now().toString(36)+
-     Math.random().toString(36).slice(2);
+ }catch(e){return ''}
 }
 
 function date(v){
 
-  if(!v)return '';
+ if(!v)return '';
 
-  const d=new Date(v);
+ const d=new Date(v);
 
-  return Number.isNaN(d.getTime())
-    ?text(v)
-    :d.toLocaleDateString(language);
-}
-
-function safeUrl(v){
-
-  try{
-
-    const u=new URL(String(v));
-
-    if(u.protocol!=='https:'||u.username||u.password){
-      return '';
-    }
-
-    return u.href;
-
-  }catch(e){
-
-    return '';
-  }
+ return Number.isNaN(d.getTime())
+  ?txt(v):d.toLocaleDateString(language);
 }
 
 function money(v){
 
-  if(text(v)==='')return '';
+ const n=Number(String(v).replace(',','.'));
 
-  const n=Number(String(v).replace(',','.'));
-
-  return Number.isFinite(n)
-    ?new Intl.NumberFormat(language,{
-      style:'currency',
-      currency:'EUR'
-    }).format(n)
-    :'';
-}
-
-function disciplineLabel(v){
-
-  return DISCS.find(x=>x[0]===v)?.[1]||v;
-}
-
-function statusLabel(v){
-
-  return ({
-    'VALIDE':'Validé',
-    'REFUSE':'Refusé',
-    'EN ATTENTE':'En attente'
-  })[v]||v;
+ return Number.isFinite(n)
+  ?new Intl.NumberFormat(language,{
+   style:'currency',currency:'EUR'
+  }).format(n):'';
 }
 
 function btn(label,action,value='',style=''){
 
-  return `<button type="button"
-    class="btn ${esc(style)}"
-    data-action="${esc(action)}"
-    data-value="${esc(value)}">${t(label)}</button>`;
+ return `<button type="button"
+  class="btn ${esc(style)}"
+  data-act="${esc(action)}"
+  data-value="${esc(value)}">${t(label)}</button>`;
 }
 
-function link(label,href,style=''){
+function link(label,href,style='secondary'){
 
-  return `<a class="btn ${esc(style)}"
-    href="${esc(href)}">${t(label)}</a>`;
+ return `<a class="btn ${esc(style)}"
+  href="${esc(href)}">${t(label)}</a>`;
 }
 
-function empty(message='Aucun contenu publié.'){
+function external(label,url){
 
-  return `<div class="empty">${t(message)}</div>`;
+ const href=safeUrl(url);
+
+ return href?`<a class="btn secondary"
+  href="${esc(href)}"
+  target="_blank"
+  rel="noopener noreferrer">${t(label)} ↗</a>`:'';
 }
 
-function heading(label){
+function empty(v='Aucun contenu publié.'){
 
-  return `<h2 class="section-title">${t(label)}</h2>`;
-}
-
-function detail(label,value){
-
-  if(value===undefined||value===null||value===''){
-    return '';
-  }
-
-  return `<div class="detail">
-    <small>${t(label)}</small>
-    ${t(value)}
-  </div>`;
-}
-
-function colorTag(color){
-
-  const c=HEX[COLORS.indexOf(color)]||'#879989';
-
-  return `<span class="tag">
-    <span class="dot" style="background:${c}"></span>
-    ${t(color)}
-  </span>`;
+ return `<div class="empty">${t(v)}</div>`;
 }
 
 function field(label,name,type='text',value='',required=false){
 
-  return `<label class="field">
-
-    ${t(label)}
-
-    <input
-      name="${esc(name)}"
-      type="${esc(type)}"
-      value="${esc(value)}"
-      ${required?'required':''}
-      ${type==='password'?'minlength="12" maxlength="128"':''}
-      ${type==='number'?'min="1" max="10000"':''}
-      ${name==='email'?'autocomplete="email"':''}>
-
-  </label>`;
+ return `<label class="field">${t(label)}
+  <input name="${esc(name)}"
+   type="${esc(type)}"
+   value="${esc(value)}"
+   ${required?'required':''}
+   ${name==='email'?'autocomplete="email"':''}
+   ${name==='code'?'autocomplete="one-time-code" maxlength="12"':''}
+   ${type==='number'?'min="1" max="10000"':''}>
+ </label>`;
 }
 
-function select(label,name,values,value=''){
+function select(label,name,items,value=''){
 
-  return `<label class="field">
+ return `<label class="field">${t(label)}
+  <select name="${esc(name)}">
 
-    ${t(label)}
+   ${items.map(item=>{
 
-    <select name="${esc(name)}">
+    const [v,l]=Array.isArray(item)?item:[item,item];
 
-      ${values.map(v=>{
+    return `<option value="${esc(v)}"
+     ${String(v)===String(value)?'selected':''}>
+     ${t(l)}
+    </option>`;
 
-        const p=Array.isArray(v)?v:[v,v];
+   }).join('')}
 
-        return `<option
-          value="${esc(p[0])}"
-          ${String(value)===String(p[0])?'selected':''}>
-          ${t(p[1])}
-        </option>`;
-
-      }).join('')}
-
-    </select>
-
-  </label>`;
+  </select>
+ </label>`;
 }
 
 function area(label,name,value='',required=false){
 
-  return `<label class="field wide">
-
-    ${t(label)}
-
-    <textarea
-      name="${esc(name)}"
-      maxlength="2000"
-      ${required?'required':''}>${esc(value)}</textarea>
-
-  </label>`;
+ return `<label class="field wide">${t(label)}
+  <textarea name="${esc(name)}"
+   maxlength="2000"
+   ${required?'required':''}>${esc(value)}</textarea>
+ </label>`;
 }
 
 function check(label,name,checked=false,required=false){
 
-  return `<label class="check wide">
-
-    <input type="checkbox"
-      name="${esc(name)}"
-      ${checked?'checked':''}
-      ${required?'required':''}>
-
-    <span>${t(label)}</span>
-
-  </label>`;
+ return `<label class="check wide">
+  <input type="checkbox" name="${esc(name)}"
+   ${checked?'checked':''}
+   ${required?'required':''}>
+  <span>${t(label)}</span>
+ </label>`;
 }
 
 function form(action,fields,label='Enregistrer',id=''){
 
-  return `<form
-    data-form="${esc(action)}"
-    data-id="${esc(id)}">
+ return `<form data-form="${esc(action)}"
+  data-id="${esc(id)}">
 
-    <div class="fields">${fields}</div>
+  <div class="fields">${fields}</div>
 
-    <button class="btn" type="submit">
-      ${t(label)}
-    </button>
+  <button class="btn" type="submit">${t(label)}</button>
 
-    <div class="status" role="status"></div>
+  <div class="status" role="status"></div>
 
-  </form>`;
+ </form>`;
 }
 
-function readForm(f){
+function dataForm(f){
 
-  const data=Object.fromEntries(new FormData(f));
+ const d=Object.fromEntries(new FormData(f));
 
-  f.querySelectorAll('input[type=checkbox]').forEach(x=>{
+ f.querySelectorAll('input[type=checkbox]').forEach(x=>{
+  d[x.name]=x.checked;
+ });
 
-    data[x.name]=x.checked;
-
-  });
-
-  return data;
+ return d;
 }
 
-/********************************************************
- API GOOGLE SHEETS
-********************************************************/
+function tagColor(color){
+
+ return `<span class="tag">
+  <span class="dot"
+   style="background:${HEX[COLORS.indexOf(color)]||'#aaa'}">
+  </span>${esc(color)}
+ </span>`;
+}
+
+function registerDetail(type,r){
+
+ const id=type+':'+(r.ID||r.COULEUR||crypto.randomUUID());
+
+ detailsMap.set(id,{type,r});
+
+ return id;
+}
+
+/************************************************************
+ API
+************************************************************/
+
+function configured(){
+
+ return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/
+  .test(API);
+}
 
 async function fetchJSON(url,options={},timeout=35000){
 
-  const controller=new AbortController();
+ if(!configured()){
 
-  const timer=setTimeout(()=>controller.abort(),timeout);
+  throw Error(
+   'Adresse API non configurée. Renseignez le nouveau lien Apps Script.'
+  );
+ }
+
+ const controller=new AbortController();
+
+ const timer=setTimeout(()=>controller.abort(),timeout);
+
+ try{
+
+  const response=await fetch(url,{
+   ...options,
+   credentials:'omit',
+   redirect:'follow',
+   signal:controller.signal
+  });
+
+  if(!response.ok){
+   throw Error('Erreur HTTP '+response.status);
+  }
+
+  let result;
 
   try{
-
-    const response=await fetch(url,{
-      ...options,
-      redirect:'follow',
-      credentials:'omit',
-      signal:controller.signal
-    });
-
-    if(!response.ok){
-
-      throw Error('Connexion HTTP '+response.status);
-    }
-
-    let result;
-
-    try{
-
-      result=await response.json();
-
-    }catch(e){
-
-      throw Error('Réponse Apps Script non valide. Vérifiez le déploiement.');
-    }
-
-    if(result?.ok!==true){
-
-      throw Error(result?.error||'Service indisponible.');
-    }
-
-    return result;
-
+   result=await response.json();
   }catch(e){
-
-    if(e.name==='AbortError'){
-
-      throw Error('Le serveur met trop de temps à répondre.');
-    }
-
-    throw e;
-
-  }finally{
-
-    clearTimeout(timer);
-  }
-}
-
-function get(params={},timeout=30000){
-
-  const url=new URL(API_URL);
-
-  Object.entries(params).forEach(([k,v])=>{
-
-    if(v!==undefined&&v!==''){
-
-      url.searchParams.set(k,String(v));
-    }
-  });
-
-  return fetchJSON(
-    url.href,
-    {cache:'no-store'},
-    timeout
-  );
-}
-
-function post(action,data={},extra={}){
-
-  return fetchJSON(API_URL,{
-
-    method:'POST',
-
-    headers:{
-      'Content-Type':'text/plain;charset=UTF-8'
-    },
-
-    body:JSON.stringify({
-
-      action,
-      data,
-      session,
-      token:extra.token??token
-    })
-
-  },45000);
-}
-
-/********************************************************
- CACHE PUBLIC ET SYNCHRONISATION
-********************************************************/
-
-function normalizeCatalog(data){
-
-  if(
-    !Array.isArray(data.PAGES)||
-    !Array.isArray(data.DISCIPLINES)||
-    !Array.isArray(data.BLAZONS)
-  ){
-
-    throw Error('Ce serveur ne correspond pas au catalogue Climbing.');
+   throw Error(
+    'Réponse Google incorrecte. Vérifiez le déploiement public de l’API.'
+   );
   }
 
-  const out={
-    ...data,
-    grades:data.grades?.length?data.grades:GRADES,
-    colors:data.colors?.length?data.colors:COLORS,
-    criteria:{...CRITERIA,...(data.criteria||{})},
-    legal:data.legal||{}
-  };
-
-  PUBLIC_TABS.forEach(n=>{
-
-    out[n]=(Array.isArray(data[n])?data[n]:[])
-      .filter(r=>r&&typeof r==='object'&&visible(r));
-
-  });
-
-  if(out.DISCIPLINES.length&&
-    !out.DISCIPLINES.some(r=>['bloc','voie'].includes(norm(r.ID)))){
-
-    throw Error('Catalogue incorrect : disciplines Climbing absentes.');
+  if(result?.ok!==true){
+   throw Error(result?.error||'Service indisponible.');
   }
 
-  return out;
+  return result;
+
+ }catch(e){
+
+  if(e.name==='AbortError'){
+   throw Error('Le serveur met trop de temps à répondre.');
+  }
+
+  if(e instanceof TypeError){
+   throw Error(
+    'Connexion à Apps Script impossible. Vérifiez le lien et les autorisations.'
+   );
+  }
+
+  throw e;
+
+ }finally{
+  clearTimeout(timer);
+ }
+}
+
+async function get(params){
+
+ if(!configured()){
+  throw Error('Adresse Apps Script non configurée.');
+ }
+
+ const url=new URL(API);
+
+ Object.entries(params).forEach(([k,v])=>{
+  if(v!==undefined&&v!==''){
+   url.searchParams.set(k,String(v));
+  }
+ });
+
+ return fetchJSON(url.href,{cache:'no-store'});
+}
+
+async function post(action,data={}){
+
+ return fetchJSON(API,{
+  method:'POST',
+  headers:{'Content-Type':'text/plain;charset=UTF-8'},
+  body:JSON.stringify({
+   action,data,session,token
+  })
+ },45000);
+}
+
+/************************************************************
+ SYNCHRONISATION
+************************************************************/
+
+function connection(ok,message){
+
+ online=ok;
+
+ $('#connection').className=ok?'online':'offline';
+
+ $('#connection').textContent=message;
+}
+
+function validateCatalog(data){
+
+ if(
+  data.app!=='EAH_CLIMBING'||
+  data.version!=='CLIMBING-2026-NEW'||
+  !Array.isArray(data.PAGES)||
+  !Array.isArray(data.DISCIPLINES)||
+  !Array.isArray(data.BLAZONS)
+ ){
+  throw Error('API incompatible : utilisez le nouvel Apps Script Climbing.');
+ }
+
+ return data;
 }
 
 function restoreCatalog(){
 
-  try{
+ try{
 
-    const saved=JSON.parse(
-      localStorage.getItem(CACHE_KEY)||'null'
-    );
+  const raw=JSON.parse(
+   localStorage.getItem(VERSION+'-catalog')||'null'
+  );
 
-    if(saved?.data&&Date.now()-saved.date<7*86400000){
+  if(
+   raw?.api===API&&
+   Date.now()-raw.time<86400000
+  ){
+   catalog=validateCatalog(raw.data);
+  }
 
-      catalog=normalizeCatalog(saved.data);
-    }
-
-  }catch(e){}
+ }catch(e){}
 }
 
 function saveCatalog(){
 
-  try{
+ try{
 
-    localStorage.setItem(CACHE_KEY,JSON.stringify({
+  localStorage.setItem(
+   VERSION+'-catalog',
+   JSON.stringify({
+    api:API,
+    time:Date.now(),
+    data:catalog
+   })
+  );
 
-      date:Date.now(),
-      data:catalog
-
-    }));
-
-  }catch(e){}
-}
-
-function connection(state,message=''){
-
-  const box=$('#connection');
-
-  box.className=state;
-
-  box.textContent=state==='online'
-
-    ?'● '+tr('Synchronisé')+' — EAH CLIMBING'
-
-    :state==='offline'
-
-      ?'● '+tr('Hors connexion')+
-        (message?' — '+message:'')
-
-      :'● EAH CLIMBING';
+ }catch(e){}
 }
 
 function canRefresh(){
 
-  return !modal.open&&
-    !['profil','coach','population'].includes(currentPage)&&
-    !document.activeElement?.closest('form');
+ return !modal.open&&
+  !document.activeElement?.closest('form')&&
+  !['profil','coach','population'].includes(page);
 }
 
 async function sync(){
 
-  if(syncing)return;
+ if(syncPromise)return syncPromise;
 
-  syncing=true;
+ syncPromise=(async()=>{
 
   try{
 
-    const fresh=normalizeCatalog(
-      await get({action:'public'})
-    );
+   const fresh=validateCatalog(
+    await get({action:'public'})
+   );
 
-    const changed=
-      JSON.stringify(fresh)!==JSON.stringify(catalog);
+   const changed=
+    JSON.stringify(fresh)!==JSON.stringify(catalog);
 
-    if(changed){
+   catalog=fresh;
 
-      catalog=fresh;
+   saveCatalog();
 
-      imageCache.clear();
+   connection(true,'EAH CLIMBING • Synchronisé');
 
-      saveCatalog();
+   if(changed){
 
-      if(canRefresh()){
+    imageCache.clear();
 
-        pendingRefresh=false;
-        renderPublic();
-
-      }else{
-
-        pendingRefresh=true;
-      }
+    if(canRefresh()){
+     pendingRefresh=false;
+     renderPublic(page);
+    }else{
+     pendingRefresh=true;
+     updateVisibleMedia();
     }
 
-    connected=true;
+   }else{
 
-    connection('online');
+    hydrate();
+   }
 
   }catch(e){
 
-    connected=false;
-    connection('offline',e.message);
+   connection(false,e.message);
 
   }finally{
 
-    syncing=false;
+   syncPromise=null;
   }
+
+ })();
+
+ return syncPromise;
 }
 
-/********************************************************
+/************************************************************
  IMAGES
- AUCUNE IMAGE LOCALE DU DEPOT DIVING
-********************************************************/
+************************************************************/
 
 function driveId(v){
 
-  const s=text(v);
+ const s=txt(v);
 
-  if(/^drive:[\w-]{15,150}$/.test(s)){
-    return s.slice(6);
-  }
+ if(/^drive:[\w-]{15,150}$/.test(s)){
+  return s.slice(6);
+ }
 
-  if(/^[\w-]{20,150}$/.test(s)){
-    return s;
-  }
+ if(/^[\w-]{20,150}$/.test(s)){
+  return s;
+ }
 
-  if(!/^https:\/\/(?:drive|docs)\.google\.com\//i.test(s)){
-    return '';
-  }
+ if(!/^https:\/\/(?:drive|docs)\.google\.com\//i.test(s)){
+  return '';
+ }
 
-  return s.match(/\/d\/([\w-]{15,150})/)?.[1]
-    ||s.match(/[?&]id=([\w-]{15,150})/)?.[1]
-    ||'';
+ return s.match(/\/d\/([\w-]{15,150})/)?.[1]
+  ||s.match(/[?&]id=([\w-]{15,150})/)?.[1]
+  ||'';
 }
 
 function asset(v){
 
-  let s=text(v);
+ const s=txt(v);
 
-  if(!s)return '';
+ if(safeUrl(s)){
+  return safeUrl(s);
+ }
 
-  const formula=s.match(
-    /^=(?:IMAGE|HYPERLINK|LIEN_HYPERTEXTE)\s*\(\s*"([^"]+)"/i
-  );
+ if(
+  /^(?:[\w-]+\/)*[\w.-]+\.(png|webp|jpe?g|gif)$/i.test(s)
+  &&!s.includes('..')
+ ){
+  return SITE+s;
+ }
 
-  if(formula)s=formula[1];
-
-  if(/EAH[-_]?CLUB[-_]?DIVING|EAH[-_]?DIVING/i.test(s)){
-
-    return '';
-  }
-
-  const url=safeUrl(s);
-
-  if(url)return url;
-
-  if(
-    /^(?:[\w-]+\/)*[\w.-]+\.(png|webp|jpe?g|gif|svg)$/i.test(s)&&
-    !s.includes('..')
-  ){
-
-    return new URL(s,SITE_URL).href;
-  }
-
-  return '';
+ return '';
 }
 
-function uniqueImageCandidates(values){
+function image(v,alt='',options={}){
 
-  const seen=new Set();
+ const id=driveId(v);
+ const src=id?'':asset(v);
 
-  return values.map(v=>{
+ return `<div class="media ${options.contain?'contain':''}">
 
-    const id=driveId(v);
+  <img alt="${esc(alt)}"
+   ${src?`src="${esc(src)}"`:''}
+   ${id?`data-drive="${esc(id)}"`:''}
+   data-full="${options.full?'1':'0'}"
+   data-priority="${options.priority?'1':'0'}"
+   loading="${options.priority?'eager':'lazy'}"
+   decoding="async">
 
-    if(id)return 'drive:'+id;
+  <div class="media-status">
+   ${id||src?'Chargement de l’image…':'Photo à renseigner dans Google Sheets'}
+  </div>
 
-    return asset(v);
-
-  }).filter(v=>{
-
-    if(!v||seen.has(v))return false;
-
-    seen.add(v);
-
-    return true;
-  });
+ </div>`;
 }
 
-function media(primary,alt='',options={}){
+function setImage(im,src){
 
-  const candidates=uniqueImageCandidates([
+ if(!im.isConnected)return;
 
-    primary,
-    options.fallback
+ im.src=src;
 
-  ]);
-
-  return `<div class="media ${options.contain?'contain':''}">
-
-    <div class="media-placeholder">
-
-      <svg viewBox="0 0 60 60" fill="none">
-
-        <path d="M4 49L22 12L33 32L42 18L56 49H4Z"
-          stroke="#dfc58e"
-          stroke-width="2"/>
-
-      </svg>
-
-    </div>
-
-    <img
-      alt="${esc(alt)}"
-      data-images="${esc(JSON.stringify(candidates))}"
-      data-full="${options.full?'1':'0'}"
-      data-priority="${options.priority?'1':'0'}"
-      decoding="async"
-      ${options.priority?'fetchpriority="high"':''}
-      referrerpolicy="no-referrer"
-      hidden>
-
-  </div>`;
+ im.dataset.done='1';
 }
 
-function loadBrowserImage(url,timeout=14000){
+function imageError(im,message){
 
-  return new Promise((resolve,reject)=>{
+ const box=im.closest('.media');
 
-    const test=new Image();
+ if(!box)return;
 
-    test.referrerPolicy='no-referrer';
+ box.classList.remove('loaded');
 
-    let done=false;
+ const status=box.querySelector('.media-status');
 
-    const timer=setTimeout(()=>{
+ if(status)status.textContent=message;
 
-      if(done)return;
-
-      done=true;
-
-      test.onload=null;
-      test.onerror=null;
-
-      reject(Error('Délai image dépassé.'));
-
-    },timeout);
-
-    test.onload=()=>{
-
-      if(done)return;
-
-      done=true;
-      clearTimeout(timer);
-
-      resolve(url);
-    };
-
-    test.onerror=()=>{
-
-      if(done)return;
-
-      done=true;
-      clearTimeout(timer);
-
-      reject(Error('Image indisponible.'));
-    };
-
-    test.src=url;
-  });
+ im.dataset.done='';
 }
 
-function validDataImage(v){
+function keyImage(id,full){
 
-  return /^data:image\/(?:jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/
-    .test(String(v||''));
+ return catalog.revision+':'+id+':'+full;
 }
 
-function apiImage(id,full){
+function enqueue(im){
 
-  const key=catalog.revision+':'+id+':'+full;
+ const id=im.dataset.drive;
 
-  if(imageCache.has(key)){
+ if(!id||!configured()||!online)return;
 
-    return Promise.resolve(imageCache.get(key));
-  }
+ const full=im.dataset.full==='1';
+ const key=keyImage(id,full);
 
-  if(imagePending.has(key)){
+ if(im.dataset.key===key&&im.dataset.done==='1'){
+  return;
+ }
 
-    return imagePending.get(key);
-  }
+ if(imageCache.has(key)){
 
-  const promise=new Promise((resolve,reject)=>{
+  setImage(im,imageCache.get(key));
+  im.dataset.key=key;
 
-    imageJobs.push({id,full,key,resolve,reject});
+  return;
+ }
 
-    runImageWorkers();
-  });
+ if(imageRequests.has(key)){
 
-  imagePending.set(key,promise);
+  imageRequests.get(key).targets.add(im);
 
-  promise.then(
+  return;
+ }
 
-    ()=>imagePending.delete(key),
+ const job={
+  key,id,full,
+  targets:new Set([im])
+ };
 
-    ()=>imagePending.delete(key)
-  );
+ imageRequests.set(key,job);
+ imageQueue.push(job);
 
-  return promise;
+ processImages();
 }
 
-function runImageWorkers(){
+function processImages(){
 
-  while(imageWorkers<2&&imageJobs.length){
+ while(imageWorkers<2&&imageQueue.length){
 
-    const first=imageJobs.shift();
+  const job=imageQueue.shift();
 
-    const batch=[first];
+  imageWorkers++;
 
-    for(let i=0;i<imageJobs.length&&batch.length<3;){
+  (async()=>{
 
-      if(imageJobs[i].full===first.full){
+   try{
 
-        batch.push(imageJobs.splice(i,1)[0]);
+    const result=await get({
+     action:'images',
+     ids:job.id,
+     full:job.full?'1':'0'
+    });
 
-      }else{
+    const src=result.images?.[job.id]?.image;
 
-        i++;
-      }
+    if(!/^data:image\/(?:jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/
+      .test(src||'')){
+     throw Error(
+      result.images?.[job.id]?.error||
+      'Image indisponible.'
+     );
     }
 
-    imageWorkers++;
-
-    (async()=>{
-
-      try{
-
-        const data=await get({
-
-          action:'images',
-
-          ids:batch.map(x=>x.id).join(','),
-
-          full:first.full?'1':'0'
-
-        },35000);
-
-        batch.forEach(job=>{
-
-          const src=data.images?.[job.id]?.image;
-
-          if(validDataImage(src)){
-
-            if(imageCache.size>=24){
-
-              imageCache.delete(
-                imageCache.keys().next().value
-              );
-            }
-
-            imageCache.set(job.key,src);
-
-            job.resolve(src);
-
-          }else{
-
-            job.reject(
-              Error('Image non disponible via Apps Script.')
-            );
-          }
-        });
-
-      }catch(e){
-
-        batch.forEach(job=>job.reject(e));
-
-      }finally{
-
-        imageWorkers--;
-
-        runImageWorkers();
-      }
-
-    })();
-  }
-}
-
-async function resolveImage(ref,full){
-
-  const id=driveId(ref);
-
-  if(!id){
-
-    return loadBrowserImage(ref);
-  }
-
-  const size=full?'w1600':'w900';
-
-  const direct=
-    'https://drive.google.com/thumbnail?id='+
-    encodeURIComponent(id)+'&sz='+size;
-
-  // Images Drive publiques : chargement direct.
-
-  try{
-
-    return await loadBrowserImage(direct,8000);
-
-  }catch(e){}
-
-  // Images Drive privées : récupération par Apps Script.
-
-  const src=await apiImage(id,full);
-
-  return loadBrowserImage(src);
-}
-
-async function hydrateImage(im){
-
-  if(im.dataset.started==='1')return;
-
-  im.dataset.started='1';
-
-  let refs=[];
-
-  try{
-
-    refs=JSON.parse(im.dataset.images||'[]');
-
-  }catch(e){}
-
-  for(const ref of refs){
-
-    if(!im.isConnected)return;
-
-    try{
-
-      const src=await resolveImage(
-        ref,
-        im.dataset.full==='1'
-      );
-
-      if(!im.isConnected)return;
-
-      im.src=src;
-
-      im.hidden=false;
-
-      im.closest('.media')?.classList.add('ready');
-
-      return;
-
-    }catch(e){
-
-      console.info('Image :',ref,e.message);
+    if(imageCache.size>=25){
+     imageCache.delete(imageCache.keys().next().value);
     }
-  }
 
-  // Aucun remplacement par une image de Diving.
-  // Le fond EAH neutre reste visible.
+    if(job.key===keyImage(job.id,job.full)){
+
+     imageCache.set(job.key,src);
+
+     job.targets.forEach(im=>{
+
+      setImage(im,src);
+
+      im.dataset.key=job.key;
+     });
+    }
+
+   }catch(e){
+
+    job.targets.forEach(im=>{
+
+     imageError(
+      im,'Photo indisponible — vérifier le lien dans Sheets.'
+     );
+    });
+
+   }finally{
+
+    imageRequests.delete(job.key);
+
+    imageWorkers--;
+
+    processImages();
+   }
+
+  })();
+ }
 }
 
 const observer='IntersectionObserver' in window
 
-  ?new IntersectionObserver(entries=>{
+ ?new IntersectionObserver(entries=>{
 
-    entries.forEach(entry=>{
+  entries.forEach(entry=>{
 
-      if(entry.isIntersecting){
+   if(entry.isIntersecting){
 
-        observer.unobserve(entry.target);
+    enqueue(entry.target);
 
-        hydrateImage(entry.target);
-      }
-    });
+    if(online){
+     observer.unobserve(entry.target);
+    }
+   }
+  });
 
-  },{rootMargin:'350px'})
+ },{rootMargin:'250px'})
 
-  :null;
+ :null;
 
 function hydrate(root=app){
 
-  root.querySelectorAll('img[data-images]').forEach(im=>{
+ root.querySelectorAll('.media img').forEach(im=>{
 
-    if(im.dataset.started==='1')return;
+  if(im.complete&&im.naturalWidth){
 
-    if(!observer||im.dataset.priority==='1'){
+   im.closest('.media')?.classList.add('loaded');
+  }
 
-      hydrateImage(im);
+  if(!im.dataset.drive)return;
 
-    }else{
+  if(im.dataset.priority==='1'||!observer){
 
-      observer.observe(im);
-    }
-  });
+   enqueue(im);
+
+  }else{
+
+   observer.observe(im);
+
+   const r=im.getBoundingClientRect();
+
+   if(r.top<innerHeight+250&&r.bottom>-250){
+
+    enqueue(im);
+   }
+  }
+ });
 }
 
-/********************************************************
- IMAGES DE PAGES ET BLAZONS
-********************************************************/
+function updateVisibleMedia(){
 
-function pageData(id){
+ hydrate(app);
 
-  return catalog.PAGES.find(
-    r=>norm(r.ID)===norm(id)
-  )||{};
+ if(modal.open)hydrate(modalBody);
 }
 
-function discImage(id){
+document.addEventListener('load',e=>{
 
-  const row=catalog.DISCIPLINES.find(
-    r=>norm(r.ID)===norm(id)
+ if(e.target.tagName==='IMG'){
+
+  e.target.closest('.media')?.classList.add('loaded');
+ }
+
+},true);
+
+document.addEventListener('error',e=>{
+
+ if(e.target.tagName==='IMG'){
+
+  imageError(
+   e.target,
+   'Photo indisponible — vérifier le fichier.'
   );
+ }
 
-  return row?.IMAGE||CLIMBING_PHOTOS[id]||'';
-}
+},true);
 
-function pageFallback(id){
-
-  if(id==='blasons'){
-
-    return BADGES.Vert;
-  }
-
-  return discImage(PAGE_FALLBACK[id]||'outdoor');
-}
-
-function pageMedia(id){
-
-  const row=pageData(id);
-
-  return row.IMAGE||pageFallback(id);
-}
-
-function contentFallback(type,r){
-
-  if(type==='BLAZONS'){
-
-    return BADGES[r.COULEUR]||'';
-  }
-
-  if(type==='DISCIPLINES'){
-
-    return CLIMBING_PHOTOS[norm(r.ID)]||'';
-  }
-
-  if(type==='NOS_BLOCS'){
-
-    return discImage('bloc');
-  }
-
-  if(type==='VIDEOS'){
-
-    return discImage(norm(r.DISCIPLINE))||discImage('voie');
-  }
-
-  return '';
-}
-
-/********************************************************
+/************************************************************
  VIDEOS
-********************************************************/
+************************************************************/
 
 function videoHTML(v){
 
-  const url=safeUrl(v);
+ const url=safeUrl(v);
 
-  if(!url)return '';
+ if(!url){
+  return empty('Lien vidéo invalide.');
+ }
 
-  if(/\.(mp4|webm|ogg)(?:[?#]|$)/i.test(url)){
+ const u=new URL(url);
 
-    return `<div class="video-wrap">
+ const host=u.hostname.toLowerCase();
 
-      <video
-        controls
-        playsinline
-        preload="metadata"
-        src="${esc(url)}">
+ if(/\.(mp4|webm|ogg)$/i.test(u.pathname)){
 
-      </video>
+  return `<div class="video">
+   <video controls playsinline
+    preload="metadata"
+    src="${esc(url)}"></video>
+  </div>${external('Ouvrir la vidéo',url)}`;
+ }
 
-    </div>`;
+ let id='';
+ let src='';
+
+ if(host==='youtu.be'){
+
+  id=u.pathname.split('/')[1]||'';
+
+ }else if([
+  'youtube.com','www.youtube.com',
+  'm.youtube.com','www.youtube-nocookie.com'
+ ].includes(host)){
+
+  id=u.searchParams.get('v')||
+   u.pathname.match(
+    /\/(?:shorts|embed|live)\/([\w-]{11})/
+   )?.[1]||'';
+ }
+
+ if(/^[\w-]{11}$/.test(id)){
+
+  src='https://www.youtube-nocookie.com/embed/'+id+
+   '?rel=0';
+
+ }else if(driveId(url)){
+
+  src='https://drive.google.com/file/d/'+
+   driveId(url)+'/preview';
+
+  const key=u.searchParams.get('resourcekey');
+
+  if(key)src+='?resourcekey='+encodeURIComponent(key);
+
+ }else if([
+  'vimeo.com','www.vimeo.com','player.vimeo.com'
+ ].includes(host)){
+
+  const vimeo=u.pathname.match(/\/(\d+)/)?.[1];
+
+  if(vimeo){
+   src='https://player.vimeo.com/video/'+vimeo;
   }
+ }
 
-  const u=new URL(url);
+ return (src?`
 
-  let id='';
-  let src='';
+  <div class="video">
 
-  if(u.hostname==='youtu.be'){
+   <iframe src="${esc(src)}"
+    title="Vidéo EAH Climbing"
+    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+    allowfullscreen
+    referrerpolicy="strict-origin-when-cross-origin">
+   </iframe>
 
-    id=u.pathname.split('/')[1]||'';
+  </div>
 
-  }else if([
+ `:'')+
 
-    'youtube.com',
-    'www.youtube.com',
-    'm.youtube.com',
-    'www.youtube-nocookie.com'
+ `<p style="font-size:12px">
+  Si la vidéo ne peut pas être intégrée,
+  utilisez le lien de lecture ci-dessous.
+ </p>`+
 
-  ].includes(u.hostname)){
-
-    id=u.searchParams.get('v')
-      ||u.pathname.match(
-        /\/(?:shorts|embed|live)\/([\w-]{11})/
-      )?.[1]
-      ||'';
-  }
-
-  if(/^[\w-]{11}$/.test(id)){
-
-    src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0';
-
-  }else if(driveId(url)){
-
-    src='https://drive.google.com/file/d/'+
-      driveId(url)+'/preview';
-
-    const key=u.searchParams.get('resourcekey');
-
-    if(key){
-
-      src+='?resourcekey='+encodeURIComponent(key);
-    }
-
-  }else if(['vimeo.com','www.vimeo.com'].includes(u.hostname)){
-
-    const vId=u.pathname.match(/\/(\d+)/)?.[1];
-
-    if(vId){
-
-      src='https://player.vimeo.com/video/'+vId;
-    }
-  }
-
-  return (src?`
-
-    <div class="video-wrap">
-
-      <iframe
-        src="${esc(src)}"
-        title="Vidéo EAH Climbing"
-        allow="encrypted-media; picture-in-picture; fullscreen"
-        allowfullscreen
-        referrerpolicy="no-referrer">
-
-      </iframe>
-
-    </div>
-
-  `:'')+`
-
-    <a class="btn secondary"
-      href="${esc(url)}"
-      target="_blank"
-      rel="noopener noreferrer">
-
-      ${t('Voir la vidéo')} ↗
-
-    </a>`;
+ external('Ouvrir la vidéo',url);
 }
 
-function videoButton(v){
-
-  return safeUrl(v)
-
-    ?btn('Voir la vidéo','video',v,'secondary')
-
-    :'';
-}
-
-/********************************************************
- MODALES
-********************************************************/
+/************************************************************
+ FICHES ET MODALES
+************************************************************/
 
 function showModal(html){
 
-  modalBody.innerHTML=html;
+ modalBody.innerHTML=html;
 
-  if(!modal.open){
+ if(!modal.open)modal.showModal();
 
-    modal.showModal();
-  }
+ modal.scrollTop=0;
 
-  modalBody.scrollTop=0;
+ document.body.style.overflow='hidden';
 
-  document.body.style.overflow='hidden';
-
-  hydrate(modalBody);
+ hydrate(modalBody);
 }
+
+$('#close').onclick=()=>modal.close();
 
 modal.addEventListener('close',()=>{
 
-  modalBody.innerHTML='';
+ modalBody.innerHTML='';
+ document.body.style.overflow='';
 
-  document.body.style.overflow='';
+ if(pendingRefresh&&canRefresh()){
 
-  if(pendingRefresh&&canRefresh()){
-
-    pendingRefresh=false;
-
-    renderPublic();
-  }
+  pendingRefresh=false;
+  renderPublic(page);
+ }
 });
 
-/********************************************************
+function showDetails(key){
+
+ const item=detailsMap.get(key);
+
+ if(!item)return;
+
+ const {type,r}=item;
+
+ const title=r.TITRE||r.COULEUR||'EAH Climbing';
+
+ showModal(`
+
+  <div class="eyebrow">EAH CLIMBING</div>
+
+  <h2>${t(title)}</h2>
+
+  <div class="tags">
+
+   ${r.COULEUR?tagColor(r.COULEUR):''}
+
+   ${r.COTATION||r.COTATIONS?`
+    <span class="tag">
+     ${esc(r.COTATION||r.COTATIONS)}
+    </span>
+   `:''}
+
+  </div>
+
+  ${r.IMAGE?`
+   <div class="modal-image">
+    ${image(r.IMAGE,title,{
+     contain:true,
+     full:true,
+     priority:true
+    })}
+   </div>
+  `:''}
+
+  <h3>${t('Description')}</h3>
+
+  <p>${t(r.DESCRIPTION||r.TEXTE||'')}</p>
+
+  ${[
+   ['Salle',r.SALLE],
+   ['Ouvreur',r.OUVREUR],
+   ['Couleur des prises',r.COULEUR_PRISES],
+   ['Date',date(r.DATE)]
+  ].filter(x=>x[1]).map(([label,v])=>`
+   <p><strong>${t(label)} :</strong> ${esc(v)}</p>
+  `).join('')}
+
+  ${type==='BLAZONS'?`
+
+   <div class="panel">
+
+    <h3>Critères de réussite — Bloc</h3>
+
+    <p>${esc(
+     r.CRITERES_BLOC||
+     (catalog.criteria.bloc||[]).join('\n')
+    )}</p>
+
+   </div>
+
+   <div class="panel">
+
+    <h3>Critères de réussite — Voie</h3>
+
+    <p>${esc(
+     r.CRITERES_VOIE||
+     (catalog.criteria.voie||[]).join('\n')
+    )}</p>
+
+   </div>
+
+  `:''}
+
+  ${type==='BOUTIQUE'?`
+
+   <div class="price">${esc(money(r.PRIX_EUR))}</div>
+
+   <div class="actions">
+
+    <a class="btn" href="mailto:${CONTACT}?subject=${
+     encodeURIComponent('EAH CLIMBING — '+title)
+    }">Contacter EAH</a>
+
+   </div>
+
+  `:''}
+
+  ${r.URL_VIDEO?videoHTML(r.URL_VIDEO):''}
+
+ `);
+}
+
+/************************************************************
  NAVIGATION
-********************************************************/
+************************************************************/
 
 function buildNav(){
 
-  $('#nav').innerHTML=NAV.map(([id,label])=>`
+ $('#nav').innerHTML=NAV.map(([id,label])=>`
 
-    <a href="#${id}"
-      class="${currentPage===id?'active':''}">
+  <a class="${page===id?'active':''}"
+   href="#${id}">${t(label)}</a>
 
-      ${t(label)}
+ `).join('');
+}
 
-    </a>
+function pageData(id){
 
-  `).join('');
+ return catalog.PAGES.find(r=>r.ID===id)||{};
+}
 
-  document.querySelectorAll('[data-label]').forEach(el=>{
+function pageImage(id){
 
-    el.textContent=tr(el.dataset.label);
-  });
+ const p=pageData(id);
+
+ if(p.IMAGE)return p.IMAGE;
+
+ const fallback=FALLBACK[id]||'outdoor';
+
+ const d=catalog.DISCIPLINES.find(x=>x.ID===fallback);
+
+ return d?.IMAGE||PHOTOS[fallback];
 }
 
 function hero(id){
 
-  const p=pageData(id);
+ const p=pageData(id);
 
-  const label=NAV.find(x=>x[0]===id)?.[1]||id;
+ const title=p.TITRE||
+  (id==='accueil'
+   ?'Chaque prise. Un nouveau sommet.'
+   :NAV.find(x=>x[0]===id)?.[1]||'EAH Climbing');
 
-  const title=p.TITRE||
+ return `<section class="hero ${id==='accueil'?'home':''}">
 
-    (id==='accueil'
+  <div class="hero-media">
 
-      ?'Chaque prise. Un nouveau sommet.'
+   ${image(pageImage(id),title,{priority:true})}
 
-      :label);
+  </div>
 
-  const desc=p.TEXTE||
+  <div class="hero-content">
 
-    (id==='accueil'
+   <div class="eyebrow">
 
-      ?'Explorez, grimpez, progressez.'
+    EAH CLIMBING / ${t(
+     NAV.find(x=>x[0]===id)?.[1]||id
+    )}
 
-      :'');
+   </div>
 
-  return `<section class="hero ${id==='accueil'?'home':''}">
+   <h1>${t(title)}</h1>
 
-    <div class="hero-media">
+   <p>${t(
+    p.TEXTE||
+    (id==='accueil'?'Explorez, grimpez, progressez.':'')
+   )}</p>
 
-      ${media(pageMedia(id),title,{
+   ${id==='accueil'?`
 
-        fallback:pageFallback(id),
+    <div class="actions">
 
-        priority:true
+     ${btn('Créer mon profil','auth','register')}
 
-      })}
+     ${link('Mon profil','#profil')}
 
-    </div>
-
-    <div class="hero-content">
-
-      <div class="eyebrow">
-        EAH CLIMBING / ${t(label)}
-      </div>
-
-      <h1>${t(title)}</h1>
-
-      ${desc?`<p>${t(desc)}</p>`:''}
-
-      ${id==='accueil'?`
-
-        <div class="actions">
-
-          ${btn('Créer mon profil','auth','register')}
-
-          ${link('Mon profil','#profil','secondary')}
-
-          ${link('Explorer','#disciplines','secondary')}
-
-        </div>
-
-      `:''}
-
-      ${p.URL_VIDEO?videoButton(p.URL_VIDEO):''}
+     ${link('Explorer','#disciplines')}
 
     </div>
 
-  </section>`;
+   `:''}
+
+  </div>
+
+ </section>
+
+ ${p.URL_VIDEO?btn(
+  'Voir la vidéo','video',p.URL_VIDEO,'secondary'
+ ):''}`;
 }
-
-/********************************************************
- ACCUEIL
-********************************************************/
 
 function home(){
 
-  const descriptions={
+ return hero('accueil')+
 
-    disciplines:'Découvrez les pratiques de l’escalade.',
+ `<div class="panel">
 
-    blasons:'Identifiez votre niveau et vos objectifs.',
+  <div class="eyebrow">PASSEPORT NUMERIQUE NFC</div>
 
-    certifications:'Faites reconnaître vos performances.',
+  <h2>Votre progression. Votre identité.</h2>
 
-    population:'Retrouvez les grimpeurs.',
+  <p>
+   Retrouvez vos blasons, vos certifications,
+   vos séances et vos performances au sein
+   de votre espace personnel.
+  </p>
 
-    blocs:'Découvrez de nouveaux défis.',
+  <div class="stats">
 
-    videos:'Performances et exercices.',
+   <div class="stat">
+    <strong>7</strong>
+    <small>${t('Blasons')}</small>
+   </div>
 
-    actualites:'La vie de la communauté.',
+   <div class="stat">
+    <strong>5</strong>
+    <small>${t('Disciplines')}</small>
+   </div>
 
-    boutique:'Les accessoires EAH Climbing.',
+   <div class="stat">
+    <strong>NFC</strong>
+    <small>${t('Mon profil')}</small>
+   </div>
 
-    profil:'Votre passeport numérique.'
-  };
+  </div>
 
-  const order=[
+  ${btn('Créer mon profil','auth','register')}
 
-    'disciplines',
-    'blasons',
-    'certifications',
-    'population',
-    'blocs',
-    'videos',
-    'actualites',
-    'boutique',
-    'profil'
-  ];
+ </div>
 
-  return hero('accueil')+
+ <h2 class="section">${t('Explorer')}</h2>
 
-    `<div class="panel">
+ <div class="grid">
 
-      <div class="eyebrow">PASSEPORT NUMÉRIQUE NFC</div>
+  ${[
+   'disciplines','blasons','certifications',
+   'population','blocs','videos',
+   'actualites','boutique','profil'
+  ].map(id=>{
 
-      <h2>Votre progression. Votre identité.</h2>
+   const p=pageData(id);
+   const title=NAV.find(x=>x[0]===id)[1];
 
-      <p>
+   return `<article class="card">
 
-        Retrouvez vos certifications, vos blasons,
-        vos séances et vos performances dans votre
-        espace personnel EAH Climbing.
+    <a class="card-photo" href="#${id}">
+     ${image(pageImage(id),title)}
+    </a>
 
-      </p>
+    <div class="card-body">
 
-      <div class="stats">
+     <div class="eyebrow">EAH CLIMBING</div>
 
-        <div class="stat">
+     <h3>${t(title)}</h3>
 
-          <strong>7</strong>
+     <p>${t(p.TEXTE||'Découvrez cet espace.')}</p>
 
-          <small>${t('Blasons')}</small>
-
-        </div>
-
-        <div class="stat">
-
-          <strong>5</strong>
-
-          <small>${t('Disciplines')}</small>
-
-        </div>
-
-        <div class="stat">
-
-          <strong>NFC</strong>
-
-          <small>${t('Mon profil')}</small>
-
-        </div>
-
-      </div>
-
-      ${btn('Créer mon profil','auth','register')}
-
-    </div>`+
-
-    heading('Explorer')+
-
-    `<div class="grid">
-
-      ${order.map(id=>{
-
-        const title=NAV.find(x=>x[0]===id)?.[1]||id;
-
-        return `<article class="card">
-
-          <a class="card-photo" href="#${id}">
-
-            ${media(pageMedia(id),title,{
-
-              fallback:pageFallback(id),
-
-              contain:id==='blasons'
-
-            })}
-
-          </a>
-
-          <div class="card-content">
-
-            <div class="eyebrow">EAH CLIMBING</div>
-
-            <h3>${t(title)}</h3>
-
-            <p>${t(descriptions[id])}</p>
-
-            ${link('Explorer','#'+id,'secondary')}
-
-          </div>
-
-        </article>`;
-
-      }).join('')}
-
-    </div>`;
-}
-
-/********************************************************
- CONTENUS ET FICHES DETAILLEES
-********************************************************/
-
-function registerItem(type,r){
-
-  const key=type+':'+(r.ID||r.COULEUR||makeId());
-
-  items.set(key,{type,r});
-
-  return key;
-}
-
-function card(type,r){
-
-  const title=r.TITRE||r.COULEUR||'EAH Climbing';
-
-  const key=registerItem(type,r);
-
-  return `<article class="card">
-
-    <button type="button"
-      class="card-photo"
-      data-action="details"
-      data-value="${esc(key)}"
-      aria-label="${esc(title)}">
-
-      ${media(r.IMAGE,title,{
-
-        fallback:contentFallback(type,r),
-
-        contain:type==='BLAZONS'
-
-      })}
-
-    </button>
-
-    <div class="card-content">
-
-      <div class="eyebrow">
-
-        ${r.DATE?esc(date(r.DATE)):'EAH CLIMBING'}
-
-      </div>
-
-      <h3>${t(title)}</h3>
-
-      <div class="tags">
-
-        ${r.COULEUR?colorTag(r.COULEUR):''}
-
-        ${r.COTATION||r.COTATIONS?`
-
-          <span class="tag">
-
-            ${esc(r.COTATION||r.COTATIONS)}
-
-          </span>
-
-        `:''}
-
-      </div>
-
-      <p>${t(r.DESCRIPTION||'')}</p>
-
-      ${type==='BOUTIQUE'&&text(r.PRIX_EUR)?`
-
-        <div class="price">${esc(money(r.PRIX_EUR))}</div>
-
-      `:''}
-
-      ${btn('Voir la fiche','details',key,'secondary')}
+     ${link('Explorer','#'+id)}
 
     </div>
 
-  </article>`;
+   </article>`;
+
+  }).join('')}
+
+ </div>`;
+}
+
+/************************************************************
+ CONTENUS PUBLICS
+************************************************************/
+
+function contentCard(type,r){
+
+ const title=r.TITRE||r.COULEUR||'EAH Climbing';
+
+ const key=registerDetail(type,r);
+
+ const description=txt(r.DESCRIPTION||r.TEXTE);
+
+ return `<article class="card">
+
+  <button type="button"
+   class="card-photo"
+   data-act="details"
+   data-value="${esc(key)}">
+
+   ${image(r.IMAGE,title,{
+    contain:type==='BLAZONS'
+   })}
+
+  </button>
+
+  <div class="card-body">
+
+   <div class="eyebrow">
+    ${r.DATE?esc(date(r.DATE)):'EAH CLIMBING'}
+   </div>
+
+   <h3>${t(title)}</h3>
+
+   <div class="tags">
+
+    ${r.COULEUR?tagColor(r.COULEUR):''}
+
+    ${r.COTATION||r.COTATIONS?`
+     <span class="tag">
+      ${esc(r.COTATION||r.COTATIONS)}
+     </span>
+    `:''}
+
+   </div>
+
+   <p>${t(
+    description.length>180
+     ?description.slice(0,180)+'…':description
+   )}</p>
+
+   ${type==='BOUTIQUE'&&txt(r.PRIX_EUR)?`
+
+    <div class="price">${esc(money(r.PRIX_EUR))}</div>
+
+   `:''}
+
+   ${btn(
+    r.URL_VIDEO?'Voir la vidéo':'Voir la fiche',
+    'details',key,'secondary'
+   )}
+
+  </div>
+
+ </article>`;
 }
 
 function contentPage(id){
 
-  let list=catalog[CONTENT[id]]||[];
+ const type=TABS[id];
 
-  if(id==='actualites'){
+ const list=catalog[type]||[];
 
-    list=[...list].sort((a,b)=>
+ return hero(id)+(list.length?`
 
-      (Date.parse(b.DATE)||0)-(Date.parse(a.DATE)||0)
+  <div class="grid">
 
-    );
-  }
+   ${list.map(r=>contentCard(type,r)).join('')}
 
-  return hero(id)+
+  </div>
 
-    (list.length?`
-
-      <div class="grid">
-
-        ${list.map(r=>card(CONTENT[id],r)).join('')}
-
-      </div>
-
-    `:empty());
+ `:empty());
 }
-
-function showDetails(key){
-
-  const item=items.get(key);
-
-  if(!item)return;
-
-  const {type,r}=item;
-
-  const title=r.TITRE||r.COULEUR||'EAH Climbing';
-
-  showModal(`
-
-    <h2>${t(title)}</h2>
-
-    <div class="tags">
-
-      ${r.COULEUR?colorTag(r.COULEUR):''}
-
-      ${r.COTATION||r.COTATIONS?`
-
-        <span class="tag">
-
-          ${esc(r.COTATION||r.COTATIONS)}
-
-        </span>
-
-      `:''}
-
-    </div>
-
-    <div class="modal-layout">
-
-      <div>
-
-        <div class="modal-image">
-
-          ${media(r.IMAGE,title,{
-
-            fallback:contentFallback(type,r),
-
-            contain:true,
-
-            priority:true,
-
-            full:true
-
-          })}
-
-        </div>
-
-      </div>
-
-      <div>
-
-        <h3>${t('Description')}</h3>
-
-        <p style="white-space:pre-line">
-
-          ${t(r.DESCRIPTION||r.TEXTE||'')}
-
-        </p>
-
-        ${detail('Cotation',r.COTATION||r.COTATIONS)}
-
-        ${detail('Discipline',disciplineLabel(r.DISCIPLINE))}
-
-        ${detail('Salle',r.SALLE)}
-
-        ${detail('Ouvreur',r.OUVREUR)}
-
-        ${detail('Couleur des prises',r.COULEUR_PRISES)}
-
-        ${type==='BOUTIQUE'?`
-
-          <div class="price">${esc(money(r.PRIX_EUR))}</div>
-
-          <a class="btn"
-            href="mailto:${CONTACT}?subject=${encodeURIComponent(
-              'EAH CLIMBING — '+title
-            )}">
-
-            ${t('Contact')}
-
-          </a>
-
-        `:''}
-
-      </div>
-
-    </div>
-
-    ${type==='BLAZONS'?`
-
-      <div class="panel">
-
-        <h3>${t('Critères de réussite')} — ${t('Bloc')}</h3>
-
-        <p style="white-space:pre-line">
-
-          ${t(r.CRITERES_BLOC||catalog.criteria.bloc.join('\n'))}
-
-        </p>
-
-      </div>
-
-      <div class="panel">
-
-        <h3>${t('Critères de réussite')} — ${t('Voie')}</h3>
-
-        <p style="white-space:pre-line">
-
-          ${t(r.CRITERES_VOIE||catalog.criteria.voie.join('\n'))}
-
-        </p>
-
-      </div>
-
-    `:''}
-
-    ${r.URL_VIDEO?`
-
-      <h3>${t('Vidéos')}</h3>
-
-      ${videoHTML(r.URL_VIDEO)}
-
-    `:''}
-
-  `);
-}
-
-/********************************************************
- CERTIFICATIONS PUBLIQUES
-********************************************************/
 
 function certificationPage(){
 
-  return hero('certifications')+
+ return hero('certifications')+
 
-    `<div class="panel">
+ `<div class="panel">
 
-      <h2>Faites reconnaître vos performances.</h2>
+  <h2>Faites reconnaître vos performances.</h2>
 
-      <p>
+  <p>
+   Les certifications EAH permettent de conserver
+   une trace de vos performances et de votre progression.
+  </p>
 
-        Les certifications EAH Climbing permettent
-        de conserver une trace des performances évaluées
-        selon les critères du programme EAH.
+  <div class="actions">
 
-      </p>
+   ${btn('Créer mon profil','auth','register')}
 
-      <div class="actions">
+   ${link('Mon profil','#profil')}
 
-        ${btn('Créer mon profil','auth','register')}
+  </div>
 
-        ${link('Mon profil','#profil','secondary')}
+ </div>
 
-      </div>
+ <div class="grid two">
 
-    </div>
+  ${['bloc','voie'].map(d=>`
 
-    <div class="grid two">
+   <div class="panel">
 
-      ${['bloc','voie'].map(d=>`
+    <h2>${t(d==='bloc'?'Bloc':'Voie')}</h2>
 
-        <div class="panel">
+    <h3>Critères de réussite</h3>
 
-          <h2>${t(disciplineLabel(d))}</h2>
+    <ol>
 
-          <h3>${t('Critères de réussite')}</h3>
+     ${(catalog.criteria[d]||[]).map(c=>`
+      <li>${esc(c)}</li>
+     `).join('')}
 
-          <ol>
+    </ol>
 
-            ${(catalog.criteria[d]||[]).map(c=>
+   </div>
 
-              `<li>${t(c)}</li>`
+  `).join('')}
 
-            ).join('')}
+ </div>
 
-          </ol>
+ <h2 class="section">${t('Blasons')}</h2>
 
-        </div>
+ <div class="grid">
 
-      `).join('')}
+  ${catalog.BLAZONS.map(r=>contentCard('BLAZONS',r)).join('')}
 
-    </div>`+
-
-    heading('Blasons')+
-
-    `<div class="grid">
-
-      ${catalog.BLAZONS.map(r=>card('BLAZONS',r)).join('')}
-
-    </div>`;
+ </div>`;
 }
 
-/********************************************************
+/************************************************************
  POPULATION
-********************************************************/
+************************************************************/
 
 function population(){
 
-  return hero('population')+
+ return hero('population')+
 
-    `<div class="panel">
+ `<div class="panel">
 
-      <h2>${t('Rechercher')}</h2>
+  <h2>${t('Rechercher')}</h2>
 
-      ${form(
+  ${form(
+   'search',
 
-        'search',
+   field('Nom, prénom ou identifiant','q')+
 
-        field('Nom, prénom ou identifiant','q')+
+   select('Discipline','discipline',[
+    ['','Tous'],...DISCS
+   ])+
 
-        select('Discipline','discipline',[
+   select('Couleur','color',[
+    ['','Tous'],...COLORS
+   ])+
 
-          ['','Tous'],...DISCS
+   select('Cotation','grade',[
+    ['','Tous'],...GRADES
+   ]),
 
-        ])+
+   'Rechercher'
+  )}
 
-        select('Couleur','color',[
+ </div>
 
-          ['','Tous'],...COLORS
-
-        ])+
-
-        select('Cotation','grade',[
-
-          ['','Tous'],...catalog.grades
-
-        ]),
-
-        'Rechercher'
-      )}
-
-    </div>
-
-    <div id="searchResults">
-
-      ${searchDone?peopleHTML(searchResults):''}
-
-    </div>`;
+ <div id="results"></div>`;
 }
 
-function peopleHTML(people){
+function peopleHTML(items){
 
-  if(!people.length){
+ return items.length?`
 
-    return empty('Aucun profil correspondant.');
-  }
+  <div class="grid">
 
-  return `<div class="grid">
+   ${items.map(r=>{
 
-    ${people.map(p=>{
+    const key=registerDetail('PERSON',r);
 
-      const key=registerItem('PERSON',p);
+    return `<article class="card">
 
-      return `<article class="card">
+     <div class="card-body">
 
-        <div class="card-content">
+      <div class="eyebrow">${esc(r.ID)}</div>
 
-          <div class="eyebrow">${esc(p.ID)}</div>
+      <h3>${esc(r.PRENOM)} ${esc(r.NOM)}</h3>
 
-          <h3>${esc(p.PRENOM)} ${esc(p.NOM)}</h3>
+      <p>${esc(r.DISCIPLINE)}</p>
 
-          <p>${t(disciplineLabel(p.DISCIPLINE))}</p>
+      <div class="tags">
 
-          <div class="tags">
+       ${(r.badges||[]).map(b=>
+        tagColor(b.COULEUR)
+       ).join('')}
 
-            ${(p.badges||[]).map(b=>
+      </div>
 
-              colorTag(b.COULEUR)
+      ${btn('Voir la fiche','person',key)}
 
-            ).join('')}
+     </div>
 
-          </div>
+    </article>`;
 
-          ${btn('Voir la fiche','person',key)}
+   }).join('')}
 
-        </div>
+  </div>
 
-      </article>`;
-
-    }).join('')}
-
-  </div>`;
+ `:empty('Aucun profil correspondant.');
 }
 
-function showPerson(key){
+function personModal(key){
 
-  const p=items.get(key)?.r;
+ const r=detailsMap.get(key)?.r;
 
-  if(!p)return;
+ if(!r)return;
 
-  showModal(`
+ showModal(`
 
-    <div class="eyebrow">${esc(p.ID)}</div>
+  <div class="eyebrow">${esc(r.ID)}</div>
 
-    <h2>${esc(p.PRENOM)} ${esc(p.NOM)}</h2>
+  <h2>${esc(r.PRENOM)} ${esc(r.NOM)}</h2>
 
-    <p>${t(disciplineLabel(p.DISCIPLINE))}</p>
+  <p>${esc(r.PRESENTATION)}</p>
 
-    <p style="white-space:pre-line">
+  <h3>${t('Blasons')}</h3>
 
-      ${esc(p.PRESENTATION)}
+  <div class="tags">
 
-    </p>
+   ${(r.badges||[]).map(b=>
+    tagColor(b.COULEUR)
+   ).join('')}
 
-    <h3>${t('Blasons')}</h3>
+  </div>
 
-    <div class="grid">
+  <h3>${t('Certifications')}</h3>
 
-      ${(p.badges||[]).map(b=>`
+  ${(r.certifications||[]).map(c=>
+   certCard(c,false)
+  ).join('')||empty()}
 
-        <div class="card">
-
-          <div class="card-photo">
-
-            ${media(
-
-              catalog.BLAZONS.find(
-                r=>r.COULEUR===b.COULEUR
-              )?.IMAGE,
-
-              b.COULEUR,
-
-              {
-                fallback:BADGES[b.COULEUR],
-                contain:true
-              }
-            )}
-
-          </div>
-
-          <div class="card-content">
-
-            ${colorTag(b.COULEUR)}
-
-            <p>${t(disciplineLabel(b.DISCIPLINE))}</p>
-
-          </div>
-
-        </div>
-
-      `).join('')}
-
-    </div>
-
-    <h3>${t('Certifications')}</h3>
-
-    ${(p.certifications||[]).map(c=>
-
-      certCard(c,false)
-
-    ).join('')||empty()}
-
-  `);
+ `);
 }
 
-/********************************************************
- SESSIONS
-********************************************************/
+/************************************************************
+ SESSION
+************************************************************/
 
 function saveAccount(data,newRole){
 
-  account=data;
+ account=data;
+ session=data.session||session;
+ role=newRole||role;
 
-  session=data.session||session;
+ try{
 
-  role=newRole||role;
+  sessionStorage.setItem(
+   VERSION+'-session',
+   JSON.stringify({session,role,api:API})
+  );
 
-  try{
-
-    sessionStorage.setItem(
-
-      SESSION_KEY,
-
-      JSON.stringify({session,role})
-
-    );
-
-  }catch(e){}
+ }catch(e){}
 }
 
 function clearAccount(){
 
-  account=null;
-  session='';
-  role='';
-  profileTab='dashboard';
-  coachTab='queue';
+ account=null;
+ session='';
+ role='';
 
-  try{
-
-    sessionStorage.removeItem(SESSION_KEY);
-
-  }catch(e){}
+ try{
+  sessionStorage.removeItem(VERSION+'-session');
+ }catch(e){}
 }
 
 function restoreSession(){
 
-  try{
+ try{
 
-    const saved=JSON.parse(
-      sessionStorage.getItem(SESSION_KEY)||'null'
-    );
+  const a=JSON.parse(
+   sessionStorage.getItem(VERSION+'-session')||'null'
+  );
 
-    if(saved&&
-      /^[a-f0-9]{64}$/.test(saved.session)&&
-      ['member','coach'].includes(saved.role)){
+  if(
+   a?.api===API&&
+   /^[a-f0-9]{64}$/.test(a.session)&&
+   ['member','coach'].includes(a.role)
+  ){
 
-      session=saved.session;
-
-      role=saved.role;
-    }
-
-  }catch(e){}
-}
-
-/********************************************************
- INSCRIPTION AUTOMATIQUE
-********************************************************/
-
-function authPage(mode='login',email='',message=''){
-
-  if(mode==='claim'&&!token){
-
-    mode='login';
+   session=a.session;
+   role=a.role;
   }
 
-  authMode=mode;
-  authEmail=email;
-  authMessage=message;
-
-  let title='Connexion';
-  let fields='';
-  let submit='Valider';
-
-  if(['claim','register'].includes(mode)){
-
-    title=mode==='claim'
-
-      ?'Activer ma carte NFC'
-
-      :'Créer mon profil';
-
-    fields=
-
-      field('Prénom','first','text','',true)+
-
-      field('Nom','last','text','',true)+
-
-      field('Adresse e-mail','email','email',email,true)+
-
-      select('Discipline','discipline',DISCS)+
-
-      area('Présentation','description')+
-
-      check('Rendre mon profil public','public')+
-
-      check(
-        'Je confirme avoir 18 ans ou plus.',
-        'adult',false,true
-      )+
-
-      check(
-        'J’accepte la création de mon profil.',
-        'consent',false,true
-      );
-
-    if(mode==='register'){
-
-      fields+=check(
-
-        'Je comprends que le paiement est simulé.',
-
-        'simulation',false,true
-      );
-    }
-
-    submit='Recevoir mon code';
-
-  }else if(['activate','reset'].includes(mode)){
-
-    title=mode==='activate'
-
-      ?'Finaliser mon activation'
-
-      :'Réinitialiser mon mot de passe';
-
-    fields=
-
-      field('Adresse e-mail','email','email',email,true)+
-
-      field('Code reçu par e-mail','code','text','',true)+
-
-      field('Nouveau mot de passe','password','password','',true);
-
-  }else if(mode==='forgot'){
-
-    title='Mot de passe oublié';
-
-    fields=field(
-
-      'Adresse e-mail','email','email',email,true
-    );
-
-    submit='Recevoir mon code';
-
-  }else{
-
-    fields=
-
-      field('Adresse e-mail','email','email',email,true)+
-
-      field('Mot de passe','password','password','',true);
-
-    submit='Me connecter';
-  }
-
-  app.innerHTML=hero('profil')+
-
-    `<div class="panel form-card">
-
-      <div class="eyebrow">PASSEPORT NFC EAH</div>
-
-      <h2>${t(title)}</h2>
-
-      ${mode==='register'?`
-
-        <div class="notice">
-
-          <strong>${esc(money(catalog.legal.PRIX_PROFIL||40))}</strong>
-
-          <p>
-
-            Simulation uniquement. Aucun paiement encaissé.
-            Votre lien NFC est attribué automatiquement.
-
-          </p>
-
-        </div>
-
-      `:''}
-
-      ${mode==='claim'?`
-
-        <div class="notice">
-
-          Associez directement cette carte NFC à votre compte.
-          Aucune validation manuelle n'est nécessaire.
-
-        </div>
-
-      `:''}
-
-      ${message?`<div class="notice">${esc(message)}</div>`:''}
-
-      ${form(mode,fields,submit)}
-
-      <div class="tabs">
-
-        ${token?btn(
-          'Activer ma carte NFC','auth','claim','secondary'
-        ):''}
-
-        ${btn('Connexion','auth','login','secondary')}
-
-        ${btn('Créer mon profil','auth','register','secondary')}
-
-        ${btn('Mot de passe oublié','auth','forgot','secondary')}
-
-        ${btn(
-          'Code d’activation reçu','auth','activate','secondary'
-        )}
-
-        ${btn(
-          'Code de récupération reçu','auth','reset','secondary'
-        )}
-
-      </div>
-
-    </div>`;
-
-  hydrate();
+ }catch(e){}
 }
 
-/********************************************************
- LIENS NFC
-********************************************************/
+/************************************************************
+ FORMULAIRES D'INSCRIPTION ET CONNEXION
+************************************************************/
+
+function authPage(mode='loginRequest',email='',message=''){
+
+ authMode=mode;
+ emailMemory=email||emailMemory;
+
+ let title='';
+ let fields='';
+ let submit='Valider';
+
+ if(['register','claim'].includes(mode)){
+
+  title=mode==='claim'
+   ?'Activer ma carte NFC'
+   :'Créer mon profil';
+
+  fields=
+
+   field('Prénom','first','text','',true)+
+
+   field('Nom','last','text','',true)+
+
+   field('Adresse e-mail','email','email',emailMemory,true)+
+
+   select('Discipline','discipline',DISCS)+
+
+   area('Présentation','description')+
+
+   check('Rendre mon profil public','public')+
+
+   check(
+    'Je confirme avoir 18 ans ou plus.',
+    'adult',false,true
+   )+
+
+   check(
+    'J’accepte la création de mon profil.',
+    'consent',false,true
+   );
+
+  if(mode==='register'){
+
+   fields+=check(
+    'Je comprends que le paiement est simulé.',
+    'simulation',false,true
+   );
+  }
+
+  submit='Recevoir mon code';
+
+ }else if(['activate','loginVerify'].includes(mode)){
+
+  title=mode==='activate'
+   ?'Finaliser mon activation'
+   :'Connexion sécurisée';
+
+  fields=
+
+   field('Adresse e-mail','email','email',emailMemory,true)+
+
+   field('Code reçu par e-mail','code','text','',true);
+
+ }else{
+
+  title='Connexion';
+
+  fields=field(
+   'Adresse e-mail','email','email',emailMemory,true
+  );
+
+  submit='Recevoir mon code';
+ }
+
+ app.innerHTML=hero('profil')+
+
+ `<div class="panel form-card">
+
+  <div class="eyebrow">PASSEPORT NUMERIQUE NFC</div>
+
+  <h2>${t(title)}</h2>
+
+  ${mode==='register'?`
+
+   <div class="notice">
+
+    <div class="price">
+
+     ${esc(money(catalog.legal.PRIX_PROFIL||40))}
+
+    </div>
+
+    <p>Simulation uniquement. Aucun paiement encaissé.</p>
+
+    Votre lien NFC est attribué automatiquement.
+
+   </div>
+
+  `:''}
+
+  ${mode==='claim'?`
+
+   <div class="notice">
+    Cette carte NFC sera associée à votre compte après
+    la vérification de votre adresse e-mail.
+   </div>
+
+  `:''}
+
+  ${message?`<div class="notice">${esc(message)}</div>`:''}
+
+  ${form(mode,fields,submit)}
+
+  <div class="tabs">
+
+   ${token?btn(
+    'Activer ma carte NFC','auth','claim','secondary'
+   ):''}
+
+   ${btn('Connexion','auth','loginRequest','secondary')}
+
+   ${btn('Créer mon profil','auth','register','secondary')}
+
+   ${btn('Code d’activation reçu','auth','activate','secondary')}
+
+   ${btn('Code de connexion reçu','auth','loginVerify','secondary')}
+
+  </div>
+
+ </div>`;
+
+ hydrate();
+}
 
 async function openNFC(arg,epoch){
 
-  token=text(arg).toLowerCase();
+ token=arg.toLowerCase();
 
-  if(!/^[a-f0-9]{32,64}$/.test(token)){
+ if(!/^[a-f0-9]{64}$/.test(token)){
 
-    app.innerHTML=hero('profil')+
+  app.innerHTML=empty('Lien NFC invalide ou ancien.');
 
-      empty('Lien NFC invalide.');
+  return;
+ }
 
-    hydrate();
+ app.innerHTML=hero('profil')+
 
-    return;
+ `<div class="notice">Vérification de la carte NFC…</div>`;
+
+ hydrate();
+
+ try{
+
+  const x=await post('cardRead');
+
+  if(epoch!==routeEpoch)return;
+
+  if(x.status==='ACTIF'){
+
+   authPage(
+    'loginRequest','',
+    'Cette carte est déjà associée à un compte.'
+   );
+
+  }else if(x.status==='EN ACTIVATION'){
+
+   authPage(
+    'activate','',
+    'Activation en cours. Saisissez le code reçu par e-mail.'
+   );
+
+  }else{
+
+   authPage('claim');
   }
 
-  app.innerHTML=hero('profil')+
+ }catch(e){
 
-    `<div class="loading">
+  if(epoch!==routeEpoch)return;
 
-      Vérification de votre carte NFC…
+  app.innerHTML=`<div class="panel">
 
-    </div>`;
+   <h2>Carte NFC</h2>
 
-  hydrate();
+   <p>${esc(e.message)}</p>
 
-  try{
+   ${btn('Réessayer','refresh')}
 
-    const result=await post(
-
-      'cardRead',{}, {token}
-
-    );
-
-    if(epoch!==routeVersion)return;
-
-    const status=text(result.status).toUpperCase();
-
-    if(status==='DISPONIBLE'){
-
-      authPage('claim');
-
-    }else if(status==='EN ACTIVATION'){
-
-      authPage(
-
-        'claim','','Une activation est déjà en cours. Utilisez votre code reçu par e-mail.'
-
-      );
-
-    }else if(status==='ACTIF'){
-
-      authPage(
-
-        'login','','Cette carte NFC est associée à un compte.'
-
-      );
-
-    }else{
-
-      app.innerHTML=hero('profil')+
-
-        empty('Carte NFC indisponible.');
-
-      hydrate();
-    }
-
-  }catch(e){
-
-    if(epoch!==routeVersion)return;
-
-    app.innerHTML=hero('profil')+
-
-      `<div class="panel">
-
-        <p>${esc(e.message)}</p>
-
-        ${btn('Réessayer','refreshRoute')}
-
-      </div>`;
-
-    hydrate();
-  }
+  </div>`;
+ }
 }
 
-/********************************************************
- PASSEPORT PERSONNEL
-********************************************************/
+/************************************************************
+ ESPACE PERSONNEL
+************************************************************/
 
-function nfcPassport(p){
+function member(){
 
-  const url=safeUrl(p.LIEN_NFC);
+ if(!account?.profile){
 
-  if(!url)return '';
+  authPage('loginRequest');
 
-  return `<div class="nfc-card">
+  return;
+ }
 
-    <div class="eyebrow">
+ const p=account.profile;
+ const certs=account.certifications||[];
+ const training=account.training||[];
 
-      ${t('Passeport NFC personnel')}
+ app.innerHTML=`
 
-    </div>
+  <div class="panel">
+
+   <div class="eyebrow">
+
+    EAH CLIMBING / ${esc(p.ID)}
+
+   </div>
+
+   <h1>${esc(p.PRENOM)} ${esc(p.NOM)}</h1>
+
+   <p>${esc(p.DISCIPLINE)}</p>
+
+   <div class="tags">
+
+    ${(p.badges||[]).map(b=>`
+     ${tagColor(b.COULEUR)}
+     <span class="tag">${esc(b.DISCIPLINE)}</span>
+    `).join('')}
+
+   </div>
+
+   <div class="nfc">
+
+    <div class="eyebrow">PASSEPORT NFC PERSONNEL</div>
 
     <h2>${esc(p.ID)}</h2>
 
     <strong>${esc(p.PRENOM)} ${esc(p.NOM)}</strong>
 
-    <p>Votre compte est associé à ce lien NFC.</p>
+    <p>Votre carte NFC personnelle est active.</p>
 
-    <input id="personalNFC" readonly value="${esc(url)}">
+    <input id="nfcLink" readonly value="${esc(p.LIEN_NFC)}">
 
     <div class="actions">
 
-      ${btn('Copier mon lien NFC','copyNFC')}
+     ${btn('Copier mon lien NFC','copyNFC')}
 
-      <a class="btn secondary"
-        href="${esc(url)}"
-        target="_blank"
-        rel="noopener noreferrer">
-
-        ${t('Ouvrir mon lien NFC')}
-
-      </a>
+     ${external('Ouvrir mon lien NFC',p.LIEN_NFC)}
 
     </div>
 
     <div id="copyStatus" class="status"></div>
 
-  </div>`;
-}
+   </div>
 
-function member(){
+   <div class="stats">
 
-  if(!account?.profile){
-
-    authPage('login');
-
-    return;
-  }
-
-  const p=account.profile;
-
-  const certs=account.certifications||[];
-
-  const training=account.training||[];
-
-  app.innerHTML=`
-
-    <div class="panel">
-
-      <div class="eyebrow">EAH CLIMBING / ${esc(p.ID)}</div>
-
-      <h1>${esc(p.PRENOM)} ${esc(p.NOM)}</h1>
-
-      <p>${t(disciplineLabel(p.DISCIPLINE))}</p>
-
-      <div class="tags">
-
-        ${(p.badges||[]).map(b=>
-
-          colorTag(b.COULEUR)
-
-        ).join('')}
-
-      </div>
-
-      ${nfcPassport(p)}
-
-      <div class="stats">
-
-        <div class="stat">
-
-          <strong>${(p.badges||[]).length}</strong>
-
-          <small>${t('Blasons')}</small>
-
-        </div>
-
-        <div class="stat">
-
-          <strong>${certs.filter(c=>c.STATUT==='VALIDE').length}</strong>
-
-          <small>${t('Certifications')}</small>
-
-        </div>
-
-        <div class="stat">
-
-          <strong>${trainingGroups(training,false).length}</strong>
-
-          <small>${t('Séances')}</small>
-
-        </div>
-
-      </div>
-
-      <div class="tabs">
-
-        ${[
-
-          ['dashboard','Tableau de bord'],
-
-          ['cert','Certifications'],
-
-          ['history','Historiques'],
-
-          ['account','Mon compte']
-
-        ].map(([id,label])=>btn(
-
-          label,'profileTab',id,
-
-          'secondary '+(profileTab===id?'selected':'')
-
-        )).join('')}
-
-        ${btn('Déconnexion','logout','','secondary')}
-
-      </div>
-
+    <div class="stat">
+     <strong>${(p.badges||[]).length}</strong>
+     <small>${t('Blasons')}</small>
     </div>
 
-    <div id="memberBody"></div>`;
+    <div class="stat">
+     <strong>${certs.filter(c=>c.STATUT==='VALIDE').length}</strong>
+     <small>${t('Certifications')}</small>
+    </div>
 
-  const box=$('#memberBody');
+    <div class="stat">
+     <strong>${groups(training,false).length}</strong>
+     <small>${t('Séances')}</small>
+    </div>
 
-  if(profileTab==='cert'){
+   </div>
 
-    box.innerHTML=`
+   <div class="tabs">
 
-      <div class="panel">
+    ${[
+     ['dashboard','Tableau de bord'],
+     ['cert','Certifications'],
+     ['history','Historiques'],
+     ['account','Mon compte']
+    ].map(([id,label])=>btn(
+     label,'profileTab',id,
+     'secondary '+(profileTab===id?'selected':'')
+    )).join('')}
 
-        <h2>${t('Nouvelle certification')}</h2>
+    ${btn('Actualiser','memberRefresh','','secondary')}
 
-        ${certForm()}
+    ${btn('Déconnexion','logout','','secondary')}
 
-      </div>`+
+   </div>
 
-      heading('Mes certifications')+
+  </div>
 
-      (certs.filter(c=>!c.ARCHIVE_LE).map(c=>
+  <div id="profileBody"></div>`;
 
-        certCard(c,true)
+ const box=$('#profileBody');
 
-      ).join('')||empty());
+ if(profileTab==='cert'){
 
-    updateCertOptions();
+  box.innerHTML=`
 
-  }else if(profileTab==='history'){
+   <div class="panel">
 
-    box.innerHTML=
+    <h2>Nouvelle certification</h2>
 
-      heading('Séances')+
+    ${certForm()}
 
-      (trainingGroups(training,true).map(g=>
+   </div>
 
-        trainingCard(g,true)
+   <h2 class="section">${t('Mes certifications')}</h2>
 
-      ).join('')||empty())+
+   ${certs.filter(c=>!c.ARCHIVE_LE)
+    .map(c=>certCard(c,true)).join('')||empty()}`;
 
-      heading('Certifications')+
+  updateCert();
 
-      (certs.filter(c=>c.ARCHIVE_LE).map(c=>
+ }else if(profileTab==='history'){
 
-        certCard(c,true)
+  box.innerHTML=`
 
-      ).join('')||empty());
+   <h2 class="section">${t('Historiques')}</h2>
 
-  }else if(profileTab==='account'){
+   ${groups(training,true).map(g=>
+    trainingCard(g,true)
+   ).join('')||empty('Aucune séance archivée.')}
 
-    box.innerHTML=`<div class="panel">
+   ${certs.filter(c=>c.ARCHIVE_LE)
+    .map(c=>certCard(c,false)).join('')}`;
 
-      <h2>${t('Mon compte')}</h2>
+ }else if(profileTab==='account'){
 
-      <p>${esc(p.EMAIL)}</p>
+  box.innerHTML=`<div class="panel">
 
-      ${form(
+   <h2>${t('Mon compte')}</h2>
 
-        'profileUpdate',
+   <p>${esc(p.EMAIL)}</p>
 
-        select(
-          'Discipline','discipline',DISCS,p.DISCIPLINE
-        )+
+   ${form(
+    'profileUpdate',
 
-        area(
-          'Présentation','description',p.PRESENTATION
-        )+
+    select('Discipline','discipline',DISCS,p.DISCIPLINE)+
 
-        check(
-          'Rendre mon profil public',
-          'public',yes(p.PUBLICATION)
-        )
+    area('Présentation','description',p.PRESENTATION)+
 
-      )}
+    check('Rendre mon profil public','public',yes(p.PUBLICATION))
+   )}
 
-    </div>`;
+  </div>`;
 
-  }else{
+ }else{
 
-    const groups=trainingGroups(training,false);
+  const list=groups(training,false);
 
-    box.innerHTML=
+  box.innerHTML=`
 
-      heading('Mes séances')+
+   <h2 class="section">${t('Mes séances')}</h2>
 
-      (groups.filter(g=>g[0].TYPE==='SEANCE')
+   ${list.filter(g=>g[0].TYPE==='SEANCE')
+    .map(g=>trainingCard(g,false)).join('')
+    ||empty('Aucune séance active.')}
 
-        .map(g=>trainingCard(g)).join('')
+   <h2 class="section">Informations du coach</h2>
 
-        ||empty('Aucune séance active.'))+
+   ${list.filter(g=>g[0].TYPE==='INFORMATION')
+    .map(g=>trainingCard(g,false)).join('')
+    ||empty('Aucune information active.')}
 
-      heading('Informations du coach')+
+   <h2 class="section">${t('Mes certifications')}</h2>
 
-      (groups.filter(g=>g[0].TYPE==='INFORMATION')
-
-        .map(g=>trainingCard(g)).join('')
-
-        ||empty('Aucune information active.'))+
-
-      heading('Mes certifications')+
-
-      (certs.filter(c=>!c.ARCHIVE_LE).map(c=>
-
-        certCard(c,true)
-
-      ).join('')||empty());
-  }
+   ${certs.filter(c=>!c.ARCHIVE_LE)
+    .map(c=>certCard(c,true)).join('')
+    ||empty('Aucune certification active.')}`;
+ }
 }
 
-/********************************************************
- CERTIFICATIONS PERSONNELLES
-********************************************************/
+/************************************************************
+ CERTIFICATIONS
+************************************************************/
 
 function certForm(){
 
-  return form(
+ return form(
+  'submit',
 
-    'submit',
+  select('Discipline','discipline',[
+   ['bloc','Bloc'],['voie','Voie']
+  ])+
 
-    select('Discipline','discipline',[
+  field('Nom du bloc ou de la voie','title','text','',true)+
 
-      ['bloc','Bloc'],['voie','Voie']
+  select('Cotation','grade',GRADES)+
 
-    ])+
+  select('Couleur','color',COLORS)+
 
-    field('Nom du bloc ou de la voie','title','text','',true)+
+  select('Mode de réussite','mode',[
+   ['FLASH','Flash'],['APRES_TRAVAIL','Après travail']
+  ])+
 
-    select('Cotation','grade',catalog.grades)+
+  field('Nombre d’essais','attempts','number','1',true)+
 
-    select('Couleur','color',COLORS)+
+  field('Lien vidéo HTTPS','video','url','',true)+
 
-    select('Mode de réussite','mode',[
+  area('Commentaire','comment')+
 
-      ['FLASH','Flash'],
+  check('Je dispose des droits sur cette vidéo.','rights',false,true)+
 
-      ['APRES_TRAVAIL','Après travail']
+  check('Autoriser la publication de la vidéo.','publicVideo'),
 
-    ])+
-
-    field('Nombre d’essais','attempts','number','1',true)+
-
-    field('Lien vidéo HTTPS','video','url','',true)+
-
-    area('Commentaire','comment')+
-
-    check(
-      'Je dispose des droits pour transmettre cette vidéo.',
-      'rights',false,true
-    )+
-
-    check(
-      'Autoriser la publication de la vidéo.',
-      'publicVideo'
-    ),
-
-    'Envoyer ma certification'
-  );
+  'Envoyer ma certification'
+ );
 }
 
-function updateCertOptions(){
+function updateCert(){
 
-  const f=app.querySelector('form[data-form="submit"]');
+ const f=app.querySelector('form[data-form="submit"]');
 
-  if(!f)return;
+ if(!f)return;
 
-  const disc=f.elements.discipline.value;
+ const grade=f.elements.grade.value;
+ const disc=f.elements.discipline.value;
 
-  const grade=f.elements.grade.value;
+ const oldMode=f.elements.mode.value;
+ const oldColor=f.elements.color.value;
 
-  const mode=f.elements.mode;
+ const modes=disc==='voie'?
+  [
+   ['A_VUE','À vue'],
+   ['FLASH','Flash'],
+   ['APRES_TRAVAIL','Après travail']
+  ]:
+  [
+   ['FLASH','Flash'],
+   ['APRES_TRAVAIL','Après travail']
+  ];
 
-  const oldMode=mode.value;
+ f.elements.mode.innerHTML=modes.map(([v,l])=>`
 
-  const modes=disc==='voie'
+  <option value="${v}" ${v===oldMode?'selected':''}>
+   ${esc(l)}
+  </option>
 
-    ?[
-      ['A_VUE','À vue'],
-      ['FLASH','Flash'],
-      ['APRES_TRAVAIL','Après travail']
-    ]
+ `).join('');
 
-    :[
-      ['FLASH','Flash'],
-      ['APRES_TRAVAIL','Après travail']
-    ];
+ const g=GRADES.indexOf(grade);
 
-  mode.innerHTML=modes.map(([v,label])=>`
+ f.elements.color.innerHTML=COLORS.filter((c,i)=>
 
-    <option value="${v}"
-      ${oldMode===v?'selected':''}>
+  g>=GRADES.indexOf(BOUNDS[i][0])&&
+  g<=GRADES.indexOf(BOUNDS[i][1])
 
-      ${t(label)}
+ ).map(c=>`
 
-    </option>
+  <option value="${c}" ${c===oldColor?'selected':''}>
+   ${c}
+  </option>
 
-  `).join('');
+ `).join('');
 
-  const g=GRADES.indexOf(grade);
-
-  const color=f.elements.color;
-
-  const oldColor=color.value;
-
-  color.innerHTML=COLORS.filter((c,i)=>
-
-    g>=GRADES.indexOf(BOUNDS[i][0])&&
-
-    g<=GRADES.indexOf(BOUNDS[i][1])
-
-  ).map(c=>`
-
-    <option value="${esc(c)}"
-      ${c===oldColor?'selected':''}>
-
-      ${t(c)}
-
-    </option>
-
-  `).join('');
-
-  if(['FLASH','A_VUE'].includes(mode.value)){
-
-    f.elements.attempts.value='1';
-  }
+ if(['FLASH','A_VUE'].includes(f.elements.mode.value)){
+  f.elements.attempts.value='1';
+ }
 }
 
 function certCard(c,own){
 
-  const key=registerItem('CERT',c);
+ const key=registerDetail('CERT',c);
 
-  return `<article class="panel">
+ return `<div class="panel">
 
-    <div class="eyebrow">
+  <div class="eyebrow">
 
-      ${esc(date(c.DATE))} / ${t(disciplineLabel(c.DISCIPLINE))}
+   ${esc(date(c.DATE))} / ${esc(c.DISCIPLINE)}
 
-    </div>
+  </div>
 
-    <h3>${esc(c.TITRE||'Certification EAH')}</h3>
+  <h3>${esc(c.TITRE)}</h3>
 
-    <div class="tags">
+  <div class="tags">
 
-      ${colorTag(c.COULEUR)}
+   ${tagColor(c.COULEUR)}
 
-      <span class="tag">${esc(c.COTATION)}</span>
+   <span class="tag">${esc(c.COTATION)}</span>
 
-      ${c.STATUT?`
+   <span class="tag">${esc(c.STATUT)}</span>
 
-        <span class="tag">${t(statusLabel(c.STATUT))}</span>
+  </div>
 
-      `:''}
+  ${c.COMMENTAIRE?`<p>${esc(c.COMMENTAIRE)}</p>`:''}
 
-    </div>
+  ${c.RETOUR?`
 
-    <div class="details">
+   <div class="notice">
 
-      ${detail('Mode',c.MODE)}
+    <strong>Retour du coach</strong>
 
-      ${detail('Nombre d’essais',c.ESSAIS)}
+    <p>${esc(c.RETOUR)}</p>
 
-    </div>
+   </div>
 
-    ${c.COMMENTAIRE?`<p>${esc(c.COMMENTAIRE)}</p>`:''}
+  `:''}
 
-    ${c.RETOUR?`
+  <div class="actions">
 
-      <div class="notice">
+   ${c.VIDEO?btn('Voir la vidéo','video',c.VIDEO,'secondary'):''}
 
-        <strong>Retour du coach</strong>
+   ${own&&c.STATUT==='VALIDE'?
+    btn('Certificat EAH','certificate',key):''}
 
-        <p>${esc(c.RETOUR)}</p>
+   ${own&&!c.ARCHIVE_LE&&
+    ['VALIDE','REFUSE'].includes(c.STATUT)?
 
-      </div>
+    btn('Archiver','archiveCert',c.ID,'secondary'):''
+   }
 
-    `:''}
+  </div>
 
-    <div class="actions">
-
-      ${videoButton(c.VIDEO)}
-
-      ${own&&c.STATUT==='VALIDE'
-
-        ?btn('Certificat EAH','certificate',key)
-
-        :''
-      }
-
-      ${own&&!c.ARCHIVE_LE&&
-        ['VALIDE','REFUSE'].includes(c.STATUT)
-
-        ?btn('Archiver','archiveCert',c.ID,'secondary')
-
-        :''
-      }
-
-    </div>
-
-  </article>`;
+ </div>`;
 }
 
-function showCertificate(key){
+function certificate(key){
 
-  const c=items.get(key)?.r;
+ const c=detailsMap.get(key)?.r;
 
-  const p=account?.profile;
+ if(!c||!account?.profile||c.STATUT!=='VALIDE')return;
 
-  if(!c||!p||c.STATUT!=='VALIDE')return;
+ const p=account.profile;
 
-  showModal(`
+ showModal(`
 
-    <div style="
-      border:2px solid #dfc58e;
-      padding:35px;
-      text-align:center;
-      border-radius:12px">
+  <div style="text-align:center;padding:35px;border:2px solid #dfc58e">
 
-      <div class="eyebrow">EAH CLIMBING</div>
+   <div class="eyebrow">EAH CLIMBING</div>
 
-      <h1>Certificat de performance</h1>
+   <h1>Certificat de performance</h1>
 
-      <h2>${esc(p.PRENOM)} ${esc(p.NOM)}</h2>
+   <h2>${esc(p.PRENOM)} ${esc(p.NOM)}</h2>
 
-      <p>${esc(c.TITRE)}</p>
+   <p>${esc(c.TITRE)}</p>
 
-      <div class="modal-image">
+   <div class="price">${esc(c.COTATION)}</div>
 
-        ${media(
+   ${tagColor(c.COULEUR)}
 
-          catalog.BLAZONS.find(
-            b=>b.COULEUR===c.COULEUR
-          )?.IMAGE,
+   <p>${esc(c.DISCIPLINE)}</p>
 
-          c.COULEUR,
+   <p>${esc(date(c.DATE_DECISION))}</p>
 
-          {
-            fallback:BADGES[c.COULEUR],
-            contain:true,
-            priority:true
-          }
-        )}
+   <small>Référence : ${esc(c.ID)}</small>
 
-      </div>
+   <p>Certification interne EAH Climbing.</p>
 
-      <div class="price">${esc(c.COTATION)}</div>
+  </div>
 
-      ${colorTag(c.COULEUR)}
+  <div class="actions">
 
-      <p>${t(disciplineLabel(c.DISCIPLINE))}</p>
+   ${btn('Imprimer','print')}
 
-      <p>${esc(date(c.DATE_DECISION||c.DATE))}</p>
-
-      <p>Référence : ${esc(c.ID)}</p>
-
-      <small>
-        Certification interne au programme EAH Climbing.
-      </small>
-
-    </div>
-
-    <div class="actions no-print">
-
-      ${btn('Imprimer / PDF','print')}
-
-    </div>
-  `);
+  </div>
+ `);
 }
 
-/********************************************************
- SEANCES ET INFORMATIONS
-********************************************************/
+/************************************************************
+ SEANCES
+************************************************************/
 
-function trainingGroups(rows,archive){
+function groups(rows,archived){
 
-  const map=new Map();
+ const m=new Map();
 
-  rows.filter(r=>Boolean(r.ARCHIVE_LE)===archive)
+ rows.filter(x=>Boolean(x.ARCHIVE_LE)===archived)
+  .forEach(x=>{
 
-    .forEach(r=>{
+   const id=x.ID_SEANCE||x.ID;
 
-      const id=r.ID_SEANCE||r.ID;
+   if(!m.has(id))m.set(id,[]);
 
-      if(!map.has(id))map.set(id,[]);
+   m.get(id).push(x);
+  });
 
-      map.get(id).push(r);
-
-    });
-
-  return [...map.values()];
+ return [...m.values()];
 }
 
-function trainingCard(group,archive=false){
+function trainingCard(g,archived){
 
-  const first=group[0];
+ const first=g[0];
 
-  return `<div class="panel">
+ return `<div class="panel">
 
-    <div class="eyebrow">
+  <div class="eyebrow">
 
-      ${t(first.TYPE==='SEANCE'?'Séances':'Information')}
+   ${esc(first.TYPE)} / ${esc(date(first.DATE))}
 
-      / ${esc(date(first.DATE))}
+  </div>
 
-    </div>
+  <h2>${esc(first.TITRE)}</h2>
 
-    <h2>${esc(first.TITRE)}</h2>
+  ${g.map(x=>`
 
-    ${group.map(x=>`
+   <div class="exercise ${
+    x.RESULTAT==='REUSSI'?'good':
+    x.RESULTAT==='NON REUSSI'?'bad':''
+   }">
 
-      <div class="exercise ${
+    <h3>${esc(x.EXERCICE)}</h3>
 
-        x.RESULTAT==='REUSSI'?'good':
+    <p>${esc(x.REPETITIONS)}</p>
 
-        x.RESULTAT==='NON REUSSI'?'bad':''
+    <p>${esc(x.CONSEIL)}</p>
 
-      }">
-
-        <h3>${esc(x.EXERCICE)}</h3>
-
-        ${x.REPETITIONS?`<p>${esc(x.REPETITIONS)}</p>`:''}
-
-        ${x.CONSEIL?`<p>${esc(x.CONSEIL)}</p>`:''}
-
-        ${videoButton(x.URL_VIDEO)}
-
-        ${first.TYPE==='SEANCE'&&!archive?
-
-          form(
-
-            'feedback',
-
-            select('Résultat','result',[
-
-              ['','Choisir'],
-
-              ['REUSSI','Réussi'],
-
-              ['NON REUSSI','Non réussi']
-
-            ],x.RESULTAT)+
-
-            area('Commentaire','comment',x.COMMENTAIRE),
-
-            'Enregistrer',
-
-            x.ID
-
-          )
-
-          :`
-
-            <p>${esc(x.RESULTAT||'')}</p>
-
-            <p>${esc(x.COMMENTAIRE||'')}</p>
-
-          `
-        }
-
-      </div>
-
-    `).join('')}
-
-    ${!archive?btn(
-
-      first.TYPE==='SEANCE'
-
-        ?'Terminer et archiver'
-
-        :'Marquer comme lu',
-
-      'archiveTraining',
-
-      first.ID_SEANCE||first.ID,
-
-      'secondary'
-
+    ${x.URL_VIDEO?btn(
+     'Voir la vidéo','video',x.URL_VIDEO,'secondary'
     ):''}
 
+    ${first.TYPE==='SEANCE'&&!archived?
+
+     form(
+
+      'feedback',
+
+      select('Résultat','result',[
+       ['','Choisir'],
+       ['REUSSI','Réussi'],
+       ['NON REUSSI','Non réussi']
+      ],x.RESULTAT)+
+
+      area('Mon commentaire','comment',x.COMMENTAIRE),
+
+      'Enregistrer',
+      x.ID
+
+     ):`
+
+      <p>${esc(x.RESULTAT)}</p>
+
+      <p>${esc(x.COMMENTAIRE)}</p>
+
+     `}
+
+   </div>
+
+  `).join('')}
+
+  ${!archived?btn(
+   first.TYPE==='SEANCE'
+    ?'Terminer et archiver':'Marquer comme lu',
+   'archiveTraining',
+   first.ID_SEANCE,
+   'secondary'
+  ):''}
+
+ </div>`;
+}
+
+/************************************************************
+ COACH
+************************************************************/
+
+function coachLogin(){
+
+ if(!token){
+
+  app.innerHTML=`<div class="panel form-card">
+
+   <h2>${t('Espace coach')}</h2>
+
+   <p>Scannez votre carte NFC coach ou saisissez son lien.</p>
+
+   ${form(
+    'coachLink',
+    field('Lien NFC coach','link','url','',true),
+    'Connexion'
+   )}
+
   </div>`;
-}
 
-/********************************************************
- ESPACE COACH
-********************************************************/
+ }else{
 
-async function openCoach(arg,epoch){
+  app.innerHTML=`<div class="panel form-card">
 
-  token=text(arg).toLowerCase();
+   <h2>${t('Espace coach')}</h2>
 
-  if(!/^[a-f0-9]{32,64}$/.test(token)){
+   <p>Un code sera envoyé à l'adresse e-mail du coach.</p>
 
-    app.innerHTML=`<div class="panel form-card">
+   ${form('coachRequest','','Recevoir mon code')}
 
-      <h2>${t('Espace coach')}</h2>
-
-      <p>
-
-        Scannez votre carte NFC coach ou renseignez
-        votre lien d'accès personnel.
-
-      </p>
-
-      ${form(
-
-        'coachLink',
-
-        field('Lien NFC coach','link','url','',true),
-
-        'Connexion'
-
-      )}
-
-    </div>`;
-
-    return;
-  }
-
-  app.innerHTML=`<div class="loading">
-
-    Connexion à l’espace coach…
+   ${form(
+    'coachVerify',
+    field('Code reçu par e-mail','code','text','',true),
+    'Connexion'
+   )}
 
   </div>`;
-
-  try{
-
-    const result=await post(
-
-      'coachEnter',{}, {token}
-
-    );
-
-    if(epoch!==routeVersion)return;
-
-    saveAccount(result,'coach');
-
-    token='';
-
-    history.replaceState(null,'','#coach');
-
-    coach();
-
-  }catch(e){
-
-    if(epoch!==routeVersion)return;
-
-    app.innerHTML=`<div class="panel">
-
-      <p>${esc(e.message)}</p>
-
-      ${btn('Réessayer','refreshRoute')}
-
-    </div>`;
-  }
+ }
 }
 
-function coachPeople(){
+function coach(){
 
-  return (account?.athletes||[]).map(p=>[
+ if(!account?.coach){
 
-    p.ID,
+  coachLogin();
 
-    p.PRENOM+' '+p.NOM+' — '+p.ID
+  return;
+ }
 
-  ]);
-}
+ const athletes=account.athletes||[];
+ const queue=account.queue||[];
+ const training=account.training||[];
 
-function coachCert(c){
+ const people=athletes.map(r=>[
+  r.ID,r.PRENOM+' '+r.NOM+' — '+r.ID
+ ]);
 
-  const p=(account.athletes||[]).find(
+ app.innerHTML=`
 
-    x=>x.ID===c.ID_PROFIL
+  <div class="panel">
 
-  );
+   <div class="eyebrow">EAH CLIMBING / COACH</div>
 
-  const criteria=catalog.criteria[c.DISCIPLINE]||[];
+   <h1>${esc(account.coach.NOM)}</h1>
 
-  return `<div class="panel">
+   <div class="stats">
 
-    <div class="eyebrow">
-
-      ${esc(p?p.PRENOM+' '+p.NOM:c.ID_PROFIL)}
-
+    <div class="stat">
+     <strong>${athletes.length}</strong>
+     <small>${t('Grimpeurs')}</small>
     </div>
+
+    <div class="stat">
+     <strong>${queue.length}</strong>
+     <small>À certifier</small>
+    </div>
+
+    <div class="stat">
+     <strong>${groups(training,false).length}</strong>
+     <small>${t('Séances')}</small>
+    </div>
+
+   </div>
+
+   <div class="tabs">
+
+    ${[
+     ['queue','Certifications'],
+     ['athletes','Grimpeurs'],
+     ['badge','Blasons'],
+     ['send','Séances'],
+     ['tracking','Suivi']
+    ].map(([id,label])=>btn(
+     label,'coachTab',id,
+     'secondary '+(coachTab===id?'selected':'')
+    )).join('')}
+
+    ${btn('Actualiser','coachRefresh','','secondary')}
+
+    ${btn('Déconnexion','logout','','secondary')}
+
+   </div>
+
+  </div>
+
+  <div id="coachBody"></div>`;
+
+ const box=$('#coachBody');
+
+ if(coachTab==='queue'){
+
+  box.innerHTML=queue.map(c=>{
+
+   const p=athletes.find(x=>x.ID===c.ID_PROFIL);
+
+   return `<div class="panel">
+
+    <div class="eyebrow">${esc(
+     p?p.PRENOM+' '+p.NOM:c.ID_PROFIL
+    )}</div>
 
     <h2>${esc(c.TITRE)}</h2>
 
     <div class="tags">
 
-      ${colorTag(c.COULEUR)}
+     ${tagColor(c.COULEUR)}
 
-      <span class="tag">${esc(c.COTATION)}</span>
+     <span class="tag">${esc(c.COTATION)}</span>
 
     </div>
 
     <p>${esc(c.COMMENTAIRE)}</p>
 
-    ${videoButton(c.VIDEO)}
+    ${btn('Voir la vidéo','video',c.VIDEO,'secondary')}
 
     ${form(
 
-      'coachDecision',
+     'coachDecision',
 
-      criteria.map((label,i)=>
+     (catalog.criteria[c.DISCIPLINE]||[]).map((label,i)=>
+      check(label,'c'+(i+1))
+     ).join('')+
 
-        check(label,'c'+(i+1))
+     select('Décision','status',[
+      ['VALIDE','Validé'],['REFUSE','Refusé']
+     ])+
 
-      ).join('')+
+     area('Retour au grimpeur','feedback','',true),
 
-      select('Décision','status',[
+     'Enregistrer',
 
-        ['VALIDE','Validé'],
+     c.ID
 
-        ['REFUSE','Refusé']
-
-      ])+
-
-      area('Retour au grimpeur','feedback','',true),
-
-      'Enregistrer',
-
-      c.ID
     )}
 
-  </div>`;
-}
+   </div>`;
 
-function coach(){
+  }).join('')||empty('Aucune certification en attente.');
 
-  if(!account?.coach){
+ }else if(coachTab==='athletes'){
 
-    openCoach('',routeVersion);
+  box.innerHTML=`<div class="grid">
 
-    return;
-  }
+   ${athletes.map(p=>`
 
-  const athletes=account.athletes||[];
+    <div class="card">
 
-  const queue=account.queue||[];
+     <div class="card-body">
 
-  const training=account.training||[];
+      <div class="eyebrow">${esc(p.ID)}</div>
 
-  app.innerHTML=`
+      <h3>${esc(p.PRENOM)} ${esc(p.NOM)}</h3>
 
-    <div class="panel">
+      <p>${esc(p.EMAIL)}</p>
 
-      <div class="eyebrow">EAH CLIMBING / COACH</div>
+      <p>${esc(p.DISCIPLINE)}</p>
 
-      <h1>${esc(account.coach.NOM)}</h1>
+      <div class="tags">
 
-      <div class="stats">
-
-        <div class="stat">
-
-          <strong>${athletes.length}</strong>
-
-          <small>${t('Grimpeurs')}</small>
-
-        </div>
-
-        <div class="stat">
-
-          <strong>${queue.length}</strong>
-
-          <small>${t('Certifications')}</small>
-
-        </div>
-
-        <div class="stat">
-
-          <strong>${trainingGroups(training,false).length}</strong>
-
-          <small>${t('Séances')}</small>
-
-        </div>
+       ${(p.badges||[]).map(b=>
+        tagColor(b.COULEUR)
+       ).join('')}
 
       </div>
 
-      <div class="tabs">
-
-        ${[
-
-          ['queue','Certifications'],
-
-          ['athletes','Grimpeurs'],
-
-          ['badge','Blasons'],
-
-          ['send','Séances'],
-
-          ['tracking','Suivi des exercices']
-
-        ].map(([id,label])=>btn(
-
-          label,'coachTab',id,
-
-          'secondary '+(coachTab===id?'selected':'')
-
-        )).join('')}
-
-        ${btn('Déconnexion','logout','','secondary')}
-
-      </div>
+     </div>
 
     </div>
 
-    <div id="coachBody"></div>`;
+   `).join('')}
 
-  const box=$('#coachBody');
+  </div>`;
 
-  if(coachTab==='queue'){
+ }else if(coachTab==='badge'){
 
-    box.innerHTML=
+  box.innerHTML=`<div class="panel">
 
-      heading('Certifications à valider')+
+   <h2>Attribuer un blason</h2>
 
-      (queue.map(c=>coachCert(c)).join('')||empty());
+   ${people.length?form(
 
-  }else if(coachTab==='athletes'){
+    'coachBadge',
 
-    box.innerHTML=`<div class="grid">
+    select('Grimpeur','profileId',people)+
 
-      ${athletes.map(p=>`
+    select('Discipline','discipline',[
+     ['bloc','Bloc'],['voie','Voie']
+    ])+
 
-        <div class="card">
+    select('Couleur','color',COLORS),
 
-          <div class="card-content">
+    'Attribuer'
 
-            <div class="eyebrow">${esc(p.ID)}</div>
+   ):empty()}
 
-            <h3>${esc(p.PRENOM)} ${esc(p.NOM)}</h3>
+  </div>`;
 
-            <p>${esc(p.EMAIL)}</p>
+ }else if(coachTab==='send'){
 
-            <p>${t(disciplineLabel(p.DISCIPLINE))}</p>
+  box.innerHTML=`<div class="panel">
 
-            ${(p.badges||[]).map(b=>
+   <h2>Envoyer une séance</h2>
 
-              colorTag(b.COULEUR)
+   ${people.length?form(
 
-            ).join('')}
+    'coachSend',
 
-            ${p.blocked?`
+    select('Grimpeur','profileId',people)+
 
-              <div class="notice">Compte bloqué</div>
+    select('Type','type',[
+     ['SEANCE','Séance'],
+     ['INFORMATION','Information']
+    ])+
 
-              ${btn('Débloquer','coachUnlock',p.ID)}
+    field('Titre','title','text','',true)+
 
-            `:''}
+    area('Exercices — un par ligne','exercises')+
 
-          </div>
+    area('Information','info'),
 
-        </div>
+    'Transmettre'
 
-      `).join('')}
+   ):empty()}
 
-    </div>`;
+   <div class="notice">
 
-  }else if(coachTab==='badge'){
+    Format d'un exercice :
 
-    box.innerHTML=`<div class="panel">
+    Exercice | Répétitions | Conseil | Lien vidéo
 
-      <h2>${t('Attribuer un blason')}</h2>
+   </div>
 
-      ${athletes.length?form(
+  </div>`;
 
-        'coachBadge',
+ }else{
 
-        select('Grimpeur','profileId',coachPeople())+
+  box.innerHTML=training.map(x=>{
 
-        select('Discipline','discipline',[
+   const p=athletes.find(r=>r.ID===x.ID_PROFIL);
 
-          ['bloc','Bloc'],['voie','Voie']
+   return `<div class="exercise ${
+    x.RESULTAT==='REUSSI'?'good':
+    x.RESULTAT==='NON REUSSI'?'bad':''
+   }">
 
-        ])+
+    <div class="eyebrow">${esc(
+     p?p.PRENOM+' '+p.NOM:x.ID_PROFIL
+    )}</div>
 
-        select('Couleur','color',COLORS),
+    <h3>${esc(x.EXERCICE)}</h3>
 
-        'Valider'
+    <p>${esc(x.TITRE)}</p>
 
-      ):empty()}
+    <p>${esc(x.RESULTAT)}</p>
 
-    </div>`;
+    <p>${esc(x.COMMENTAIRE)}</p>
 
-  }else if(coachTab==='send'){
+   </div>`;
 
-    box.innerHTML=`<div class="panel">
-
-      <h2>${t('Séances')}</h2>
-
-      ${athletes.length?form(
-
-        'coachSend',
-
-        select('Grimpeur','profileId',coachPeople())+
-
-        select('Type','type',[
-
-          ['SEANCE','Séances'],
-
-          ['INFORMATION','Information']
-
-        ])+
-
-        field('Titre','title','text','',true)+
-
-        area('Exercices : un exercice par ligne','exercises')+
-
-        area('Information','info'),
-
-        'Transmettre'
-
-      ):empty()}
-
-      <div class="notice">
-
-        Un exercice par ligne :
-
-        <br>
-
-        Exercice | Répétitions | Conseil | Lien vidéo
-
-      </div>
-
-    </div>`;
-
-  }else{
-
-    box.innerHTML=
-
-      heading('Suivi des exercices')+
-
-      (training.map(x=>{
-
-        const p=athletes.find(a=>a.ID===x.ID_PROFIL);
-
-        return `<div class="exercise ${
-
-          x.RESULTAT==='REUSSI'?'good':
-
-          x.RESULTAT==='NON REUSSI'?'bad':''
-
-        }">
-
-          <div class="eyebrow">
-
-            ${esc(p?p.PRENOM+' '+p.NOM:x.ID_PROFIL)}
-
-          </div>
-
-          <h3>${esc(x.EXERCICE)}</h3>
-
-          <p>${esc(x.TITRE)}</p>
-
-          ${detail('Date',date(x.DATE))}
-
-          ${detail('Résultat',x.RESULTAT)}
-
-          ${detail('Commentaire',x.COMMENTAIRE)}
-
-        </div>`;
-
-      }).join('')||empty());
-  }
+  }).join('')||empty();
+ }
 }
 
-/********************************************************
+/************************************************************
  MENTIONS LEGALES
-********************************************************/
+************************************************************/
 
 function legal(){
 
-  const l=catalog.legal||{};
+ const l=catalog.legal||{};
 
-  showModal(`
+ showModal(`
 
-    <h2>${t('Mentions légales')}</h2>
+  <h2>${t('Mentions légales')}</h2>
 
-    <h3>Éditeur</h3>
+  <h3>Éditeur</h3>
 
-    <p>${esc(l.EDITEUR||'Emeric GOIN — EAH Conformité')}</p>
+  <p>${esc(l.EDITEUR||'Emeric GOIN — EAH Conformité')}</p>
 
-    ${detail('Statut juridique',l.STATUT_JURIDIQUE)}
+  ${[
+   ['Statut juridique',l.STATUT_JURIDIQUE],
+   ['SIREN',l.SIREN],
+   ['Adresse',l.ADRESSE],
+   ['Téléphone',l.TELEPHONE],
+   ['Hébergeur',l.HEBERGEUR||'GitHub Pages'],
+   ['Adresse hébergeur',l.HEBERGEUR_ADRESSE],
+   ['Téléphone hébergeur',l.HEBERGEUR_TELEPHONE],
+   ['Médiateur',l.MEDIATEUR]
+  ].filter(x=>x[1]).map(([k,v])=>`
+   <p><strong>${esc(k)} :</strong> ${esc(v)}</p>
+  `).join('')}
 
-    ${detail('Adresse',l.ADRESSE)}
+  <a class="link" href="mailto:${CONTACT}">${CONTACT}</a>
 
-    ${detail('SIREN',l.SIREN)}
+  <h3>Certifications</h3>
 
-    ${detail('Téléphone',l.TELEPHONE)}
+  <p>
+   Les certifications EAH Climbing constituent
+   des évaluations internes au programme EAH.
+   Elles ne constituent pas un diplôme d'État.
+  </p>
 
-    ${detail('Contact',l.CONTACT||CONTACT)}
+  <h3>Paiement</h3>
 
-    <h3>Hébergement</h3>
+  <p>Aucun paiement réel n'est encaissé dans cette version.</p>
 
-    <p>${esc(l.HEBERGEUR||'GitHub Pages')}</p>
-
-    ${detail('Adresse',l.HEBERGEUR_ADRESSE)}
-
-    ${detail('Téléphone',l.HEBERGEUR_TELEPHONE)}
-
-    <h3>Propriété intellectuelle</h3>
-
-    <p>
-
-      Toute réutilisation des contenus doit respecter
-      les droits de leurs auteurs.
-
-    </p>
-
-    <h3>Certifications</h3>
-
-    <p>
-
-      Les certifications EAH Climbing sont des évaluations
-      internes au programme EAH. Elles ne constituent
-      pas un diplôme d'État.
-
-    </p>
-
-    <p>Les paiements sont actuellement simulés.</p>
-
-    ${detail('Médiateur',l.MEDIATEUR)}
-
-  `);
+ `);
 }
 
 function privacy(){
 
-  const l=catalog.legal||{};
+ showModal(`
 
-  showModal(`
+  <h2>${t('Confidentialité')}</h2>
 
-    <h2>${t('Confidentialité')}</h2>
+  <p>
+   Les informations de profil, d'identification,
+   de suivi sportif et de certification sont utilisées
+   pour la gestion de votre passeport numérique.
+  </p>
 
-    <p>
+  <p>
+   Le profil est privé par défaut.
+   Sa publication est facultative.
+  </p>
 
-      Les informations du profil, les séances et
-      les certifications sont traitées pour la gestion
-      de votre espace personnel EAH Climbing.
+  <p>
+   Les données sont administrées dans Google Sheets.
+   La connexion repose sur un code personnel reçu par e-mail.
+  </p>
 
-    </p>
+  <p>
+   Les contenus publics et la langue choisie sont
+   mémorisés localement pour améliorer la navigation.
+  </p>
 
-    <p>
+  <p>
+   Les lecteurs vidéo externes peuvent transmettre
+   des données techniques à leurs fournisseurs.
+  </p>
 
-      La publication du profil est facultative.
-      Vous pouvez modifier sa visibilité depuis votre compte.
+  <p>${esc(catalog.legal.CONSERVATION||
+   'Les modalités de conservation restent à préciser.'
+  )}</p>
 
-    </p>
+  <h3>Exercice de vos droits</h3>
 
-    <p>
+  <a class="link" href="mailto:${CONTACT}">${CONTACT}</a>
 
-      Google Sheets et Google Apps Script sont utilisés
-      pour la gestion administrative du service.
-
-    </p>
-
-    <p>
-
-      Le site conserve localement une copie temporaire
-      des contenus publics et la langue sélectionnée.
-
-    </p>
-
-    <p>
-
-      Les lecteurs vidéo et les images externes peuvent
-      transmettre des données techniques à leurs fournisseurs.
-
-    </p>
-
-    ${detail('Durée de conservation',l.CONSERVATION)}
-
-    <h3>Vos droits</h3>
-
-    <p>
-
-      Pour exercer vos droits d'accès, de rectification
-      ou d'effacement, contactez :
-
-    </p>
-
-    <a href="mailto:${CONTACT}">${CONTACT}</a>
-
-  `);
+ `);
 }
 
-/********************************************************
- ROUTEUR
-********************************************************/
+/************************************************************
+ ROUTAGE
+************************************************************/
 
-function getRoute(){
+function renderPublic(id){
 
-  const parts=(location.hash.slice(1)||'accueil').split('/');
+ detailsMap.clear();
 
-  return {
+ if(id==='accueil'){
 
-    id:parts.shift(),
+  app.innerHTML=home();
 
-    arg:parts.join('/')
-  };
-}
+ }else if(id==='certifications'){
 
-function renderPublic(){
+  app.innerHTML=certificationPage();
 
-  items.clear();
+ }else if(id==='population'){
 
-  if(currentPage==='accueil'){
+  app.innerHTML=population();
 
-    app.innerHTML=home();
+ }else if(TABS[id]){
 
-  }else if(currentPage==='certifications'){
+  app.innerHTML=contentPage(id);
 
-    app.innerHTML=certificationPage();
+ }else{
 
-  }else if(currentPage==='population'){
+  app.innerHTML=home();
+ }
 
-    app.innerHTML=population();
-
-  }else if(CONTENT[currentPage]){
-
-    app.innerHTML=contentPage(currentPage);
-
-  }else{
-
-    app.innerHTML=home();
-  }
-
-  hydrate();
+ hydrate();
 }
 
 async function render(){
 
-  const epoch=++routeVersion;
+ const epoch=++routeEpoch;
 
-  const route=getRoute();
+ const [id,arg='']=
+  (location.hash.slice(1)||'accueil').split('/');
 
-  currentPage=[...NAV.map(x=>x[0]),'coach'].includes(route.id)
+ page=[...NAV.map(x=>x[0]),'coach'].includes(id)
+  ?id:'accueil';
 
-    ?route.id
+ $('#nav').classList.remove('open');
 
-    :'accueil';
+ buildNav();
 
-  pendingRefresh=false;
+ if(modal.open)modal.close();
 
-  if(modal.open)modal.close();
+ if(page==='profil'){
 
-  items.clear();
+  if(arg){
 
-  $('#nav').classList.remove('open');
+   await openNFC(arg,epoch);
 
-  $('#menuButton').setAttribute('aria-expanded','false');
+   return;
+  }
 
-  buildNav();
+  token='';
 
-  if(currentPage==='profil'){
+  if(role==='member'&&account?.profile){
 
-    if(route.arg){
+   member();
 
-      await openNFC(route.arg,epoch);
+  }else if(role==='member'&&session){
 
-      return;
-    }
+   app.innerHTML=empty('Connexion à votre compte…');
 
-    token='';
+   try{
 
-    if(role==='member'&&account?.profile){
+    const x=await post('member');
 
-      member();
+    if(epoch!==routeEpoch)return;
 
-    }else if(role==='member'&&session){
+    saveAccount(x,'member');
 
-      app.innerHTML='<div class="loading">Connexion…</div>';
+    member();
 
-      try{
+   }catch(e){
 
-        const data=await post('member');
+    if(epoch!==routeEpoch)return;
 
-        if(epoch!==routeVersion)return;
+    clearAccount();
 
-        saveAccount(data,'member');
-
-        member();
-
-      }catch(e){
-
-        if(epoch!==routeVersion)return;
-
-        if(/session|connexion/i.test(e.message)){
-
-          clearAccount();
-        }
-
-        authPage('login','',e.message);
-      }
-
-    }else{
-
-      authPage(authMode==='claim'?'login':authMode);
-    }
-
-  }else if(currentPage==='coach'){
-
-    if(route.arg){
-
-      await openCoach(route.arg,epoch);
-
-    }else if(role==='coach'&&account?.coach){
-
-      coach();
-
-    }else if(role==='coach'&&session){
-
-      try{
-
-        const data=await post('coachRead');
-
-        if(epoch!==routeVersion)return;
-
-        saveAccount(data,'coach');
-
-        coach();
-
-      }catch(e){
-
-        if(epoch!==routeVersion)return;
-
-        if(/session|connexion/i.test(e.message)){
-
-          clearAccount();
-        }
-
-        openCoach('',epoch);
-      }
-
-    }else{
-
-      openCoach('',epoch);
-    }
+    authPage('loginRequest','',e.message);
+   }
 
   }else{
 
-    token='';
-
-    renderPublic();
+   authPage(
+    authMode==='claim'?'loginRequest':authMode
+   );
   }
+
+ }else if(page==='coach'){
+
+  token=/^[a-f0-9]{64}$/i.test(arg)
+   ?arg.toLowerCase():'';
+
+  if(token){
+
+   coachLogin();
+
+  }else if(role==='coach'&&account?.coach){
+
+   coach();
+
+  }else if(role==='coach'&&session){
+
+   try{
+
+    const x=await post('coachRead');
+
+    if(epoch!==routeEpoch)return;
+
+    saveAccount(x,'coach');
+
+    coach();
+
+   }catch(e){
+
+    if(epoch!==routeEpoch)return;
+
+    clearAccount();
+
+    coachLogin();
+   }
+
+  }else{
+
+   coachLogin();
+  }
+
+ }else{
+
+  token='';
+
+  renderPublic(page);
+ }
 }
 
-/********************************************************
+/************************************************************
  FORMULAIRES
-********************************************************/
+************************************************************/
 
 document.addEventListener('submit',async e=>{
 
-  const f=e.target.closest('form[data-form]');
+ const f=e.target.closest('form[data-form]');
 
-  if(!f)return;
+ if(!f)return;
 
-  e.preventDefault();
+ e.preventDefault();
 
-  if(f.dataset.busy==='1')return;
+ if(f.dataset.busy==='1')return;
 
-  f.dataset.busy='1';
+ f.dataset.busy='1';
 
-  const action=f.dataset.form;
+ const action=f.dataset.form;
+ const d=dataForm(f);
+ const epoch=routeEpoch;
 
-  const d=readForm(f);
+ const status=f.querySelector('.status');
+ const button=f.querySelector('button[type=submit]');
 
-  const id=f.dataset.id;
+ button.disabled=true;
+ status.className='status';
+ status.textContent='En cours…';
 
-  const epoch=routeVersion;
+ try{
 
-  const status=f.querySelector('.status');
+  if(action==='search'){
 
-  const submit=f.querySelector('button[type=submit]');
+   const x=await get({action:'search',...d});
 
-  submit.disabled=true;
+   if(epoch!==routeEpoch)return;
 
-  status.className='status';
+   $('#results').innerHTML=peopleHTML(x.items||[]);
 
-  status.textContent=tr('En cours…');
+   status.textContent='Recherche terminée.';
 
-  try{
-
-    if(action==='search'){
-
-      if(!d.q&&!d.discipline&&!d.color&&!d.grade){
-
-        throw Error('Renseignez au moins un critère.');
-      }
-
-      const result=await get({
-
-        action:'search',
-        ...d
-
-      });
-
-      if(epoch!==routeVersion||!f.isConnected)return;
-
-      searchResults=result.items||[];
-
-      searchDone=true;
-
-      $('#searchResults').innerHTML=peopleHTML(searchResults);
-
-      status.textContent='Recherche terminée.';
-
-      return;
-    }
-
-    if(action==='coachLink'){
-
-      const url=new URL(d.link);
-
-      const expected=new URL(SITE_URL);
-
-      if(
-
-        url.origin!==expected.origin||
-
-        url.pathname.replace(/\/$/,'')!==
-          expected.pathname.replace(/\/$/,'')||
-
-        !/^#coach\/[a-f0-9]{32,64}$/i.test(url.hash)
-
-      ){
-
-        throw Error('Lien NFC coach invalide.');
-      }
-
-      location.hash=url.hash;
-
-      return;
-    }
-
-    if(id)d.id=id;
-
-    if(action==='submit'){
-
-      d.requestId=certRequest;
-
-      d.attempts=Number(d.attempts);
-    }
-
-    if(action==='feedback'&&!d.result){
-
-      throw Error('Sélectionnez un résultat.');
-    }
-
-    if(action==='coachDecision'){
-
-      d.criteria=[
-
-        d.c1===true,
-
-        d.c2===true,
-
-        d.c3===true,
-
-        d.c4===true
-      ];
-    }
-
-    if(action==='coachSend'&&d.type==='SEANCE'){
-
-      d.items=text(d.exercises)
-
-        .split('\n')
-
-        .map(line=>line.trim())
-
-        .filter(Boolean)
-
-        .map(line=>{
-
-          const [
-
-            exercise,
-
-            reps='',
-
-            advice='',
-
-            video=''
-
-          ]=line.split('|').map(v=>v.trim());
-
-          return {exercise,reps,advice,video};
-
-        });
-
-      if(!d.items.length){
-
-        throw Error('Ajoutez au moins un exercice.');
-      }
-    }
-
-    const result=await post(action,d);
-
-    if(epoch!==routeVersion||!f.isConnected)return;
-
-    if(['login','activate','reset'].includes(action)){
-
-      saveAccount(result,'member');
-
-      token='';
-
-      profileTab='dashboard';
-
-      authMode='login';
-
-      history.replaceState(null,'','#profil');
-
-      currentPage='profil';
-
-      member();
-
-      window.scrollTo(0,0);
-
-      return;
-    }
-
-    if(['claim','register'].includes(action)){
-
-      authPage('activate',d.email,result.message);
-
-      return;
-    }
-
-    if(action==='forgot'){
-
-      authPage('reset',d.email,result.message);
-
-      return;
-    }
-
-    if(action==='submit'){
-
-      certRequest=makeId();
-    }
-
-    if(result.profile){
-
-      saveAccount(result,'member');
-
-      member();
-
-    }else if(result.coach){
-
-      saveAccount(result,'coach');
-
-      coach();
-
-    }else{
-
-      status.className='status success';
-
-      status.textContent='Enregistrement effectué.';
-    }
-
-  }catch(e){
-
-    if(status.isConnected){
-
-      status.className='status error';
-
-      status.textContent=e.message;
-    }
-
-  }finally{
-
-    f.dataset.busy='0';
-
-    if(submit.isConnected){
-
-      submit.disabled=false;
-    }
+   return;
   }
+
+  if(action==='coachLink'){
+
+   const u=new URL(d.link);
+
+   if(
+    !/^#coach\/[a-f0-9]{64}$/i.test(u.hash)||
+    u.origin!==new URL(SITE).origin||
+    u.pathname.replace(/\/$/,'')!==
+     new URL(SITE).pathname.replace(/\/$/,'')
+   ){
+    throw Error('Lien coach incorrect.');
+   }
+
+   location.hash=u.hash;
+
+   return;
+  }
+
+  if(f.dataset.id)d.id=f.dataset.id;
+
+  if(action==='submit'){
+
+   d.attempts=Number(d.attempts);
+   d.requestId=requestId;
+  }
+
+  if(action==='coachDecision'){
+
+   d.criteria=[
+    d.c1===true,d.c2===true,
+    d.c3===true,d.c4===true
+   ];
+  }
+
+  if(action==='coachSend'&&d.type==='SEANCE'){
+
+   d.items=txt(d.exercises).split('\n')
+    .map(s=>s.trim()).filter(Boolean)
+    .map(s=>{
+
+     const [
+      exercise,reps='',advice='',video=''
+     ]=s.split('|').map(v=>v.trim());
+
+     return {exercise,reps,advice,video};
+    });
+  }
+
+  const x=await post(action,d);
+
+  if(epoch!==routeEpoch||!f.isConnected)return;
+
+  if(['register','claim'].includes(action)){
+
+   authPage('activate',d.email,x.message);
+
+   return;
+  }
+
+  if(action==='loginRequest'){
+
+   authPage('loginVerify',d.email,x.message);
+
+   return;
+  }
+
+  if(['activate','loginVerify'].includes(action)){
+
+   saveAccount(x,'member');
+
+   token='';
+   profileTab='dashboard';
+
+   history.replaceState(null,'','#profil');
+
+   page='profil';
+
+   member();
+
+   window.scrollTo(0,0);
+
+   return;
+  }
+
+  if(action==='coachVerify'){
+
+   saveAccount(x,'coach');
+
+   token='';
+
+   history.replaceState(null,'','#coach');
+
+   coach();
+
+   return;
+  }
+
+  if(action==='submit'){
+   requestId=crypto.randomUUID();
+  }
+
+  if(x.profile){
+
+   saveAccount(x,'member');
+
+   member();
+
+  }else if(x.coach){
+
+   saveAccount(x,'coach');
+
+   coach();
+
+  }else{
+
+   status.textContent=x.message||'Enregistré.';
+  }
+
+ }catch(err){
+
+  if(status.isConnected){
+
+   status.className='status error';
+   status.textContent=err.message;
+  }
+
+ }finally{
+
+  f.dataset.busy='0';
+
+  if(button.isConnected)button.disabled=false;
+ }
 });
 
-/********************************************************
- ACTIONS DES BOUTONS
-********************************************************/
+/************************************************************
+ ACTIONS
+************************************************************/
 
-async function protectedAction(action,data,el){
+async function protectedAction(action,data={},el){
 
-  const epoch=routeVersion;
+ const epoch=routeEpoch;
 
-  el.disabled=true;
+ if(el)el.disabled=true;
 
-  try{
+ try{
 
-    const result=await post(action,data);
+  const x=await post(action,data);
 
-    if(epoch!==routeVersion)return;
+  if(epoch!==routeEpoch)return;
 
-    if(result.profile){
+  if(x.profile){
 
-      saveAccount(result,'member');
+   saveAccount(x,'member');
+   member();
 
-      member();
+  }else if(x.coach){
 
-    }else if(result.coach){
-
-      saveAccount(result,'coach');
-
-      coach();
-    }
-
-  }catch(e){
-
-    if(epoch!==routeVersion)return;
-
-    showModal(`
-
-      <h2>EAH CLIMBING</h2>
-
-      <p>${esc(e.message)}</p>
-
-      ${btn('Fermer','close')}
-
-    `);
-
-  }finally{
-
-    if(el.isConnected){
-
-      el.disabled=false;
-    }
+   saveAccount(x,'coach');
+   coach();
   }
+
+ }catch(e){
+
+  showModal(`<h2>EAH CLIMBING</h2><p>${esc(e.message)}</p>`);
+
+ }finally{
+
+  if(el?.isConnected)el.disabled=false;
+ }
 }
 
 document.addEventListener('click',async e=>{
 
-  const el=e.target.closest('[data-action]');
+ const el=e.target.closest('[data-act]');
 
-  if(!el)return;
+ if(!el)return;
 
-  const action=el.dataset.action;
+ const action=el.dataset.act;
+ const value=el.dataset.value||'';
 
-  const value=el.dataset.value||'';
+ if(action==='details'){
 
-  if(action==='details'){
+  showDetails(value);
 
-    showDetails(value);
+ }else if(action==='video'){
 
-  }else if(action==='person'){
+  showModal(`<h2>Vidéo</h2>${videoHTML(value)}`);
 
-    showPerson(value);
+ }else if(action==='person'){
 
-  }else if(action==='video'){
+  personModal(value);
 
-    showModal(
+ }else if(action==='auth'){
 
-      '<h2>'+t('Vidéos')+'</h2>'+videoHTML(value)
+  authMode=value;
 
-    );
+  if(page!=='profil'){
 
-  }else if(action==='close'){
-
-    modal.close();
-
-  }else if(action==='legal'){
-
-    legal();
-
-  }else if(action==='privacy'){
-
-    privacy();
-
-  }else if(action==='auth'){
-
-    authMode=value;
-
-    if(currentPage!=='profil'){
-
-      location.hash='#profil';
-
-    }else{
-
-      routeVersion++;
-
-      authPage(value,authEmail);
-    }
-
-  }else if(action==='profileTab'){
-
-    routeVersion++;
-
-    profileTab=value;
-
-    member();
-
-  }else if(action==='coachTab'){
-
-    routeVersion++;
-
-    coachTab=value;
-
-    coach();
-
-  }else if(action==='archiveTraining'){
-
-    await protectedAction(
-
-      'archiveTraining',{id:value},el
-
-    );
-
-  }else if(action==='archiveCert'){
-
-    await protectedAction(
-
-      'archiveCert',{id:value},el
-
-    );
-
-  }else if(action==='coachUnlock'){
-
-    await protectedAction(
-
-      'coachUnlock',{profileId:value},el
-
-    );
-
-  }else if(action==='certificate'){
-
-    showCertificate(value);
-
-  }else if(action==='print'){
-
-    window.print();
-
-  }else if(action==='copyNFC'){
-
-    const input=$('#personalNFC');
-
-    if(!input)return;
-
-    try{
-
-      await navigator.clipboard.writeText(input.value);
-
-      $('#copyStatus').textContent='Lien NFC copié.';
-
-    }catch(e){
-
-      input.select();
-
-      $('#copyStatus').textContent=
-
-        'Sélectionnez puis copiez le lien.';
-    }
-
-  }else if(action==='logout'){
-
-    const oldSession=session;
-
-    routeVersion++;
-
-    clearAccount();
-
-    token='';
-
-    authMode='login';
-
-    fetchJSON(API_URL,{
-
-      method:'POST',
-
-      headers:{
-        'Content-Type':'text/plain;charset=UTF-8'
-      },
-
-      body:JSON.stringify({
-
-        action:'logout',
-
-        session:oldSession,
-
-        data:{}
-
-      })
-
-    }).catch(()=>{});
-
-    history.replaceState(null,'','#profil');
-
-    render();
-
-  }else if(action==='refreshRoute'){
-
-    render();
-  }
-
-});
-
-/********************************************************
- MENU MOBILE ET LANGUE
-********************************************************/
-
-$('#menuButton').addEventListener('click',()=>{
-
-  const opened=$('#nav').classList.toggle('open');
-
-  $('#menuButton').setAttribute(
-
-    'aria-expanded',String(opened)
-  );
-
-});
-
-$('#language').value=language;
-
-$('#language').addEventListener('change',e=>{
-
-  language=e.target.value;
-
-  document.documentElement.lang=language;
-
-  try{
-
-    localStorage.setItem(LANG_KEY,language);
-
-  }catch(e){}
-
-  buildNav();
-
-  if(currentPage==='profil'){
-
-    if(account?.profile&&role==='member'){
-
-      member();
-
-    }else{
-
-      authPage(authMode,authEmail,authMessage);
-    }
-
-  }else if(currentPage==='coach'){
-
-    if(account?.coach){
-
-      coach();
-
-    }else{
-
-      render();
-    }
+   location.hash='#profil';
 
   }else{
 
-    renderPublic();
+   authPage(value);
   }
 
+ }else if(action==='profileTab'){
+
+  profileTab=value;
+
+  member();
+
+ }else if(action==='coachTab'){
+
+  coachTab=value;
+
+  coach();
+
+ }else if(action==='archiveTraining'){
+
+  await protectedAction(
+   'archiveTraining',{id:value},el
+  );
+
+ }else if(action==='archiveCert'){
+
+  await protectedAction(
+   'archiveCert',{id:value},el
+  );
+
+ }else if(action==='memberRefresh'){
+
+  await protectedAction('member',{},el);
+
+ }else if(action==='coachRefresh'){
+
+  await protectedAction('coachRead',{},el);
+
+ }else if(action==='copyNFC'){
+
+  const input=$('#nfcLink');
+
+  if(!input)return;
+
+  try{
+
+   await navigator.clipboard.writeText(input.value);
+
+   $('#copyStatus').textContent='Lien NFC copié.';
+
+  }catch(e){
+
+   input.select();
+
+   $('#copyStatus').textContent='Sélectionnez puis copiez le lien.';
+  }
+
+ }else if(action==='certificate'){
+
+  certificate(value);
+
+ }else if(action==='print'){
+
+  window.print();
+
+ }else if(action==='legal'){
+
+  legal();
+
+ }else if(action==='privacy'){
+
+  privacy();
+
+ }else if(action==='refresh'){
+
+  render();
+
+ }else if(action==='logout'){
+
+  try{
+   await post('logout');
+  }catch(e){}
+
+  clearAccount();
+
+  authMode='loginRequest';
+  emailMemory='';
+  token='';
+
+  history.replaceState(null,'','#profil');
+
+  render();
+ }
+});
+
+/************************************************************
+ MOBILE / LANGUES / DEMARRAGE
+************************************************************/
+
+$('#menu').onclick=()=>$('#nav').classList.toggle('open');
+
+$('#lang').value=language;
+
+$('#lang').addEventListener('change',e=>{
+
+ language=e.target.value;
+
+ document.documentElement.lang=language;
+
+ try{
+  localStorage.setItem('EAH_CLIMBING_LANG',language);
+ }catch(e){}
+
+ buildNav();
+
+ if(page==='profil'){
+
+  account?.profile&&role==='member'
+   ?member():authPage(authMode);
+
+ }else if(page==='coach'){
+
+  account?.coach&&role==='coach'
+   ?coach():coachLogin();
+
+ }else{
+
+  renderPublic(page);
+ }
 });
 
 document.addEventListener('change',e=>{
 
-  if(e.target.closest('form[data-form="submit"]')&&
-
-    ['discipline','grade','mode'].includes(e.target.name)){
-
-    updateCertOptions();
-  }
+ if(
+  e.target.closest('form[data-form="submit"]')&&
+  ['discipline','grade','mode'].includes(e.target.name)
+ ){
+  updateCert();
+ }
 });
 
 window.addEventListener('hashchange',()=>{
 
-  window.scrollTo(0,0);
+ window.scrollTo(0,0);
 
-  render().catch(handleError);
+ render().catch(e=>{
+
+  app.innerHTML=empty(e.message);
+ });
 });
-
-function handleError(e){
-
-  console.error(e);
-
-  app.innerHTML=`<div class="panel">
-
-    <h2>EAH CLIMBING</h2>
-
-    <p>${esc(e.message||'Service indisponible.')}</p>
-
-    ${btn('Réessayer','refreshRoute')}
-
-  </div>`;
-}
-
-/********************************************************
- SYNCHRONISATION AUTOMATIQUE
-********************************************************/
 
 setInterval(()=>{
 
-  if(!document.hidden&&!syncing){
+ if(!document.hidden)sync();
 
-    sync();
-  }
-
-},SYNC_INTERVAL);
+},20000);
 
 document.addEventListener('visibilitychange',()=>{
 
-  if(!document.hidden){
-
-    sync();
-  }
+ if(!document.hidden)sync();
 });
 
 window.addEventListener('online',sync);
 
 window.addEventListener('offline',()=>{
 
-  connection('offline');
+ connection(false,'Hors connexion');
 });
 
-/********************************************************
- DEMARRAGE RAPIDE
-********************************************************/
+restoreCatalog();
+restoreSession();
 
-function start(){
+document.documentElement.lang=language;
 
-  $('#year').textContent=new Date().getFullYear();
+render().catch(e=>{
 
-  document.documentElement.lang=language;
+ app.innerHTML=empty(e.message);
+});
 
-  restoreCatalog();
-
-  restoreSession();
-
-  buildNav();
-
-  connection('initial');
-
-  // Le site s'affiche sans attendre Google Sheets.
-
-  render().catch(handleError);
-
-  // Les modifications Sheets sont récupérées ensuite.
-
-  sync();
-}
-
-start();
+sync();
 
 </script>
 
