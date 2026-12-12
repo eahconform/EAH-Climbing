@@ -1,13 +1,23 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111f19">
+<meta name="referrer" content="no-referrer">
 
 <title>EAH CLIMBING — Chaque prise. Un nouveau sommet.</title>
 
-<meta name="description" content="EAH Climbing, le passeport numérique de l'escalade. Blasons, certifications, blocs, vidéos et suivi sportif.">
+<meta name="description" content="EAH Climbing, le passeport numérique de l'escalade. Blasons, certifications, cartes NFC et suivi sportif.">
+<meta property="og:title" content="EAH CLIMBING">
+<meta property="og:description" content="Chaque prise. Un nouveau sommet.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eahconform.github.io/EAH-Climbing/">
+
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
+<link rel="preconnect" href="https://drive.google.com">
 
 <style>
 :root{
@@ -23,38 +33,41 @@
 }
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;color-scheme:dark}
 body{
   margin:0;
   background:var(--bg);
   color:var(--white);
   font-family:Arial,Helvetica,sans-serif;
-  line-height:1.55;
+  line-height:1.6;
 }
-button,input,select,textarea{font:inherit}
-button,a{touch-action:manipulation}
+
 a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 img{display:block;max-width:100%}
 [hidden]{display:none!important}
+h1,h2,h3{line-height:1.2}
+p{color:var(--muted)}
+h1,h2,h3,p{overflow-wrap:anywhere}
 
 header{
   position:sticky;
   top:0;
-  z-index:20;
+  z-index:50;
   background:#111f19;
   border-bottom:1px solid var(--line);
 }
 
 .header-inner{
-  max-width:1600px;
+  max-width:1700px;
   min-height:84px;
-  margin:auto;
   padding:15px 3%;
+  margin:auto;
   display:flex;
   align-items:center;
-  gap:20px;
   justify-content:space-between;
+  gap:20px;
 }
 
 .brand{
@@ -63,573 +76,773 @@ header{
   gap:13px;
   flex-shrink:0;
 }
-.brand svg{width:44px;color:var(--gold)}
+
+.brand svg{width:46px;color:var(--gold)}
 .brand strong{
   display:block;
   font:36px Georgia,serif;
   letter-spacing:5px;
   line-height:1;
 }
+
 .brand small{
   display:block;
   color:var(--gold);
   font-size:11px;
-  letter-spacing:5px;
+  letter-spacing:4px;
   margin-top:5px;
 }
 
 nav{
   display:flex;
+  flex-wrap:wrap;
   align-items:center;
-  gap:16px;
+  gap:8px 17px;
 }
+
 nav a{
   color:var(--muted);
-  font-size:14px;
-  padding:18px 0;
+  font-size:13px;
+  padding:10px 0;
   white-space:nowrap;
 }
-nav a.active{color:var(--gold)}
-nav a:hover{color:var(--white)}
+
+nav a:hover,nav a.active{color:var(--gold)}
+
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+#language,#menuButton{
+  border:1px solid var(--line);
+  background:var(--panel);
+  border-radius:9px;
+  color:var(--gold);
+  padding:10px;
+  width:auto;
+}
+
+#menuButton{display:none;font-size:21px}
+
+main{
+  max-width:1500px;
+  margin:auto;
+  padding:24px 4% 65px;
+  min-height:75vh;
+}
+
+.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:330px;
+  display:flex;
+  align-items:flex-end;
+  border:1px solid var(--line);
+  border-radius:20px;
+  margin-bottom:28px;
+  background:linear-gradient(140deg,#385445,#111f19);
+}
+
+.hero.home{min-height:570px}
+
+.hero-media{
+  position:absolute;
+  inset:0;
+  z-index:-2;
+}
+
+.hero-media .media{
+  width:100%;
+  height:100%;
+  border-radius:0;
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(
+    90deg,
+    rgba(10,22,16,.91),
+    rgba(10,22,16,.48),
+    rgba(10,22,16,.12)
+  );
+}
+
+.hero-content{
+  max-width:900px;
+  padding:clamp(25px,6vw,80px);
+}
+
+.hero h1{
+  font:normal clamp(37px,5.2vw,75px)/1.12 Georgia,serif;
+  margin:14px 0 20px;
+}
+
+.hero p{
+  color:#e4e9e2;
+  font-size:18px;
+  max-width:650px;
+}
+
+.eyebrow{
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:bold;
+  text-transform:uppercase;
+}
+
+.section-title{
+  margin:40px 0 22px;
+  font:normal clamp(27px,3vw,39px) Georgia,serif;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+}
+
+.grid.two{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:17px;
+  overflow:hidden;
+  box-shadow:0 10px 26px #0002;
+}
+
+.card-photo{
+  display:block;
+  width:100%;
+  border:0;
+  padding:0;
+  background:var(--panel2);
+  aspect-ratio:4/3;
+  overflow:hidden;
+}
+
+.media{
+  width:100%;
+  height:100%;
+  position:relative;
+  overflow:hidden;
+  background:
+    linear-gradient(145deg,#2c493a,#16291f);
+}
+
+.media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  position:relative;
+  z-index:1;
+}
+
+.media.contain img{
+  object-fit:contain;
+  padding:14px;
+}
+
+.media-placeholder{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:.3;
+}
+
+.media-placeholder svg{width:25%;max-width:130px}
+
+.media.ready .media-placeholder{
+  display:none;
+}
+
+.card-photo img{
+  transition:transform .35s;
+}
+
+.card-photo:hover img{
+  transform:scale(1.035);
+}
+
+.card-content{padding:22px}
+.card-content h3{margin:8px 0 12px;font-size:22px}
+.card-content p{white-space:pre-line}
+
+.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:clamp(20px,4vw,36px);
+  margin:18px 0;
+}
+
+.panel h2,.panel h3{margin-top:0}
+.form-card{max-width:850px;margin:25px auto}
+
+.actions,.tabs{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+  margin:18px 0;
+}
 
 .btn{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  min-height:44px;
-  padding:11px 20px;
-  border-radius:9px;
-  border:1px solid var(--gold);
+  min-height:45px;
+  padding:12px 19px;
   background:var(--gold);
-  color:#18271f;
-  font-weight:700;
-  gap:8px;
-  text-align:center;
+  color:#17291f;
+  border:1px solid var(--gold);
+  border-radius:9px;
+  font-size:14px;
+  font-weight:bold;
 }
+
+.btn:hover{filter:brightness(1.1)}
+
 .btn.secondary{
-  color:var(--white);
-  background:var(--panel2);
+  color:var(--gold);
+  background:transparent;
   border-color:var(--line);
 }
-.btn.small{
-  font-size:13px;
-  padding:8px 13px;
-  min-height:36px;
-}
-.btn:disabled{opacity:.5;cursor:wait}
-#menu{display:none}
 
-main{
-  width:min(94%,1500px);
-  margin:auto;
-  min-height:72vh;
-  padding-bottom:60px;
+.btn.secondary:hover,.btn.selected{
+  background:var(--panel2);
+  border-color:var(--gold);
 }
 
-.toolbar{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  min-height:65px;
-  gap:15px;
+.btn:disabled{
+  opacity:.55;
+  cursor:wait;
 }
-#sync{font-size:12px;color:var(--muted)}
 
-.hero{
+.fields{
   display:grid;
-  grid-template-columns:1.15fr 1fr;
-  border:1px solid var(--line);
-  background:var(--panel);
-  border-radius:18px;
-  overflow:hidden;
-  margin-bottom:28px;
-  min-height:320px;
-}
-.hero-copy{padding:clamp(28px,5vw,75px)}
-.hero h1{
-  font-size:clamp(38px,5vw,76px);
-  letter-spacing:-2px;
-  line-height:1.04;
-  margin:18px 0;
-}
-.hero p{font-size:18px;color:var(--muted)}
-.hero .media{
-  height:100%;
-  min-height:280px;
-  border-radius:0;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  margin:15px 0;
 }
 
-.eyebrow{
-  font-size:11px;
-  text-transform:uppercase;
-  letter-spacing:3px;
-  font-weight:bold;
-  color:var(--gold);
-}
-h2{font-size:clamp(23px,3vw,34px);line-height:1.2}
-h3{font-size:21px;line-height:1.25;margin:5px 0 12px}
-p{
-  margin:8px 0 17px;
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
   color:var(--muted);
-  overflow-wrap:anywhere;
-}
-.actions{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:22px;
+  font-size:13px;
 }
 
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));
-  gap:18px;
-  margin:20px 0 35px;
-}
-.grid.five{grid-template-columns:repeat(5,minmax(0,1fr))}
-.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wide{grid-column:1/-1}
 
-.tile,.panel,.result{
-  border:1px solid var(--line);
-  background:var(--panel);
-  border-radius:15px;
-  overflow:hidden;
-}
-.tile{min-width:0}
-.tile-body{padding:20px}
-.panel{
-  padding:clamp(20px,3vw,35px);
-  margin:18px 0;
-}
-.result{padding:18px;margin:12px 0}
-
-.media{
+input,select,textarea{
   width:100%;
-  height:230px;
-  position:relative;
-  overflow:hidden;
-  background:#203a2e;
-}
-.media img,.media svg{
-  position:absolute;
-  width:100%;
-  height:100%;
-  inset:0;
-  object-fit:cover;
-}
-.media.contain{
-  height:280px;
-  background:#16271f;
-}
-.media.contain img{
-  object-fit:contain;
+  min-width:0;
   padding:12px;
+  background:#112219;
+  color:var(--white);
+  border:1px solid var(--line);
+  border-radius:8px;
+  outline:none;
 }
-.media .visual{opacity:.65}
-.image-button{
-  display:block;
-  width:100%;
-  padding:0;
-  border:0;
-  background:none;
+
+input:focus,select:focus,textarea:focus{
+  border-color:var(--gold);
 }
-.link{color:var(--gold);font-weight:bold}
-.price{
-  font-size:25px;
-  font-weight:bold;
+
+textarea{min-height:100px;resize:vertical}
+
+.check{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.check input{
+  flex:0 0 18px;
+  width:18px;
+  height:18px;
+  accent-color:var(--gold);
+}
+
+.status{
+  font-size:14px;
   color:var(--gold);
-  margin:10px 0;
+  margin-top:12px;
+  white-space:pre-line;
 }
+
+.status.error{color:var(--red)}
+.status.success{color:var(--green)}
+
+.notice{
+  background:#23382c;
+  border:1px solid var(--line);
+  border-left:3px solid var(--gold);
+  padding:16px;
+  border-radius:8px;
+  margin:16px 0;
+  color:var(--muted);
+}
+
+.empty{
+  text-align:center;
+  padding:28px;
+  border:1px dashed var(--line);
+  border-radius:12px;
+  color:var(--muted);
+}
+
+.tags{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:12px 0;
+}
+
 .tag{
   display:inline-flex;
   align-items:center;
   gap:7px;
-  padding:5px 10px;
+  background:var(--panel2);
   border:1px solid var(--line);
-  border-radius:6px;
-  font-size:13px;
-  margin:3px 4px 3px 0;
+  border-radius:30px;
+  padding:5px 12px;
+  font-size:12px;
 }
+
 .dot{
   width:12px;
   height:12px;
+  border:1px solid #ffffff50;
   border-radius:50%;
   display:inline-block;
-  border:1px solid #ffffff44;
-}
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:12px;
-  margin:20px 0 35px;
-}
-.stat{
-  padding:22px 12px;
-  border:1px solid var(--line);
-  border-radius:13px;
-  background:var(--panel);
-  text-align:center;
-}
-.stat strong{
-  display:block;
-  font-size:35px;
-  color:var(--gold);
-}
-.stat small{color:var(--muted)}
-
-.section-title{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  margin-top:34px;
 }
 
 .details{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:10px;
-  margin:15px 0;
+  margin:16px 0;
 }
+
 .detail{
-  background:#172a21;
+  background:#12241b;
   border:1px solid var(--line);
-  border-radius:10px;
-  padding:12px;
+  border-radius:9px;
+  padding:13px;
   overflow-wrap:anywhere;
-  white-space:pre-line;
 }
+
 .detail small{
   display:block;
-  color:var(--muted);
-}
-
-form{margin:15px 0}
-.fields{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:15px;
-  margin:18px 0;
-}
-label.field{
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-  color:var(--muted);
-  font-size:14px;
-  min-width:0;
-}
-input,select,textarea{
-  width:100%;
-  min-width:0;
-  border:1px solid var(--line);
-  background:#112219;
-  color:var(--white);
-  padding:12px;
-  border-radius:9px;
-  outline:none;
-}
-input:focus,select:focus,textarea:focus{
-  border-color:var(--gold);
-}
-textarea{min-height:100px;resize:vertical}
-.wide{grid-column:1/-1}
-.check{
-  display:flex;
-  align-items:flex-start;
-  gap:10px;
-  font-size:14px;
-  margin:10px 0;
-}
-.check input{
-  width:18px;
-  height:18px;
-  flex-shrink:0;
-}
-.form-card{max-width:780px;margin:20px auto}
-.tabs{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin:15px 0;
-}
-.tabs .selected{
-  border-color:var(--gold);
   color:var(--gold);
+  font-size:10px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-bottom:5px;
 }
-.notice{
-  border:1px solid var(--line);
-  padding:15px;
-  border-radius:12px;
-  color:var(--muted);
+
+.price{
+  font:30px Georgia,serif;
+  color:var(--gold);
   margin:15px 0;
 }
-.status{
-  margin-top:12px;
-  color:var(--green);
-  font-size:14px;
-}
-.bad{color:var(--red)}
-.good{color:var(--green)}
-.section-session{border-left:4px solid #78bf96}
-.section-info{border-left:4px solid #78acc5}
-.section-cert{border-left:4px solid var(--gold)}
 
-video,iframe{
-  width:100%;
-  border:0;
-  background:#08110b;
-  border-radius:12px;
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin:20px 0;
 }
-video{max-height:70vh}
-iframe{aspect-ratio:16/9}
-.video-wrap{margin:15px 0}
+
+.stat{
+  text-align:center;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:20px 10px;
+}
+
+.stat strong{
+  display:block;
+  color:var(--gold);
+  font-size:30px;
+}
+
+.stat small{font-size:12px;color:var(--muted)}
+
+.nfc-card{
+  margin:20px 0;
+  padding:25px;
+  border:1px solid #af9562;
+  border-radius:16px;
+  background:linear-gradient(130deg,#34513f,#1a3025);
+}
+
+.nfc-card h2{
+  color:var(--gold);
+  font:36px Georgia,serif;
+  letter-spacing:2px;
+  margin:14px 0;
+}
+
+.exercise{
+  margin:14px 0;
+  padding:20px;
+  background:#14271d;
+  border:1px solid var(--line);
+  border-radius:11px;
+}
+
+.exercise.good{
+  background:#193a28;
+  border-color:#518b63;
+}
+
+.exercise.bad{
+  background:#382424;
+  border-color:#925757;
+}
+
+.video-wrap{
+  width:100%;
+  aspect-ratio:16/9;
+  border-radius:12px;
+  overflow:hidden;
+  background:#000;
+  margin:15px 0;
+}
+
+.video-wrap iframe,.video-wrap video{
+  width:100%;
+  height:100%;
+  border:0;
+}
 
 dialog{
-  width:min(94vw,1000px);
-  max-height:94vh;
-  padding:25px;
-  border:1px solid var(--line);
-  border-radius:16px;
+  width:min(950px,95vw);
+  max-height:92dvh;
   background:var(--panel);
   color:var(--white);
-  overflow:auto;
+  border:1px solid #a68e5c;
+  border-radius:17px;
+  padding:0;
+  overflow:hidden;
+  box-shadow:0 20px 80px #0008;
 }
-dialog::backdrop{background:#000c}
-.modal-top{
+
+dialog[open]{
   display:flex;
-  justify-content:space-between;
+  flex-direction:column;
+}
+
+dialog::backdrop{
+  background:rgba(0,0,0,.8);
+  backdrop-filter:blur(4px);
+}
+
+.modal-head{
+  flex-shrink:0;
+  display:flex;
   align-items:center;
-  gap:15px;
-  margin-bottom:20px;
+  justify-content:space-between;
+  padding:13px 20px;
+  border-bottom:1px solid var(--line);
 }
+
+.modal-close{
+  color:var(--gold);
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:50%;
+  height:39px;
+  width:39px;
+  font-size:24px;
+}
+
+#modalBody{
+  padding:24px;
+  overflow:auto;
+  min-height:0;
+}
+
 .modal-image{
-  width:100%;
-  max-height:75vh;
-  object-fit:contain;
-  margin:auto;
-}
-
-.empty{
-  text-align:center;
-  color:var(--muted);
-  padding:28px;
-  border:1px dashed var(--line);
+  margin:18px 0;
+  height:clamp(200px,42vh,420px);
   border-radius:12px;
-}
-.loading{
-  padding:35px 20px;
-  text-align:center;
-  color:var(--muted);
-}
-footer{
-  border-top:1px solid var(--line);
-  padding:30px 3%;
-  text-align:center;
-  color:var(--muted);
-}
-footer a,footer button{
-  display:inline-block;
-  margin:8px;
-}
-footer small{display:block;margin-top:20px}
-.footer-button{
-  background:none;
-  color:var(--muted);
-  border:0;
+  overflow:hidden;
 }
 
-@media(max-width:1400px){
-  #menu{display:inline-flex}
+.modal-image .media img{
+  object-fit:contain;
+  padding:10px;
+}
+
+.modal-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:start;
+  gap:24px;
+}
+
+#connection{
+  padding:6px 12px;
+  text-align:center;
+  font-size:11px;
+  color:var(--muted);
+}
+
+#connection.online{color:var(--green)}
+#connection.offline{color:var(--red)}
+
+.loading{
+  padding:30px;
+  text-align:center;
+  color:var(--gold);
+}
+
+footer{
+  padding:40px 5%;
+  background:#0d1913;
+  text-align:center;
+  border-top:1px solid var(--line);
+}
+
+footer .actions{justify-content:center}
+footer p{font-size:12px}
+
+.footer-brand{
+  color:var(--gold);
+  font:25px Georgia,serif;
+  letter-spacing:4px;
+}
+
+@media(max-width:1150px){
+
+  #menuButton{display:block}
+
   nav{
     display:none;
     position:absolute;
     top:100%;
     left:0;
     right:0;
-    background:#15291f;
+    padding:15px 5%;
+    background:#15251c;
     border-bottom:1px solid var(--line);
-    padding:15px 4%;
-    max-height:75vh;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    max-height:75dvh;
     overflow:auto;
   }
-  nav.open{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
+
+  nav.open{display:grid}
+
+  nav a{
+    background:var(--panel2);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:12px;
   }
-  nav a{padding:12px}
-  .grid.five{grid-template-columns:repeat(3,1fr)}
 }
 
-@media(max-width:760px){
-  .header-inner{gap:10px;min-height:76px}
-  .brand strong{font-size:28px}
-  .brand small{font-size:9px;letter-spacing:3px}
-  .brand svg{width:32px}
-  #headerProfile{display:none}
-  nav.open{grid-template-columns:repeat(2,1fr)}
-  .hero{grid-template-columns:1fr}
-  .hero .media{height:230px;min-height:0}
-  .hero-copy{padding:28px}
-  .hero h1{font-size:40px}
-  .grid.five,.grid.four{
+@media(max-width:850px){
+
+  .grid{
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
-  .tile-body{padding:15px}
-  .media{height:190px}
-  .media.contain{height:220px}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .fields,.details{grid-template-columns:1fr}
-  .section-title{align-items:flex-start}
-  dialog{padding:16px}
+
+  .hero.home{min-height:460px}
 }
-@media(max-width:420px){
-  .grid.five,.grid.four{grid-template-columns:1fr}
-}
-@media print{
-  body>*:not(dialog){display:none!important}
-  dialog{
-    position:static;
-    width:100%;
-    max-height:none;
-    color:#111;
-    background:white;
-    border:0;
+
+@media(max-width:580px){
+
+  main{padding:15px 4% 45px}
+  .header-inner{min-height:74px;padding:12px 4%}
+
+  .brand strong{font-size:27px}
+  .brand small{font-size:9px}
+  .brand svg{width:35px}
+
+  .hero{min-height:260px}
+  .hero.home{min-height:440px}
+  .hero-content{padding:25px}
+  .hero p{font-size:15px}
+
+  .grid,.grid.two,.fields,.details,.modal-layout{
+    grid-template-columns:1fr;
   }
-  dialog button{display:none}
-  dialog p{color:#333}
+
+  .card-photo{aspect-ratio:16/11}
+  .panel{padding:19px}
+  .stats{gap:7px}
+  .stat{padding:12px 5px}
+  .stat strong{font-size:23px}
+  .stat small{font-size:10px}
+
+  #modalBody{padding:17px}
+  .modal-image{height:240px}
 }
+
+@media print{
+
+  body *{visibility:hidden}
+
+  dialog[open],dialog[open] *{
+    visibility:visible;
+    background:white!important;
+    color:black!important;
+  }
+
+  dialog[open]{
+    position:absolute;
+    inset:0;
+    width:100%;
+    margin:0;
+    max-width:none;
+    max-height:none;
+    border:0;
+    overflow:visible;
+  }
+
+  #modalBody{overflow:visible}
+  .modal-head,.no-print{display:none!important}
+}
+
 </style>
 </head>
 
 <body>
 
 <header>
+
   <div class="header-inner">
 
     <a class="brand" href="#accueil">
-      <svg viewBox="0 0 70 60" fill="none"
-        stroke="currentColor" stroke-width="3">
-        <path d="M3 52L24 15L38 38L49 22L67 52Z"/>
-        <path d="M24 15L29 32L35 25"/>
+
+      <svg viewBox="0 0 60 60" fill="none">
+        <path d="M4 49L22 12L33 32L42 18L56 49H4Z"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linejoin="round"/>
+        <path d="M15 29L22 34L29 25M36 29L42 34L47 29"
+          stroke="currentColor"
+          stroke-width="2"/>
       </svg>
-      <span>
+
+      <div>
         <strong>EAH</strong>
         <small>CLIMBING</small>
-      </span>
+      </div>
+
     </a>
 
-    <button id="menu" class="btn secondary"
-      aria-expanded="false">☰ Menu</button>
+    <nav id="nav"></nav>
 
-    <nav id="nav" aria-label="Navigation principale">
-      <a href="#accueil">Accueil</a>
-      <a href="#videos">Vidéos</a>
-      <a href="#blasons">Blasons</a>
-      <a href="#certifications">Certifications</a>
-      <a href="#population">Population</a>
-      <a href="#disciplines">Disciplines</a>
-      <a href="#blocs">Nos blocs</a>
-      <a href="#actualites">Actualités</a>
-      <a href="#boutique">Boutique</a>
-      <a href="#profil">Mon profil</a>
-    </nav>
+    <div class="header-actions">
 
-    <a id="headerProfile" class="btn secondary"
-      href="#profil">Mon profil ↗</a>
+      <select id="language" aria-label="Langue">
+        <option value="fr">FR</option>
+        <option value="en">EN</option>
+        <option value="es">ES</option>
+        <option value="de">DE</option>
+        <option value="it">IT</option>
+      </select>
+
+      <button id="menuButton" type="button"
+        aria-label="Menu" aria-expanded="false">
+        ☰
+      </button>
+
+    </div>
 
   </div>
+
 </header>
 
-<main>
+<div id="connection" role="status"></div>
 
-  <div class="toolbar">
-    <span id="sync">Connexion à Google Sheets…</span>
-    <button id="refresh" class="btn secondary small">
-      ↻ Actualiser
-    </button>
-  </div>
-
-  <div id="app">
-    <section class="hero">
-      <div class="hero-copy">
-        <div class="eyebrow">EAH / CLIMBING</div>
-        <h1>Chaque prise.<br>Un nouveau sommet.</h1>
-        <p>Explorez, grimpez, progressez.</p>
-        <div class="actions">
-          <a class="btn" href="#disciplines">
-            Explorer les disciplines
-          </a>
-          <a class="btn secondary" href="#profil">
-            Mon profil
-          </a>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <noscript>
-    Activez JavaScript dans votre navigateur pour utiliser EAH Climbing.
-  </noscript>
-
-</main>
+<main id="app"></main>
 
 <footer>
-  <a href="#mentions">Mentions légales</a>
-  <a href="#confidentialite">Confidentialité</a>
-  <button class="footer-button" data-act="preferences">
-    Préférences vidéo
-  </button>
-  <a href="#coach">Accès coach</a>
-  <a id="contact" href="mailto:goin.eah@gmail.com">Contact</a>
-  <small>
-    © EAH Climbing — Site réalisé par EAH Conformité
-  </small>
+
+  <div class="footer-brand">EAH CLIMBING</div>
+
+  <div class="actions">
+
+    <button class="btn secondary" data-action="legal"
+      data-label="Mentions légales"></button>
+
+    <button class="btn secondary" data-action="privacy"
+      data-label="Confidentialité"></button>
+
+    <a class="btn secondary"
+      href="mailto:goin.eah@gmail.com"
+      data-label="Contact"></a>
+
+    <a class="btn secondary"
+      href="#coach"
+      data-label="Espace coach"></a>
+
+  </div>
+
+  <p>© <span id="year"></span> Emeric GOIN — EAH Conformité</p>
+  <p>Site réalisé par EAH Conformité.</p>
+
 </footer>
 
 <dialog id="modal">
-  <div class="modal-top">
-    <span class="eyebrow">EAH / CLIMBING</span>
-    <button id="closeModal" class="btn secondary small">
-      Fermer ✕
-    </button>
+
+  <div class="modal-head">
+
+    <span class="eyebrow">EAH CLIMBING</span>
+
+    <button class="modal-close"
+      data-action="close"
+      aria-label="Fermer">×</button>
+
   </div>
+
   <div id="modalBody"></div>
+
 </dialog>
 
 <script>
 "use strict";
 
-/* ======================================================
-   CONFIGURATION
-====================================================== */
+/********************************************************
+ CONFIGURATION EAH CLIMBING UNIQUEMENT
+********************************************************/
 
-const API_URL = 'https://script.google.com/macros/s/AKfycbw7YGF6_w88jUtt7rH5R4NneL_Acp7QdNSuunPPFLeE0MIfGWS-Q9HAtMcPhhYwyuc/exec';
+const SITE_URL =
+  'https://eahconform.github.io/EAH-Climbing/';
 
-const $ = s => document.querySelector(s);
+const API_URL =
+  'https://script.google.com/macros/s/AKfycbw7YGF6_w88jUtt7rH5R4NneL_Acp7QdNSuunPPFLeE0MIfGWS-Q9HAtMcPhhYwyuc/exec';
 
-const esc = v => String(v ?? '').replace(
-  /[&<>"']/g,
-  c => ({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#39;'
-  }[c])
-);
+const CONTACT='goin.eah@gmail.com';
 
-const text = v => String(v ?? '').trim();
+const CACHE_KEY='EAH_CLIMBING_PUBLIC_V6';
+const SESSION_KEY='EAH_CLIMBING_SESSION_V6';
+const LANG_KEY='EAH_CLIMBING_LANG_V6';
 
-const yes = v => /^(OUI|TRUE|1|ACTIF)$/i.test(text(v));
+const SYNC_INTERVAL=20000;
 
-const normalize = v => text(v)
-  .normalize('NFD')
-  .replace(/[\u0300-\u036f]/g,'')
-  .toLowerCase();
-
-const NAV = [
+const NAV=[
   ['accueil','Accueil'],
   ['videos','Vidéos'],
   ['blasons','Blasons'],
@@ -642,26 +855,42 @@ const NAV = [
   ['profil','Mon profil']
 ];
 
-const DISCS = ['bloc','voie','vitesse','outdoor','club'];
+const DISCS=[
+  ['bloc','Bloc'],
+  ['voie','Voie'],
+  ['vitesse','Vitesse'],
+  ['outdoor','Outdoor'],
+  ['club','Club']
+];
 
-const COLORS = [
+const COLORS=[
   'Blanc','Orange','Vert','Bleu','Rouge','Noir','Violet'
 ];
 
-const HEX = [
-  '#f5f4ed','#e88b42','#5ba86b','#5b8fd1',
-  '#d45858','#151515','#a177c5'
+const HEX=[
+  '#e9ebe5','#e68b36','#5c9b65',
+  '#5285ca','#c94646','#171717','#9664b7'
 ];
 
-const GRADES = [
-  '3a','3b','3c','4a','4b','4c','5a','5b','5c',
-  '6a','6a+','6b','6b+','6c','6c+',
-  '7a','7a+','7b','7b+','7c','7c+',
-  '8a','8a+','8b','8b+','8c','8c+',
-  '9a','9a+','9b','9b+','9c'
+const GRADES=[
+  '3a','3b','3c','4a','4b','4c',
+  '5a','5b','5c','6a','6a+','6b','6b+',
+  '6c','6c+','7a','7a+','7b','7b+',
+  '7c','7c+','8a','8a+','8b','8b+',
+  '8c','8c+','9a','9a+','9b','9b+','9c'
 ];
 
-const DEFAULT_CRITERIA = {
+const BOUNDS=[
+  ['3a','3c'],
+  ['4a','4c'],
+  ['5a','5c'],
+  ['6a','6b+'],
+  ['6c','7a'],
+  ['7a','7b'],
+  ['7b+','9c']
+];
+
+const CRITERIA={
   bloc:[
     'Départ conforme aux positions imposées',
     'Enchaînement sans chute ni retour au sol',
@@ -676,292 +905,535 @@ const DEFAULT_CRITERIA = {
   ]
 };
 
-const PUBLIC_TABS = [
-  'PAGES','DISCIPLINES','BLAZONS','VIDEOS',
-  'NOS_BLOCS','ACTUALITES','BOUTIQUE'
+const PUBLIC_TABS=[
+  'PAGES','DISCIPLINES','BLAZONS',
+  'VIDEOS','NOS_BLOCS','ACTUALITES','BOUTIQUE'
 ];
 
-let catalog = {
+const CONTENT={
+  disciplines:'DISCIPLINES',
+  blasons:'BLAZONS',
+  videos:'VIDEOS',
+  blocs:'NOS_BLOCS',
+  actualites:'ACTUALITES',
+  boutique:'BOUTIQUE'
+};
+
+/********************************************************
+ VRAIES IMAGES CLIMBING
+ Secours avant la synchronisation Google Sheets.
+********************************************************/
+
+const CLIMBING_PHOTOS={
+
+  bloc:'drive:1WgKc8BPcC-3eAN2an1WWf2VWXPmZHEBJ',
+
+  voie:'drive:15ByQHD1IC-DEP7OBYGpxR94SolHvnBQy',
+
+  vitesse:'drive:1dgYHY7e2kjEheZBepMFOKZw4n6lZmdip',
+
+  outdoor:'drive:11UEyzFz8SS_zkBCx_pjHxv1x9z7KcsLz',
+
+  club:'drive:12vI0hcldHsGhv6WpbniK9PlNFv0NO8iY'
+};
+
+const BADGES={
+
+  Blanc:SITE_URL+'blazon-blanc.png',
+  Orange:SITE_URL+'blazon-orange.png',
+  Vert:SITE_URL+'blazon-vert.png',
+  Bleu:SITE_URL+'blazon-bleu.png',
+  Rouge:SITE_URL+'blazon-rouge.png',
+  Noir:SITE_URL+'blazon-noir.png',
+  Violet:SITE_URL+'blazon-violet.png'
+};
+
+const PAGE_FALLBACK={
+
+  accueil:'outdoor',
+  disciplines:'bloc',
+  population:'club',
+  certifications:'voie',
+  videos:'voie',
+  blocs:'bloc',
+  actualites:'club',
+  boutique:'outdoor',
+  profil:'outdoor'
+};
+
+/********************************************************
+ DONNEES INITIALES
+********************************************************/
+
+let catalog={
+
+  revision:'initial',
+
+  colors:COLORS,
+  grades:GRADES,
+  criteria:CRITERIA,
+
+  legal:{
+    EDITEUR:'Emeric GOIN — EAH Conformité',
+    CONTACT,
+    PRIX_PROFIL:'40'
+  },
+
   PAGES:[],
-  DISCIPLINES:[],
-  BLAZONS:[],
+
+  DISCIPLINES:DISCS.map(([ID,TITRE])=>({
+
+    ID,TITRE,
+
+    DESCRIPTION:({
+
+      bloc:'Des mouvements courts et intenses.',
+      voie:'Technique, endurance et maîtrise.',
+      vitesse:'Précision et rapidité.',
+      outdoor:'Escalade en milieu naturel.',
+      club:'Apprendre et progresser ensemble.'
+
+    })[ID],
+
+    IMAGE:CLIMBING_PHOTOS[ID],
+
+    ACTIF:'OUI'
+  })),
+
+  BLAZONS:COLORS.map((COULEUR,i)=>({
+
+    ID:'BZ-'+COULEUR.toLowerCase(),
+    COULEUR,
+    COTATIONS:BOUNDS[i].join(' – '),
+    DESCRIPTION:'Niveau '+(i+1),
+    IMAGE:BADGES[COULEUR],
+    CRITERES_BLOC:CRITERIA.bloc.join('\n'),
+    CRITERES_VOIE:CRITERIA.voie.join('\n'),
+    ACTIF:'OUI'
+  })),
+
   VIDEOS:[],
   NOS_BLOCS:[],
   ACTUALITES:[],
-  BOUTIQUE:[],
-  grades:GRADES,
-  colors:COLORS,
-  criteria:DEFAULT_CRITERIA,
-  legal:{}
+  BOUTIQUE:[]
 };
 
-let connected = false;
-let syncing = false;
-let account = null;
-let session = '';
-let token = '';
-let role = '';
-let authMode = 'login';
-let profileTab = 'dashboard';
-let coachTab = 'queue';
-let routeVersion = 0;
-let publicSignature = '';
-let syncFailure = '';
+const $=s=>document.querySelector(s);
 
-function randomId(){
-  if(window.crypto &&
-    typeof window.crypto.randomUUID === 'function'){
-    return window.crypto.randomUUID();
-  }
+const app=$('#app');
+const modal=$('#modal');
+const modalBody=$('#modalBody');
 
-  return Date.now().toString(36)+
-    Math.random().toString(36).slice(2);
+let account=null;
+let session='';
+let role='';
+let token='';
+
+let currentPage='accueil';
+let authMode='login';
+let authEmail='';
+let authMessage='';
+
+let profileTab='dashboard';
+let coachTab='queue';
+
+let routeVersion=0;
+let connected=false;
+let syncing=false;
+let pendingRefresh=false;
+
+let searchResults=[];
+let searchDone=false;
+
+let certRequest=makeId();
+
+const items=new Map();
+const imageCache=new Map();
+const imagePending=new Map();
+
+let imageWorkers=0;
+const imageJobs=[];
+
+/********************************************************
+ LANGUES
+********************************************************/
+
+const translationRows=`
+Accueil|Home|Inicio|Startseite|Home
+Vidéos|Videos|Vídeos|Videos|Video
+Blasons|Badges|Insignias|Abzeichen|Distintivi
+Certifications|Certifications|Certificaciones|Zertifizierungen|Certificazioni
+Population|Community|Comunidad|Community|Comunità
+Disciplines|Disciplines|Disciplinas|Disziplinen|Discipline
+Nos blocs|Our boulders|Nuestros bloques|Unsere Boulder|I nostri blocchi
+Actualités|News|Noticias|Aktuelles|Notizie
+Boutique|Shop|Tienda|Shop|Negozio
+Mon profil|My profile|Mi perfil|Mein Profil|Il mio profilo
+Chaque prise. Un nouveau sommet.|Every hold. A new summit.|Cada presa. Una nueva cima.|Jeder Griff. Ein neuer Gipfel.|Ogni presa. Una nuova vetta.
+Explorez, grimpez, progressez.|Explore, climb, improve.|Explora, escala, progresa.|Entdecken, klettern, verbessern.|Esplora, arrampicati, migliora.
+Explorer|Explore|Explorar|Entdecken|Esplora
+Créer mon profil|Create my profile|Crear mi perfil|Profil erstellen|Crea il mio profilo
+Connexion|Sign in|Iniciar sesión|Anmelden|Accedi
+Me connecter|Sign in|Iniciar sesión|Anmelden|Accedi
+Déconnexion|Sign out|Cerrar sesión|Abmelden|Esci
+Prénom|First name|Nombre|Vorname|Nome
+Nom|Last name|Apellido|Nachname|Cognome
+Adresse e-mail|Email address|Correo electrónico|E-Mail-Adresse|Indirizzo email
+Mot de passe|Password|Contraseña|Passwort|Password
+Mot de passe oublié|Forgot password|Olvidé mi contraseña|Passwort vergessen|Password dimenticata
+Code reçu par e-mail|Email verification code|Código recibido por correo|E-Mail-Code|Codice ricevuto via email
+Nouveau mot de passe|New password|Nueva contraseña|Neues Passwort|Nuova password
+Finaliser mon activation|Complete activation|Completar activación|Aktivierung abschließen|Completa attivazione
+Réinitialiser mon mot de passe|Reset password|Restablecer contraseña|Passwort zurücksetzen|Reimposta password
+Recevoir mon code|Receive my code|Recibir mi código|Code erhalten|Ricevi il codice
+Activer ma carte NFC|Activate my NFC card|Activar mi tarjeta NFC|NFC-Karte aktivieren|Attiva la carta NFC
+Code d’activation reçu|Activation code received|Código de activación recibido|Aktivierungscode erhalten|Codice di attivazione ricevuto
+Code de récupération reçu|Recovery code received|Código de recuperación recibido|Wiederherstellungscode erhalten|Codice di recupero ricevuto
+Discipline|Discipline|Disciplina|Disziplin|Disciplina
+Présentation|About me|Presentación|Vorstellung|Presentazione
+Description|Description|Descripción|Beschreibung|Descrizione
+Rendre mon profil public|Make my profile public|Hacer público mi perfil|Profil veröffentlichen|Rendi pubblico il mio profilo
+Bloc|Bouldering|Bloque|Bouldern|Boulder
+Voie|Lead climbing|Escalada de dificultad|Seilklettern|Arrampicata con corda
+Vitesse|Speed climbing|Velocidad|Speedklettern|Velocità
+Outdoor|Outdoor|Al aire libre|Outdoor|Outdoor
+Club|Club|Club|Verein|Club
+Voir la fiche|View details|Ver ficha|Details ansehen|Vedi scheda
+Voir la vidéo|Watch video|Ver vídeo|Video ansehen|Guarda video
+Critères de réussite|Success criteria|Criterios de éxito|Erfolgskriterien|Criteri di riuscita
+Couleur|Color|Color|Farbe|Colore
+Cotation|Grade|Grado|Schwierigkeit|Grado
+Salle|Climbing gym|Rocódromo|Kletterhalle|Palestra
+Ouvreur|Route setter|Equipador|Routenbauer|Tracciatore
+Rechercher|Search|Buscar|Suchen|Cerca
+Tous|All|Todos|Alle|Tutti
+Tableau de bord|Dashboard|Panel de control|Übersicht|Dashboard
+Historiques|History|Historial|Verlauf|Cronologia
+Mon compte|My account|Mi cuenta|Mein Konto|Il mio account
+Mes séances|My training sessions|Mis sesiones|Meine Trainingseinheiten|Le mie sessioni
+Mes certifications|My certifications|Mis certificaciones|Meine Zertifizierungen|Le mie certificazioni
+Informations du coach|Coach information|Información del entrenador|Trainerinformationen|Informazioni del coach
+Nouvelle certification|New certification|Nueva certificación|Neue Zertifizierung|Nuova certificazione
+Enregistrer|Save|Guardar|Speichern|Salva
+Valider|Confirm|Validar|Bestätigen|Conferma
+Résultat|Result|Resultado|Ergebnis|Risultato
+Réussi|Successful|Superado|Geschafft|Riuscito
+Non réussi|Not completed|No superado|Nicht geschafft|Non riuscito
+Commentaire|Comment|Comentario|Kommentar|Commento
+Archiver|Archive|Archivar|Archivieren|Archivia
+Terminer et archiver|Complete and archive|Finalizar y archivar|Abschließen und archivieren|Termina e archivia
+Marquer comme lu|Mark as read|Marcar como leído|Als gelesen markieren|Segna come letto
+Séances|Training sessions|Sesiones|Trainingseinheiten|Sessioni
+Information|Information|Información|Information|Informazione
+Espace coach|Coach area|Área del entrenador|Trainerbereich|Area coach
+Grimpeurs|Climbers|Escaladores|Kletterer|Arrampicatori
+Attribuer un blason|Award a badge|Otorgar una insignia|Abzeichen vergeben|Assegna un distintivo
+Débloquer|Unlock|Desbloquear|Entsperren|Sblocca
+Transmettre|Send|Enviar|Senden|Invia
+Mentions légales|Legal notice|Aviso legal|Impressum|Note legali
+Confidentialité|Privacy|Privacidad|Datenschutz|Privacy
+Contact|Contact|Contacto|Kontakt|Contatto
+Fermer|Close|Cerrar|Schließen|Chiudi
+Réessayer|Try again|Reintentar|Erneut versuchen|Riprova
+Synchronisé|Synchronized|Sincronizado|Synchronisiert|Sincronizzato
+Hors connexion|Offline|Sin conexión|Offline|Offline
+En cours…|In progress…|En curso…|Wird bearbeitet…|In corso…
+Aucun contenu publié.|No content published.|No hay contenido publicado.|Keine Inhalte veröffentlicht.|Nessun contenuto pubblicato.
+Passeport NFC personnel|Personal NFC passport|Pasaporte NFC personal|Persönlicher NFC-Pass|Passaporto NFC personale
+Copier mon lien NFC|Copy my NFC link|Copiar mi enlace NFC|NFC-Link kopieren|Copia il link NFC
+Ouvrir mon lien NFC|Open my NFC link|Abrir mi enlace NFC|NFC-Link öffnen|Apri il link NFC
+`.trim();
+
+const DICT=new Map();
+
+translationRows.split('\n').forEach(line=>{
+
+  const [fr,en,es,de,it]=line.split('|');
+
+  DICT.set(fr,{fr,en,es,de,it});
+});
+
+let language='fr';
+
+try{
+  language=localStorage.getItem(LANG_KEY)||'fr';
+}catch(e){}
+
+if(!['fr','en','es','de','it'].includes(language)){
+  language='fr';
 }
 
-let certRequest = randomId();
+function tr(v){
 
-const app = $('#app');
-const modal = $('#modal');
-const modalBody = $('#modalBody');
+  const s=String(v??'');
 
-const items = new Map();
-const publicCerts = new Map();
-const mediaCache = new Map();
+  return DICT.get(s.trim())?.[language]||s;
+}
 
-let pendingImages = new Set();
-let imageTimer = null;
-let imageJobs = [];
-let imageWorkers = 0;
+/********************************************************
+ OUTILS
+********************************************************/
 
-/* ======================================================
-   OUTILS
-====================================================== */
+function esc(v){
+
+  return String(v??'').replace(
+    /[&<>"']/g,
+    c=>({
+      '&':'&amp;',
+      '<':'&lt;',
+      '>':'&gt;',
+      '"':'&quot;',
+      "'":'&#39;'
+    }[c])
+  );
+}
+
+function t(v){return esc(tr(v))}
+
+function text(v){return String(v??'').trim()}
+
+function norm(v){
+
+  return text(v).normalize('NFD')
+    .replace(/[\u0300-\u036f]/g,'')
+    .toLowerCase();
+}
+
+function yes(v){
+
+  return /^(oui|true|1|actif)$/i.test(text(v));
+}
+
+function visible(r){
+
+  return !text(r.ACTIF)||yes(r.ACTIF);
+}
+
+function makeId(){
+
+  return window.crypto?.randomUUID
+    ?crypto.randomUUID()
+    :Date.now().toString(36)+
+     Math.random().toString(36).slice(2);
+}
 
 function date(v){
+
   if(!v)return '';
 
-  const d = new Date(v);
+  const d=new Date(v);
 
   return Number.isNaN(d.getTime())
-    ? text(v)
-    : d.toLocaleDateString('fr-FR');
+    ?text(v)
+    :d.toLocaleDateString(language);
 }
 
 function safeUrl(v){
-  try{
-    const u = new URL(String(v));
 
-    if(u.protocol !== 'https:' ||
-       u.username || u.password){
+  try{
+
+    const u=new URL(String(v));
+
+    if(u.protocol!=='https:'||u.username||u.password){
       return '';
     }
 
     return u.href;
+
   }catch(e){
+
     return '';
   }
 }
 
-function asset(v){
-  const s = text(v);
+function money(v){
 
-  if(safeUrl(s))return safeUrl(s);
+  if(text(v)==='')return '';
 
-  if(
-    /^(?:[\w-]+\/)*[\w.-]+\.(png|webp|jpe?g|gif|svg)$/i.test(s)
-    && !s.includes('..')
-  ){
-    return s;
-  }
+  const n=Number(String(v).replace(',','.'));
 
-  return '';
+  return Number.isFinite(n)
+    ?new Intl.NumberFormat(language,{
+      style:'currency',
+      currency:'EUR'
+    }).format(n)
+    :'';
 }
 
-function driveId(v){
-  const s = text(v);
+function disciplineLabel(v){
 
-  const encoded = s.match(/^drive:([\w-]{15,150})$/);
-
-  if(encoded)return encoded[1];
-
-  if(/^[\w-]{20,150}$/.test(s)){
-    return s;
-  }
-
-  try{
-    const u = new URL(s);
-
-    if(!['drive.google.com','docs.google.com']
-      .includes(u.hostname)){
-      return '';
-    }
-
-    const m = u.pathname.match(/\/d\/([\w-]{15,150})/);
-
-    return m ? m[1] : (u.searchParams.get('id') || '');
-
-  }catch(e){
-    return '';
-  }
+  return DISCS.find(x=>x[0]===v)?.[1]||v;
 }
 
-function currentPage(){
-  return location.hash.slice(1).split('/')[0] || 'accueil';
+function statusLabel(v){
+
+  return ({
+    'VALIDE':'Validé',
+    'REFUSE':'Refusé',
+    'EN ATTENTE':'En attente'
+  })[v]||v;
 }
 
-function isPublicPage(){
-  return !['profil','coach','population'].includes(currentPage());
-}
+function btn(label,action,value='',style=''){
 
-function button(label,act,id='',cls='secondary'){
   return `<button type="button"
-    class="btn ${cls}"
-    data-act="${esc(act)}"
-    data-id="${esc(id)}">${esc(label)}</button>`;
+    class="btn ${esc(style)}"
+    data-action="${esc(action)}"
+    data-value="${esc(value)}">${t(label)}</button>`;
 }
 
-function link(hash,label,cls=''){
-  return `<a class="btn ${cls}"
-    href="${esc(hash)}">${esc(label)}</a>`;
+function link(label,href,style=''){
+
+  return `<a class="btn ${esc(style)}"
+    href="${esc(href)}">${t(label)}</a>`;
 }
 
 function empty(message='Aucun contenu publié.'){
-  return `<div class="empty">${esc(message)}</div>`;
+
+  return `<div class="empty">${t(message)}</div>`;
 }
 
-function contentEmpty(){
-  if(!connected){
-    return empty(
-      syncFailure
-        ? 'Contenus momentanément indisponibles. Utilisez Actualiser.'
-        : 'Synchronisation des contenus…'
-    );
+function heading(label){
+
+  return `<h2 class="section-title">${t(label)}</h2>`;
+}
+
+function detail(label,value){
+
+  if(value===undefined||value===null||value===''){
+    return '';
   }
 
-  return empty();
+  return `<div class="detail">
+    <small>${t(label)}</small>
+    ${t(value)}
+  </div>`;
 }
 
-function showModal(html){
-  modalBody.innerHTML = html;
+function colorTag(color){
 
-  if(!modal.open){
-    modal.showModal();
-  }
+  const c=HEX[COLORS.indexOf(color)]||'#879989';
 
-  hydrateImages(modalBody);
-}
-
-$('#closeModal').onclick = () => modal.close();
-
-modal.addEventListener('close',()=>{
-  modalBody.innerHTML = '';
-});
-
-function optionList(values,selected=''){
-  return values.map(v=>{
-    const a = Array.isArray(v) ? v : [v,v];
-
-    return `<option value="${esc(a[0])}"
-      ${String(a[0])===String(selected)?'selected':''}>
-      ${esc(a[1])}</option>`;
-  }).join('');
+  return `<span class="tag">
+    <span class="dot" style="background:${c}"></span>
+    ${t(color)}
+  </span>`;
 }
 
 function field(label,name,type='text',value='',required=false){
+
   return `<label class="field">
-    ${esc(label)}
-    <input name="${esc(name)}"
-      type="${type}"
+
+    ${t(label)}
+
+    <input
+      name="${esc(name)}"
+      type="${esc(type)}"
       value="${esc(value)}"
       ${required?'required':''}
-      ${type==='password'?'minlength="12" maxlength="128"':''}>
+      ${type==='password'?'minlength="12" maxlength="128"':''}
+      ${type==='number'?'min="1" max="10000"':''}
+      ${name==='email'?'autocomplete="email"':''}>
+
   </label>`;
 }
 
 function select(label,name,values,value=''){
+
   return `<label class="field">
-    ${esc(label)}
+
+    ${t(label)}
+
     <select name="${esc(name)}">
-      ${optionList(values,value)}
+
+      ${values.map(v=>{
+
+        const p=Array.isArray(v)?v:[v,v];
+
+        return `<option
+          value="${esc(p[0])}"
+          ${String(value)===String(p[0])?'selected':''}>
+          ${t(p[1])}
+        </option>`;
+
+      }).join('')}
+
     </select>
+
   </label>`;
 }
 
-function area(label,name,value=''){
+function area(label,name,value='',required=false){
+
   return `<label class="field wide">
-    ${esc(label)}
-    <textarea name="${esc(name)}"
-      maxlength="2000">${esc(value)}</textarea>
+
+    ${t(label)}
+
+    <textarea
+      name="${esc(name)}"
+      maxlength="2000"
+      ${required?'required':''}>${esc(value)}</textarea>
+
   </label>`;
 }
 
 function check(label,name,checked=false,required=false){
+
   return `<label class="check wide">
+
     <input type="checkbox"
       name="${esc(name)}"
       ${checked?'checked':''}
       ${required?'required':''}>
-    <span>${esc(label)}</span>
+
+    <span>${t(label)}</span>
+
   </label>`;
 }
 
 function form(action,fields,label='Enregistrer',id=''){
-  return `<form data-form="${esc(action)}"
+
+  return `<form
+    data-form="${esc(action)}"
     data-id="${esc(id)}">
 
     <div class="fields">${fields}</div>
 
-    <button type="submit" class="btn">
-      ${esc(label)}
+    <button class="btn" type="submit">
+      ${t(label)}
     </button>
 
     <div class="status" role="status"></div>
+
   </form>`;
 }
 
-function formData(f){
-  const d = Object.fromEntries(new FormData(f));
+function readForm(f){
+
+  const data=Object.fromEntries(new FormData(f));
 
   f.querySelectorAll('input[type=checkbox]').forEach(x=>{
-    d[x.name] = x.checked;
+
+    data[x.name]=x.checked;
+
   });
 
-  return d;
+  return data;
 }
 
-function colorTag(c){
-  const color = HEX[COLORS.indexOf(c)] || '#879989';
+/********************************************************
+ API GOOGLE SHEETS
+********************************************************/
 
-  return `<span class="tag">
-    <i class="dot" style="background:${color}"></i>
-    ${esc(c)}
-  </span>`;
-}
+async function fetchJSON(url,options={},timeout=35000){
 
-function detail(k,v){
-  if(v===undefined || v===null || v==='')return '';
+  const controller=new AbortController();
 
-  return `<div class="detail">
-    <small>${esc(k)}</small>
-    ${esc(v)}
-  </div>`;
-}
-
-/* ======================================================
-   CONNEXION APPS SCRIPT
-====================================================== */
-
-async function fetchJSON(url,options={},timeout=25000){
-
-  const controller = new AbortController();
-
-  const timer = setTimeout(
-    ()=>controller.abort(),
-    timeout
-  );
+  const timer=setTimeout(()=>controller.abort(),timeout);
 
   try{
-    const response = await fetch(url,{
+
+    const response=await fetch(url,{
       ...options,
       redirect:'follow',
       credentials:'omit',
@@ -969,443 +1441,447 @@ async function fetchJSON(url,options={},timeout=25000){
     });
 
     if(!response.ok){
+
       throw Error('Connexion HTTP '+response.status);
     }
 
-    const raw = await response.text();
-
-    let data;
+    let result;
 
     try{
-      data = JSON.parse(raw);
+
+      result=await response.json();
+
     }catch(e){
-      throw Error(
-        'Réponse Apps Script non valide. Vérifiez le déploiement Web.'
-      );
+
+      throw Error('Réponse Apps Script non valide. Vérifiez le déploiement.');
     }
 
-    if(!data || data.ok!==true){
-      throw Error(data?.error || 'Service indisponible.');
+    if(result?.ok!==true){
+
+      throw Error(result?.error||'Service indisponible.');
     }
 
-    return data;
+    return result;
 
   }catch(e){
 
     if(e.name==='AbortError'){
-      throw Error('Google Sheets met trop de temps à répondre.');
+
+      throw Error('Le serveur met trop de temps à répondre.');
     }
 
     throw e;
 
   }finally{
+
     clearTimeout(timer);
   }
 }
 
-async function get(params={},timeout=25000){
+function get(params={},timeout=30000){
 
-  const u = new URL(API_URL);
+  const url=new URL(API_URL);
 
   Object.entries(params).forEach(([k,v])=>{
-    if(v!==undefined && v!==''){
-      u.searchParams.set(k,String(v));
+
+    if(v!==undefined&&v!==''){
+
+      url.searchParams.set(k,String(v));
     }
   });
 
-  u.searchParams.set('_',Date.now());
-
   return fetchJSON(
-    u.href,
+    url.href,
     {cache:'no-store'},
     timeout
   );
 }
 
-async function post(action,data={},extra={}){
+function post(action,data={},extra={}){
 
   return fetchJSON(API_URL,{
+
     method:'POST',
+
     headers:{
       'Content-Type':'text/plain;charset=UTF-8'
     },
+
     body:JSON.stringify({
+
       action,
       data,
       session,
-      token:extra.token ?? token
+      token:extra.token??token
     })
+
   },45000);
 }
 
-function normalizeCatalog(fresh){
+/********************************************************
+ CACHE PUBLIC ET SYNCHRONISATION
+********************************************************/
 
-  if(!Array.isArray(fresh.PAGES) ||
-     !Array.isArray(fresh.DISCIPLINES) ||
-     !Array.isArray(fresh.BLAZONS)){
-    throw Error('Format API incompatible.');
+function normalizeCatalog(data){
+
+  if(
+    !Array.isArray(data.PAGES)||
+    !Array.isArray(data.DISCIPLINES)||
+    !Array.isArray(data.BLAZONS)
+  ){
+
+    throw Error('Ce serveur ne correspond pas au catalogue Climbing.');
   }
 
-  const result = {...fresh};
-
-  PUBLIC_TABS.forEach(n=>{
-    result[n] = Array.isArray(fresh[n])
-      ? fresh[n].filter(r=>r && typeof r==='object')
-      : [];
-  });
-
-  result.legal = fresh.legal || {};
-
-  result.criteria = {
-    ...DEFAULT_CRITERIA,
-    ...(fresh.criteria || {})
+  const out={
+    ...data,
+    grades:data.grades?.length?data.grades:GRADES,
+    colors:data.colors?.length?data.colors:COLORS,
+    criteria:{...CRITERIA,...(data.criteria||{})},
+    legal:data.legal||{}
   };
 
-  result.grades =
-    Array.isArray(fresh.grades) && fresh.grades.length
-      ? fresh.grades
-      : GRADES;
+  PUBLIC_TABS.forEach(n=>{
 
-  result.colors = COLORS;
+    out[n]=(Array.isArray(data[n])?data[n]:[])
+      .filter(r=>r&&typeof r==='object'&&visible(r));
 
-  return result;
+  });
+
+  if(out.DISCIPLINES.length&&
+    !out.DISCIPLINES.some(r=>['bloc','voie'].includes(norm(r.ID)))){
+
+    throw Error('Catalogue incorrect : disciplines Climbing absentes.');
+  }
+
+  return out;
 }
 
-async function sync(force=false){
-
-  if(syncing)return;
-
-  syncing = true;
-  $('#refresh').disabled = true;
-
-  if(force || !connected){
-    $('#sync').textContent = 'Synchronisation Google Sheets…';
-  }
+function restoreCatalog(){
 
   try{
 
-    const fresh = normalizeCatalog(
+    const saved=JSON.parse(
+      localStorage.getItem(CACHE_KEY)||'null'
+    );
+
+    if(saved?.data&&Date.now()-saved.date<7*86400000){
+
+      catalog=normalizeCatalog(saved.data);
+    }
+
+  }catch(e){}
+}
+
+function saveCatalog(){
+
+  try{
+
+    localStorage.setItem(CACHE_KEY,JSON.stringify({
+
+      date:Date.now(),
+      data:catalog
+
+    }));
+
+  }catch(e){}
+}
+
+function connection(state,message=''){
+
+  const box=$('#connection');
+
+  box.className=state;
+
+  box.textContent=state==='online'
+
+    ?'● '+tr('Synchronisé')+' — EAH CLIMBING'
+
+    :state==='offline'
+
+      ?'● '+tr('Hors connexion')+
+        (message?' — '+message:'')
+
+      :'● EAH CLIMBING';
+}
+
+function canRefresh(){
+
+  return !modal.open&&
+    !['profil','coach','population'].includes(currentPage)&&
+    !document.activeElement?.closest('form');
+}
+
+async function sync(){
+
+  if(syncing)return;
+
+  syncing=true;
+
+  try{
+
+    const fresh=normalizeCatalog(
       await get({action:'public'})
     );
 
-    const signature = JSON.stringify(fresh);
+    const changed=
+      JSON.stringify(fresh)!==JSON.stringify(catalog);
 
-    const changed = signature !== publicSignature;
+    if(changed){
 
-    const first = !connected;
+      catalog=fresh;
 
-    catalog = fresh;
-    connected = true;
-    syncFailure = '';
-    publicSignature = signature;
+      imageCache.clear();
 
-    $('#sync').textContent =
-      '● Google Sheets connecté · '+
-      new Date().toLocaleTimeString('fr-FR');
+      saveCatalog();
 
-    const mail = text(catalog.legal.CONTACT);
+      if(canRefresh()){
 
-    if(/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(mail)){
-      $('#contact').href = 'mailto:'+mail;
-    }
+        pendingRefresh=false;
+        renderPublic();
 
-    if(changed || force){
-      mediaCache.clear();
-    }
+      }else{
 
-    if(isPublicPage() && !modal.open &&
-       (changed || force || first)){
-
-      const filterValues = {};
-
-      app.querySelectorAll(
-        '#filters input,#filters select'
-      ).forEach(el=>{
-        filterValues[el.name] = el.value;
-      });
-
-      await render();
-
-      Object.entries(filterValues).forEach(([k,v])=>{
-
-        const el = app.querySelector(
-          '#filters [name="'+k+'"]'
-        );
-
-        if(el)el.value = v;
-
-      });
-
-      const filter = app.querySelector('#filters input');
-
-      if(filter){
-        filter.dispatchEvent(new Event('input'));
+        pendingRefresh=true;
       }
     }
 
-    if(first && currentPage()==='population' &&
-      !app.querySelector('#populationResults')?.children.length){
+    connected=true;
 
-      const f = app.querySelector(
-        'form[data-form="search"]'
-      );
-
-      if(f && !f.querySelector('[name=q]').value){
-        await render();
-      }
-    }
+    connection('online');
 
   }catch(e){
 
-    syncFailure = e.message || 'Connexion indisponible.';
-
-    $('#sync').textContent = connected
-      ? 'Derniers contenus conservés · actualisation indisponible'
-      : 'Connexion indisponible · '+syncFailure;
-
-    console.warn('EAH SYNC',e);
-
-    if(!connected && isPublicPage() && !modal.open){
-      await render();
-    }
+    connected=false;
+    connection('offline',e.message);
 
   }finally{
 
-    syncing = false;
-    $('#refresh').disabled = false;
-
+    syncing=false;
   }
 }
 
-/* ======================================================
-   IMAGES DRIVE ET GITHUB
-====================================================== */
+/********************************************************
+ IMAGES
+ AUCUNE IMAGE LOCALE DU DEPOT DIVING
+********************************************************/
 
-function mountain(){
+function driveId(v){
 
-  return `<svg class="visual"
-    viewBox="0 0 700 420"
-    preserveAspectRatio="xMidYMid slice"
-    aria-hidden="true">
+  const s=text(v);
 
-    <rect width="700" height="420" fill="#728472"/>
+  if(/^drive:[\w-]{15,150}$/.test(s)){
+    return s.slice(6);
+  }
 
-    <circle cx="550" cy="85" r="52" fill="#dfce99"/>
+  if(/^[\w-]{20,150}$/.test(s)){
+    return s;
+  }
 
-    <path d="M0 330L145 100L260 250L390 50L540 240L700 110V420H0Z"
-      fill="#3c5847"/>
+  if(!/^https:\/\/(?:drive|docs)\.google\.com\//i.test(s)){
+    return '';
+  }
 
-    <path d="M0 390L220 215L370 350L525 200L700 330V420H0Z"
-      fill="#203c30"/>
-
-    <path d="M0 0H120L225 120L180 225L260 420H0Z"
-      fill="#a99b78"/>
-
-    <path d="M95 0L175 135L130 230L195 420"
-      fill="none" stroke="#685f4c" stroke-width="5"/>
-
-  </svg>`;
+  return s.match(/\/d\/([\w-]{15,150})/)?.[1]
+    ||s.match(/[?&]id=([\w-]{15,150})/)?.[1]
+    ||'';
 }
 
-function media(src,label='',contain=false){
+function asset(v){
 
-  const id = driveId(src);
-  const url = id ? '' : asset(src);
+  let s=text(v);
 
-  return `<div class="media ${contain?'contain':''}">
+  if(!s)return '';
 
-    ${mountain()}
+  const formula=s.match(
+    /^=(?:IMAGE|HYPERLINK|LIEN_HYPERTEXTE)\s*\(\s*"([^"]+)"/i
+  );
 
-    ${id?`
-      <img data-drive="${esc(id)}"
-        alt="${esc(label)}" hidden>
-    `:url?`
-      <img data-src="${esc(url)}"
-        alt="${esc(label)}" hidden>
-    `:''}
+  if(formula)s=formula[1];
+
+  if(/EAH[-_]?CLUB[-_]?DIVING|EAH[-_]?DIVING/i.test(s)){
+
+    return '';
+  }
+
+  const url=safeUrl(s);
+
+  if(url)return url;
+
+  if(
+    /^(?:[\w-]+\/)*[\w.-]+\.(png|webp|jpe?g|gif|svg)$/i.test(s)&&
+    !s.includes('..')
+  ){
+
+    return new URL(s,SITE_URL).href;
+  }
+
+  return '';
+}
+
+function uniqueImageCandidates(values){
+
+  const seen=new Set();
+
+  return values.map(v=>{
+
+    const id=driveId(v);
+
+    if(id)return 'drive:'+id;
+
+    return asset(v);
+
+  }).filter(v=>{
+
+    if(!v||seen.has(v))return false;
+
+    seen.add(v);
+
+    return true;
+  });
+}
+
+function media(primary,alt='',options={}){
+
+  const candidates=uniqueImageCandidates([
+
+    primary,
+    options.fallback
+
+  ]);
+
+  return `<div class="media ${options.contain?'contain':''}">
+
+    <div class="media-placeholder">
+
+      <svg viewBox="0 0 60 60" fill="none">
+
+        <path d="M4 49L22 12L33 32L42 18L56 49H4Z"
+          stroke="#dfc58e"
+          stroke-width="2"/>
+
+      </svg>
+
+    </div>
+
+    <img
+      alt="${esc(alt)}"
+      data-images="${esc(JSON.stringify(candidates))}"
+      data-full="${options.full?'1':'0'}"
+      data-priority="${options.priority?'1':'0'}"
+      decoding="async"
+      ${options.priority?'fetchpriority="high"':''}
+      referrerpolicy="no-referrer"
+      hidden>
 
   </div>`;
 }
 
-function validDataImage(v){
+function loadBrowserImage(url,timeout=14000){
 
-  return typeof v==='string' &&
-    /^data:image\/(?:jpeg|png|webp|gif);base64,/.test(v);
+  return new Promise((resolve,reject)=>{
 
-}
+    const test=new Image();
 
-function displayImage(im,url){
+    test.referrerPolicy='no-referrer';
 
-  if(!im.isConnected || !url)return;
+    let done=false;
 
-  const fallback =
-    im.parentElement?.querySelector('.visual');
+    const timer=setTimeout(()=>{
 
-  im.onload = ()=>{
-    im.hidden = false;
-    if(fallback)fallback.hidden = true;
-  };
+      if(done)return;
 
-  im.onerror = ()=>{
-    im.hidden = true;
-    if(fallback)fallback.hidden = false;
-  };
+      done=true;
 
-  im.src = url;
+      test.onload=null;
+      test.onerror=null;
 
-}
+      reject(Error('Délai image dépassé.'));
 
+    },timeout);
 
-function testDriveImage(id,full=false){
+    test.onload=()=>{
 
-  const size = full ? 2400 : 1000;
+      if(done)return;
 
-  const url =
-    'https://drive.google.com/thumbnail?id='+
-    encodeURIComponent(id)+'&sz=w'+size;
-
-  return new Promise(resolve=>{
-
-    const img = new Image();
-
-    let finished = false;
-
-    const finish = value=>{
-
-      if(finished)return;
-
-      finished = true;
-
+      done=true;
       clearTimeout(timer);
 
-      img.onload = null;
-      img.onerror = null;
-
-      resolve(value);
-
+      resolve(url);
     };
 
-    const timer = setTimeout(
-      ()=>finish(''),6000
-    );
+    test.onerror=()=>{
 
-    img.onload = ()=>finish(url);
+      if(done)return;
 
-    img.onerror = ()=>finish('');
+      done=true;
+      clearTimeout(timer);
 
-    img.src = url;
+      reject(Error('Image indisponible.'));
+    };
 
+    test.src=url;
   });
-
 }
 
-function requestImages(ids,full=false){
+function validDataImage(v){
 
-  ids = [...new Set(ids)];
+  return /^data:image\/(?:jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/
+    .test(String(v||''));
+}
 
-  const prefix = full ? 'full:' : 'thumb:';
+function apiImage(id,full){
 
-  ids.forEach(id=>{
+  const key=catalog.revision+':'+id+':'+full;
 
-    const key = prefix+id;
+  if(imageCache.has(key)){
 
-    if(mediaCache.has(key))return;
+    return Promise.resolve(imageCache.get(key));
+  }
 
-    const task = (async()=>{
+  if(imagePending.has(key)){
 
-      // 1. Chargement rapide des photos publiques.
-      if(!full){
+    return imagePending.get(key);
+  }
 
-        const direct = await testDriveImage(id,false);
+  const promise=new Promise((resolve,reject)=>{
 
-        if(direct)return direct;
+    imageJobs.push({id,full,key,resolve,reject});
 
-      }
-
-      // 2. Recuperation par Apps Script.
-      // Compatible avec les API 2, 3 et 4.
-      try{
-
-        const result = await get({
-
-          action:'images',
-          ids:id,
-          full:full?'1':''
-
-        },25000);
-
-        const raw = result.images?.[id];
-
-        const value = typeof raw==='string'
-          ? raw
-          : raw?.image;
-
-        if(
-          typeof value==='string' &&
-          /^data:image\/(?:jpeg|png|webp|gif);base64,/i.test(value)
-        ){
-
-          return value;
-
-        }
-
-        console.warn(
-          'EAH DRIVE :',
-          id,
-          raw?.error || 'Image non transmise'
-        );
-
-      }catch(e){
-
-        console.warn(
-          'EAH API IMAGE :',
-          e.message
-        );
-
-      }
-
-      // 3. Derniere tentative par miniature Drive.
-      return await testDriveImage(id,full);
-
-    })().then(value=>{
-
-      if(!value){
-
-        mediaCache.delete(key);
-
-      }
-
-      return value;
-
-    }).catch(()=>{
-
-      mediaCache.delete(key);
-
-      return '';
-
-    });
-
-    mediaCache.set(key,task);
-
+    runImageWorkers();
   });
 
-  return Promise.all(
+  imagePending.set(key,promise);
 
-    ids.map(id=>
-      mediaCache.get(prefix+id) ||
-      Promise.resolve('')
-    )
+  promise.then(
 
+    ()=>imagePending.delete(key),
+
+    ()=>imagePending.delete(key)
   );
 
+  return promise;
 }
-
 
 function runImageWorkers(){
 
-  while(imageWorkers<2 && imageJobs.length){
+  while(imageWorkers<2&&imageJobs.length){
 
-    const group = imageJobs.shift();
+    const first=imageJobs.shift();
+
+    const batch=[first];
+
+    for(let i=0;i<imageJobs.length&&batch.length<3;){
+
+      if(imageJobs[i].full===first.full){
+
+        batch.push(imageJobs.splice(i,1)[0]);
+
+      }else{
+
+        i++;
+      }
+    }
 
     imageWorkers++;
 
@@ -1413,467 +1889,974 @@ function runImageWorkers(){
 
       try{
 
-        const nodes = group.filter(im=>im.isConnected);
+        const data=await get({
 
-        if(!nodes.length)return;
+          action:'images',
 
-        const ids = [
-          ...new Set(nodes.map(im=>im.dataset.drive))
-        ];
+          ids:batch.map(x=>x.id).join(','),
 
-        const values = await requestImages(ids);
+          full:first.full?'1':'0'
 
-        nodes.forEach(im=>{
-          displayImage(
-            im,
-            values[ids.indexOf(im.dataset.drive)]
-          );
+        },35000);
+
+        batch.forEach(job=>{
+
+          const src=data.images?.[job.id]?.image;
+
+          if(validDataImage(src)){
+
+            if(imageCache.size>=24){
+
+              imageCache.delete(
+                imageCache.keys().next().value
+              );
+            }
+
+            imageCache.set(job.key,src);
+
+            job.resolve(src);
+
+          }else{
+
+            job.reject(
+              Error('Image non disponible via Apps Script.')
+            );
+          }
         });
+
+      }catch(e){
+
+        batch.forEach(job=>job.reject(e));
 
       }finally{
 
         imageWorkers--;
-        runImageWorkers();
 
+        runImageWorkers();
       }
 
     })();
-
   }
-
 }
 
-function flushImages(){
+async function resolveImage(ref,full){
 
-  imageTimer = null;
+  const id=driveId(ref);
 
-  const all = [...pendingImages]
-    .filter(im=>im.isConnected);
+  if(!id){
 
-  pendingImages.clear();
-
-  while(all.length){
-    imageJobs.push(all.splice(0,3));
+    return loadBrowserImage(ref);
   }
 
-  runImageWorkers();
+  const size=full?'w1600':'w900';
 
+  const direct=
+    'https://drive.google.com/thumbnail?id='+
+    encodeURIComponent(id)+'&sz='+size;
+
+  // Images Drive publiques : chargement direct.
+
+  try{
+
+    return await loadBrowserImage(direct,8000);
+
+  }catch(e){}
+
+  // Images Drive privées : récupération par Apps Script.
+
+  const src=await apiImage(id,full);
+
+  return loadBrowserImage(src);
 }
 
-function queueImage(im){
+async function hydrateImage(im){
 
-  if(im.dataset.queued)return;
+  if(im.dataset.started==='1')return;
 
-  im.dataset.queued = '1';
+  im.dataset.started='1';
 
-  if(im.dataset.src){
+  let refs=[];
 
-    const url = asset(im.dataset.src);
+  try{
 
-    if(url)displayImage(im,url);
+    refs=JSON.parse(im.dataset.images||'[]');
 
-    return;
-  }
+  }catch(e){}
 
-  if(im.dataset.drive){
+  for(const ref of refs){
 
-    pendingImages.add(im);
+    if(!im.isConnected)return;
 
-    if(!imageTimer){
-      imageTimer = setTimeout(flushImages,30);
+    try{
+
+      const src=await resolveImage(
+        ref,
+        im.dataset.full==='1'
+      );
+
+      if(!im.isConnected)return;
+
+      im.src=src;
+
+      im.hidden=false;
+
+      im.closest('.media')?.classList.add('ready');
+
+      return;
+
+    }catch(e){
+
+      console.info('Image :',ref,e.message);
     }
-
   }
 
+  // Aucun remplacement par une image de Diving.
+  // Le fond EAH neutre reste visible.
 }
 
-let observer = null;
+const observer='IntersectionObserver' in window
 
-function hydrateImages(root=app){
+  ?new IntersectionObserver(entries=>{
 
-  if(!observer && 'IntersectionObserver' in window){
+    entries.forEach(entry=>{
 
-    observer = new IntersectionObserver(entries=>{
+      if(entry.isIntersecting){
 
-      entries.forEach(e=>{
+        observer.unobserve(entry.target);
 
-        if(e.isIntersecting){
+        hydrateImage(entry.target);
+      }
+    });
 
-          observer.unobserve(e.target);
+  },{rootMargin:'350px'})
 
-          e.target.querySelectorAll(
-            'img[data-src],img[data-drive]'
-          ).forEach(queueImage);
+  :null;
 
-        }
+function hydrate(root=app){
 
-      });
+  root.querySelectorAll('img[data-images]').forEach(im=>{
 
-    },{rootMargin:'500px'});
+    if(im.dataset.started==='1')return;
 
-  }
+    if(!observer||im.dataset.priority==='1'){
 
-  root.querySelectorAll('.media').forEach(box=>{
-
-    if(observer){
-
-      observer.observe(box);
+      hydrateImage(im);
 
     }else{
 
-      box.querySelectorAll(
-        'img[data-src],img[data-drive]'
-      ).forEach(queueImage);
-
+      observer.observe(im);
     }
-
   });
-
 }
 
-async function enlarge(src,label){
+/********************************************************
+ IMAGES DE PAGES ET BLAZONS
+********************************************************/
 
-  showModal(`
-    <h2>${esc(label)}</h2>
-    <div id="largeMedia" class="loading">
-      Chargement du visuel…
-    </div>
-  `);
+function pageData(id){
 
-  const box = $('#largeMedia');
+  return catalog.PAGES.find(
+    r=>norm(r.ID)===norm(id)
+  )||{};
+}
 
-  const id = driveId(src);
+function discImage(id){
 
-  let value = id ? '' : asset(src);
+  const row=catalog.DISCIPLINES.find(
+    r=>norm(r.ID)===norm(id)
+  );
 
-  if(id){
+  return row?.IMAGE||CLIMBING_PHOTOS[id]||'';
+}
 
-    [value] = await requestImages([id],true);
+function pageFallback(id){
 
-    if(!value){
-      [value] = await requestImages([id]);
-    }
+  if(id==='blasons'){
 
+    return BADGES.Vert;
   }
 
-  if(!box || !box.isConnected)return;
+  return discImage(PAGE_FALLBACK[id]||'outdoor');
+}
 
-  if(!value){
+function pageMedia(id){
 
-    box.innerHTML = empty(
-      'Visuel momentanément indisponible.'
-    );
+  const row=pageData(id);
 
-    return;
+  return row.IMAGE||pageFallback(id);
+}
+
+function contentFallback(type,r){
+
+  if(type==='BLAZONS'){
+
+    return BADGES[r.COULEUR]||'';
   }
 
-  box.className = '';
+  if(type==='DISCIPLINES'){
 
-  const im = document.createElement('img');
+    return CLIMBING_PHOTOS[norm(r.ID)]||'';
+  }
 
-  im.className = 'modal-image';
-  im.alt = label;
+  if(type==='NOS_BLOCS'){
 
-  im.onerror = ()=>{
-    box.innerHTML = empty('Impossible de charger ce visuel.');
-  };
+    return discImage('bloc');
+  }
 
-  box.replaceChildren(im);
+  if(type==='VIDEOS'){
 
-  im.src = value;
-
-}
-
-/* ======================================================
-   VIDEOS
-====================================================== */
-
-let videoConsent = false;
-
-try{
-
-  videoConsent =
-    localStorage.getItem('eah-video-consent')==='yes';
-
-}catch(e){}
-
-function setVideoConsent(v){
-
-  videoConsent = v;
-
-  try{
-
-    localStorage.setItem(
-      'eah-video-consent',
-      v?'yes':'no'
-    );
-
-  }catch(e){}
-
-}
-
-function youtubeId(v){
-
-  try{
-
-    const u = new URL(v);
-
-    const host = u.hostname.replace(/^www\./,'');
-
-    if(host==='youtu.be'){
-      return u.pathname.split('/')[1] || '';
-    }
-
-    if([
-      'youtube.com',
-      'm.youtube.com',
-      'youtube-nocookie.com'
-    ].includes(host)){
-
-      return u.searchParams.get('v') ||
-        u.pathname.match(
-          /\/(?:embed|shorts|live)\/([^/]+)/
-        )?.[1] || '';
-
-    }
-
-  }catch(e){}
+    return discImage(norm(r.DISCIPLINE))||discImage('voie');
+  }
 
   return '';
-
 }
+
+/********************************************************
+ VIDEOS
+********************************************************/
 
 function videoHTML(v){
 
-  const url = safeUrl(v);
+  const url=safeUrl(v);
 
   if(!url)return '';
 
   if(/\.(mp4|webm|ogg)(?:[?#]|$)/i.test(url)){
 
     return `<div class="video-wrap">
-      <video controls playsinline
+
+      <video
+        controls
+        playsinline
         preload="metadata"
         src="${esc(url)}">
-      </video>
-    </div>`;
 
+      </video>
+
+    </div>`;
   }
 
-  let src = '';
+  const u=new URL(url);
 
-  const y = youtubeId(url);
+  let id='';
+  let src='';
 
-  if(/^[\w-]{11}$/.test(y)){
+  if(u.hostname==='youtu.be'){
 
-    src = 'https://www.youtube-nocookie.com/embed/'+y+
-      '?rel=0';
+    id=u.pathname.split('/')[1]||'';
 
-  }else{
+  }else if([
 
-    const u = new URL(url);
+    'youtube.com',
+    'www.youtube.com',
+    'm.youtube.com',
+    'www.youtube-nocookie.com'
 
-    if(u.hostname==='drive.google.com'){
+  ].includes(u.hostname)){
 
-      const id = driveId(url);
+    id=u.searchParams.get('v')
+      ||u.pathname.match(
+        /\/(?:shorts|embed|live)\/([\w-]{11})/
+      )?.[1]
+      ||'';
+  }
 
-      if(/^[\w-]{15,150}$/.test(id)){
+  if(/^[\w-]{11}$/.test(id)){
 
-        src = 'https://drive.google.com/file/d/'+id+
-          '/preview';
+    src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0';
 
-        const key = u.searchParams.get('resourcekey');
+  }else if(driveId(url)){
 
-        if(key){
-          src += '?resourcekey='+encodeURIComponent(key);
-        }
+    src='https://drive.google.com/file/d/'+
+      driveId(url)+'/preview';
 
-      }
+    const key=u.searchParams.get('resourcekey');
 
+    if(key){
+
+      src+='?resourcekey='+encodeURIComponent(key);
     }
 
+  }else if(['vimeo.com','www.vimeo.com'].includes(u.hostname)){
+
+    const vId=u.pathname.match(/\/(\d+)/)?.[1];
+
+    if(vId){
+
+      src='https://player.vimeo.com/video/'+vId;
+    }
   }
 
-  if(src && videoConsent){
+  return (src?`
 
-    return `<div class="video-wrap">
-      <iframe src="${esc(src)}"
+    <div class="video-wrap">
+
+      <iframe
+        src="${esc(src)}"
         title="Vidéo EAH Climbing"
-        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allow="encrypted-media; picture-in-picture; fullscreen"
         allowfullscreen
-        referrerpolicy="strict-origin-when-cross-origin">
+        referrerpolicy="no-referrer">
+
       </iframe>
+
     </div>
 
-    <a class="link"
+  `:'')+`
+
+    <a class="btn secondary"
       href="${esc(url)}"
       target="_blank"
       rel="noopener noreferrer">
-      Ouvrir la vidéo ↗
+
+      ${t('Voir la vidéo')} ↗
+
     </a>`;
-
-  }
-
-  if(src){
-
-    return `<div class="notice">
-      Ce lecteur externe peut utiliser des traceurs.
-      <br><br>
-      ${button('Autoriser et lire la vidéo','allowVideo',url)}
-    </div>`;
-
-  }
-
-  return `<a class="btn secondary"
-    href="${esc(url)}"
-    target="_blank"
-    rel="noopener noreferrer">
-    Voir la vidéo ↗
-  </a>`;
-
 }
 
-function openVideo(v){
+function videoButton(v){
 
-  showModal('<h2>Vidéo</h2>'+videoHTML(v));
+  return safeUrl(v)
 
+    ?btn('Voir la vidéo','video',v,'secondary')
+
+    :'';
 }
 
-/* ======================================================
-   PAGES PUBLIQUES
-====================================================== */
+/********************************************************
+ MODALES
+********************************************************/
+
+function showModal(html){
+
+  modalBody.innerHTML=html;
+
+  if(!modal.open){
+
+    modal.showModal();
+  }
+
+  modalBody.scrollTop=0;
+
+  document.body.style.overflow='hidden';
+
+  hydrate(modalBody);
+}
+
+modal.addEventListener('close',()=>{
+
+  modalBody.innerHTML='';
+
+  document.body.style.overflow='';
+
+  if(pendingRefresh&&canRefresh()){
+
+    pendingRefresh=false;
+
+    renderPublic();
+  }
+});
+
+/********************************************************
+ NAVIGATION
+********************************************************/
+
+function buildNav(){
+
+  $('#nav').innerHTML=NAV.map(([id,label])=>`
+
+    <a href="#${id}"
+      class="${currentPage===id?'active':''}">
+
+      ${t(label)}
+
+    </a>
+
+  `).join('');
+
+  document.querySelectorAll('[data-label]').forEach(el=>{
+
+    el.textContent=tr(el.dataset.label);
+  });
+}
 
 function hero(id){
 
-  const p = catalog.PAGES.find(x=>x.ID===id) || {};
+  const p=pageData(id);
 
-  const title = p.TITRE ||
+  const label=NAV.find(x=>x[0]===id)?.[1]||id;
+
+  const title=p.TITRE||
+
     (id==='accueil'
+
       ?'Chaque prise. Un nouveau sommet.'
-      :NAV.find(x=>x[0]===id)?.[1] || 'EAH Climbing');
 
-  const description = p.TEXTE ||
-    (id==='accueil'?'Explorez, grimpez, progressez.':'');
+      :label);
 
-  return `<section class="hero">
+  const desc=p.TEXTE||
 
-    <div class="hero-copy">
+    (id==='accueil'
 
-      <div class="eyebrow">EAH / CLIMBING</div>
+      ?'Explorez, grimpez, progressez.'
 
-      <h1>${esc(title)}</h1>
+      :'');
 
-      <p>${esc(description)}</p>
+  return `<section class="hero ${id==='accueil'?'home':''}">
 
-      ${id==='accueil'?`
-        <div class="actions">
+    <div class="hero-media">
 
-          ${link(
-            '#disciplines',
-            'Explorer les disciplines'
-          )}
+      ${media(pageMedia(id),title,{
 
-          ${link(
-            '#profil/creation',
-            'Créer mon profil',
-            'secondary'
-          )}
+        fallback:pageFallback(id),
 
-        </div>
-      `:''}
+        priority:true
 
-      ${p.URL_VIDEO?button(
-        'Vidéo de présentation',
-        'video',
-        p.URL_VIDEO
-      ):''}
+      })}
 
     </div>
 
-    ${media(
-      p.IMAGE || (id==='accueil'?'accueil.webp':''),
-      title
-    )}
+    <div class="hero-content">
+
+      <div class="eyebrow">
+        EAH CLIMBING / ${t(label)}
+      </div>
+
+      <h1>${t(title)}</h1>
+
+      ${desc?`<p>${t(desc)}</p>`:''}
+
+      ${id==='accueil'?`
+
+        <div class="actions">
+
+          ${btn('Créer mon profil','auth','register')}
+
+          ${link('Mon profil','#profil','secondary')}
+
+          ${link('Explorer','#disciplines','secondary')}
+
+        </div>
+
+      `:''}
+
+      ${p.URL_VIDEO?videoButton(p.URL_VIDEO):''}
+
+    </div>
 
   </section>`;
-
 }
 
-function cards(rows,type,cls=''){
+/********************************************************
+ ACCUEIL
+********************************************************/
 
-  if(!rows.length)return contentEmpty();
+function home(){
 
-  return `<div class="grid ${cls}">
+  const descriptions={
 
-    ${rows.map((r,i)=>{
+    disciplines:'Découvrez les pratiques de l’escalade.',
 
-      const key = type+':'+
-        (r.ID || r.COULEUR || '')+':'+i;
+    blasons:'Identifiez votre niveau et vos objectifs.',
 
-      items.set(key,{...r,_type:type});
+    certifications:'Faites reconnaître vos performances.',
 
-      const title = r.TITRE ||
-        r.COULEUR || 'EAH Climbing';
+    population:'Retrouvez les grimpeurs.',
 
-      return `<article class="tile">
+    blocs:'Découvrez de nouveaux défis.',
 
-        <button class="image-button"
-          data-act="${type==='video'?'detail':'enlarge'}"
-          data-id="${esc(key)}"
-          aria-label="Découvrir ${esc(title)}">
+    videos:'Performances et exercices.',
 
-          ${media(
-            r.IMAGE,
-            title,
-            type==='blazon'
-          )}
+    actualites:'La vie de la communauté.',
 
-        </button>
+    boutique:'Les accessoires EAH Climbing.',
 
-        <div class="tile-body">
+    profil:'Votre passeport numérique.'
+  };
 
-          <h3>${esc(title)}</h3>
+  const order=[
 
-          ${r.COULEUR?colorTag(r.COULEUR):''}
+    'disciplines',
+    'blasons',
+    'certifications',
+    'population',
+    'blocs',
+    'videos',
+    'actualites',
+    'boutique',
+    'profil'
+  ];
 
-          ${r.COTATION?`
-            <span class="tag">${esc(r.COTATION)}</span>
-          `:''}
+  return hero('accueil')+
 
-          ${r.COTATIONS?`
-            <span class="tag">${esc(r.COTATIONS)}</span>
-          `:''}
+    `<div class="panel">
 
-          ${r.DISCIPLINE?`
-            <span class="tag">${esc(r.DISCIPLINE)}</span>
-          `:''}
+      <div class="eyebrow">PASSEPORT NUMÉRIQUE NFC</div>
 
-          ${r.DATE?`<p>${esc(date(r.DATE))}</p>`:''}
+      <h2>Votre progression. Votre identité.</h2>
 
-          ${type==='bloc'?`
-            <div class="details">
+      <p>
 
-              ${detail('Salle',r.SALLE)}
-              ${detail('Ouvreur',r.OUVREUR)}
-              ${detail('Couleur des prises',r.COULEUR_PRISES)}
+        Retrouvez vos certifications, vos blasons,
+        vos séances et vos performances dans votre
+        espace personnel EAH Climbing.
 
-            </div>
-          `:''}
+      </p>
 
-          <p>${esc(r.DESCRIPTION || r.TEXTE || '')}</p>
+      <div class="stats">
 
-          ${r.PRIX_EUR!==undefined && text(r.PRIX_EUR)?`
-            <div class="price">
-              ${esc(r.PRIX_EUR)} €
-            </div>
-          `:''}
+        <div class="stat">
 
-          ${button(
-            type==='video'?'Voir la vidéo ▶':'Découvrir ↗',
-            'detail',
-            key,
-            'secondary small'
-          )}
+          <strong>7</strong>
+
+          <small>${t('Blasons')}</small>
+
+        </div>
+
+        <div class="stat">
+
+          <strong>5</strong>
+
+          <small>${t('Disciplines')}</small>
+
+        </div>
+
+        <div class="stat">
+
+          <strong>NFC</strong>
+
+          <small>${t('Mon profil')}</small>
+
+        </div>
+
+      </div>
+
+      ${btn('Créer mon profil','auth','register')}
+
+    </div>`+
+
+    heading('Explorer')+
+
+    `<div class="grid">
+
+      ${order.map(id=>{
+
+        const title=NAV.find(x=>x[0]===id)?.[1]||id;
+
+        return `<article class="card">
+
+          <a class="card-photo" href="#${id}">
+
+            ${media(pageMedia(id),title,{
+
+              fallback:pageFallback(id),
+
+              contain:id==='blasons'
+
+            })}
+
+          </a>
+
+          <div class="card-content">
+
+            <div class="eyebrow">EAH CLIMBING</div>
+
+            <h3>${t(title)}</h3>
+
+            <p>${t(descriptions[id])}</p>
+
+            ${link('Explorer','#'+id,'secondary')}
+
+          </div>
+
+        </article>`;
+
+      }).join('')}
+
+    </div>`;
+}
+
+/********************************************************
+ CONTENUS ET FICHES DETAILLEES
+********************************************************/
+
+function registerItem(type,r){
+
+  const key=type+':'+(r.ID||r.COULEUR||makeId());
+
+  items.set(key,{type,r});
+
+  return key;
+}
+
+function card(type,r){
+
+  const title=r.TITRE||r.COULEUR||'EAH Climbing';
+
+  const key=registerItem(type,r);
+
+  return `<article class="card">
+
+    <button type="button"
+      class="card-photo"
+      data-action="details"
+      data-value="${esc(key)}"
+      aria-label="${esc(title)}">
+
+      ${media(r.IMAGE,title,{
+
+        fallback:contentFallback(type,r),
+
+        contain:type==='BLAZONS'
+
+      })}
+
+    </button>
+
+    <div class="card-content">
+
+      <div class="eyebrow">
+
+        ${r.DATE?esc(date(r.DATE)):'EAH CLIMBING'}
+
+      </div>
+
+      <h3>${t(title)}</h3>
+
+      <div class="tags">
+
+        ${r.COULEUR?colorTag(r.COULEUR):''}
+
+        ${r.COTATION||r.COTATIONS?`
+
+          <span class="tag">
+
+            ${esc(r.COTATION||r.COTATIONS)}
+
+          </span>
+
+        `:''}
+
+      </div>
+
+      <p>${t(r.DESCRIPTION||'')}</p>
+
+      ${type==='BOUTIQUE'&&text(r.PRIX_EUR)?`
+
+        <div class="price">${esc(money(r.PRIX_EUR))}</div>
+
+      `:''}
+
+      ${btn('Voir la fiche','details',key,'secondary')}
+
+    </div>
+
+  </article>`;
+}
+
+function contentPage(id){
+
+  let list=catalog[CONTENT[id]]||[];
+
+  if(id==='actualites'){
+
+    list=[...list].sort((a,b)=>
+
+      (Date.parse(b.DATE)||0)-(Date.parse(a.DATE)||0)
+
+    );
+  }
+
+  return hero(id)+
+
+    (list.length?`
+
+      <div class="grid">
+
+        ${list.map(r=>card(CONTENT[id],r)).join('')}
+
+      </div>
+
+    `:empty());
+}
+
+function showDetails(key){
+
+  const item=items.get(key);
+
+  if(!item)return;
+
+  const {type,r}=item;
+
+  const title=r.TITRE||r.COULEUR||'EAH Climbing';
+
+  showModal(`
+
+    <h2>${t(title)}</h2>
+
+    <div class="tags">
+
+      ${r.COULEUR?colorTag(r.COULEUR):''}
+
+      ${r.COTATION||r.COTATIONS?`
+
+        <span class="tag">
+
+          ${esc(r.COTATION||r.COTATIONS)}
+
+        </span>
+
+      `:''}
+
+    </div>
+
+    <div class="modal-layout">
+
+      <div>
+
+        <div class="modal-image">
+
+          ${media(r.IMAGE,title,{
+
+            fallback:contentFallback(type,r),
+
+            contain:true,
+
+            priority:true,
+
+            full:true
+
+          })}
+
+        </div>
+
+      </div>
+
+      <div>
+
+        <h3>${t('Description')}</h3>
+
+        <p style="white-space:pre-line">
+
+          ${t(r.DESCRIPTION||r.TEXTE||'')}
+
+        </p>
+
+        ${detail('Cotation',r.COTATION||r.COTATIONS)}
+
+        ${detail('Discipline',disciplineLabel(r.DISCIPLINE))}
+
+        ${detail('Salle',r.SALLE)}
+
+        ${detail('Ouvreur',r.OUVREUR)}
+
+        ${detail('Couleur des prises',r.COULEUR_PRISES)}
+
+        ${type==='BOUTIQUE'?`
+
+          <div class="price">${esc(money(r.PRIX_EUR))}</div>
+
+          <a class="btn"
+            href="mailto:${CONTACT}?subject=${encodeURIComponent(
+              'EAH CLIMBING — '+title
+            )}">
+
+            ${t('Contact')}
+
+          </a>
+
+        `:''}
+
+      </div>
+
+    </div>
+
+    ${type==='BLAZONS'?`
+
+      <div class="panel">
+
+        <h3>${t('Critères de réussite')} — ${t('Bloc')}</h3>
+
+        <p style="white-space:pre-line">
+
+          ${t(r.CRITERES_BLOC||catalog.criteria.bloc.join('\n'))}
+
+        </p>
+
+      </div>
+
+      <div class="panel">
+
+        <h3>${t('Critères de réussite')} — ${t('Voie')}</h3>
+
+        <p style="white-space:pre-line">
+
+          ${t(r.CRITERES_VOIE||catalog.criteria.voie.join('\n'))}
+
+        </p>
+
+      </div>
+
+    `:''}
+
+    ${r.URL_VIDEO?`
+
+      <h3>${t('Vidéos')}</h3>
+
+      ${videoHTML(r.URL_VIDEO)}
+
+    `:''}
+
+  `);
+}
+
+/********************************************************
+ CERTIFICATIONS PUBLIQUES
+********************************************************/
+
+function certificationPage(){
+
+  return hero('certifications')+
+
+    `<div class="panel">
+
+      <h2>Faites reconnaître vos performances.</h2>
+
+      <p>
+
+        Les certifications EAH Climbing permettent
+        de conserver une trace des performances évaluées
+        selon les critères du programme EAH.
+
+      </p>
+
+      <div class="actions">
+
+        ${btn('Créer mon profil','auth','register')}
+
+        ${link('Mon profil','#profil','secondary')}
+
+      </div>
+
+    </div>
+
+    <div class="grid two">
+
+      ${['bloc','voie'].map(d=>`
+
+        <div class="panel">
+
+          <h2>${t(disciplineLabel(d))}</h2>
+
+          <h3>${t('Critères de réussite')}</h3>
+
+          <ol>
+
+            ${(catalog.criteria[d]||[]).map(c=>
+
+              `<li>${t(c)}</li>`
+
+            ).join('')}
+
+          </ol>
+
+        </div>
+
+      `).join('')}
+
+    </div>`+
+
+    heading('Blasons')+
+
+    `<div class="grid">
+
+      ${catalog.BLAZONS.map(r=>card('BLAZONS',r)).join('')}
+
+    </div>`;
+}
+
+/********************************************************
+ POPULATION
+********************************************************/
+
+function population(){
+
+  return hero('population')+
+
+    `<div class="panel">
+
+      <h2>${t('Rechercher')}</h2>
+
+      ${form(
+
+        'search',
+
+        field('Nom, prénom ou identifiant','q')+
+
+        select('Discipline','discipline',[
+
+          ['','Tous'],...DISCS
+
+        ])+
+
+        select('Couleur','color',[
+
+          ['','Tous'],...COLORS
+
+        ])+
+
+        select('Cotation','grade',[
+
+          ['','Tous'],...catalog.grades
+
+        ]),
+
+        'Rechercher'
+      )}
+
+    </div>
+
+    <div id="searchResults">
+
+      ${searchDone?peopleHTML(searchResults):''}
+
+    </div>`;
+}
+
+function peopleHTML(people){
+
+  if(!people.length){
+
+    return empty('Aucun profil correspondant.');
+  }
+
+  return `<div class="grid">
+
+    ${people.map(p=>{
+
+      const key=registerItem('PERSON',p);
+
+      return `<article class="card">
+
+        <div class="card-content">
+
+          <div class="eyebrow">${esc(p.ID)}</div>
+
+          <h3>${esc(p.PRENOM)} ${esc(p.NOM)}</h3>
+
+          <p>${t(disciplineLabel(p.DISCIPLINE))}</p>
+
+          <div class="tags">
+
+            ${(p.badges||[]).map(b=>
+
+              colorTag(b.COULEUR)
+
+            ).join('')}
+
+          </div>
+
+          ${btn('Voir la fiche','person',key)}
 
         </div>
 
@@ -1882,278 +2865,61 @@ function cards(rows,type,cls=''){
     }).join('')}
 
   </div>`;
-
 }
 
-function openItem(key){
+function showPerson(key){
 
-  const r = items.get(key);
+  const p=items.get(key)?.r;
 
-  if(!r)return;
-
-  const title = r.TITRE || r.COULEUR || 'EAH Climbing';
+  if(!p)return;
 
   showModal(`
 
-    <h2>${esc(title)}</h2>
+    <div class="eyebrow">${esc(p.ID)}</div>
 
-    ${r._type==='video' && r.URL_VIDEO
-      ?videoHTML(r.URL_VIDEO)
-      :r.IMAGE?`
-        <button class="image-button"
-          data-act="enlarge"
-          data-id="${esc(key)}">
+    <h2>${esc(p.PRENOM)} ${esc(p.NOM)}</h2>
 
-          ${media(r.IMAGE,title,r._type==='blazon')}
+    <p>${t(disciplineLabel(p.DISCIPLINE))}</p>
 
-        </button>
-      `:''}
+    <p style="white-space:pre-line">
 
-    <p>${esc(r.DESCRIPTION || r.TEXTE || '')}</p>
+      ${esc(p.PRESENTATION)}
 
-    ${r.COULEUR?colorTag(r.COULEUR):''}
+    </p>
 
-    <div class="details">
-
-      ${detail('Cotation',r.COTATION || r.COTATIONS)}
-      ${detail('Salle',r.SALLE)}
-      ${detail('Ouvreur',r.OUVREUR)}
-      ${detail('Couleur des prises',r.COULEUR_PRISES)}
-      ${detail('Critères bloc',r.CRITERES_BLOC)}
-      ${detail('Critères voie',r.CRITERES_VOIE)}
-      ${detail('Date',date(r.DATE))}
-
-    </div>
-
-    ${r.URL_VIDEO && r._type!=='video'
-      ?videoHTML(r.URL_VIDEO):''}
-
-    ${r._type==='article'?`
-      <div class="price">${esc(r.PRIX_EUR)} €</div>
-
-      <a class="btn"
-        href="mailto:goin.eah@gmail.com?subject=${encodeURIComponent(
-          'EAH Climbing - '+title
-        )}">
-
-        Demander des informations
-
-      </a>
-    `:''}
-
-  `);
-
-}
-
-function home(){
-
-  app.innerHTML = hero('accueil')+`
-
-    <div class="stats">
-
-      ${[
-        [connected?catalog.DISCIPLINES.length:'—','Disciplines'],
-        [connected?catalog.BLAZONS.length:'—','Blasons'],
-        [2,'Types de certification'],
-        [50,'Cartes NFC']
-      ].map(([n,t])=>`
-
-        <div class="stat">
-          <strong>${n}</strong>
-          <small>${esc(t)}</small>
-        </div>
-
-      `).join('')}
-
-    </div>
-
-    <div class="panel">
-
-      <div class="eyebrow">PASSEPORT NUMÉRIQUE EAH</div>
-
-      <h2>Créez votre profil de grimpeur</h2>
-
-      <p>
-        Retrouvez vos certifications, vos blasons,
-        vos séances et votre progression dans un seul espace.
-      </p>
-
-      <div class="actions">
-
-        ${link('#profil/creation','Créer mon profil')}
-
-        ${link('#profil','Me connecter','secondary')}
-
-      </div>
-
-    </div>
-
-    <div class="section-title">
-
-      <h2>Cinq univers. Une même passion.</h2>
-
-      <a class="link" href="#disciplines">
-        Tout explorer ↗
-      </a>
-
-    </div>
-
-    ${cards(catalog.DISCIPLINES,'discipline','five')}
-
-    <div class="section-title">
-
-      <h2>Chaque étape compte.</h2>
-
-      <a class="link" href="#blasons">
-        Tous les blasons ↗
-      </a>
-
-    </div>
-
-    ${cards(catalog.BLAZONS,'blazon','four')}
-
-    <div class="section-title">
-
-      <h2>Les derniers blocs</h2>
-
-      <a class="link" href="#blocs">
-        Tous les blocs ↗
-      </a>
-
-    </div>
-
-    ${cards(
-      catalog.NOS_BLOCS.slice(-4).reverse(),
-      'bloc'
-    )}
-
-  `;
-
-}
-
-function filtersPage(id,rows,type){
-
-  app.innerHTML = hero(id)+`
-
-    <div id="filters" class="panel">
-
-      <div class="fields">
-
-        ${field('Rechercher','q')}
-
-        ${id==='blocs'?select(
-          'Couleur','color',[['','Toutes'],...COLORS]
-        ):''}
-
-        ${id==='blocs'?select(
-          'Cotation','grade',[['','Toutes'],...catalog.grades]
-        ):''}
-
-        ${id==='videos'?select(
-          'Discipline','discipline',[['','Toutes'],...DISCS]
-        ):''}
-
-      </div>
-
-    </div>
-
-    <div id="results"></div>
-
-  `;
-
-  function draw(){
-
-    const q = normalize(
-      app.querySelector('[name=q]').value
-    );
-
-    const color =
-      app.querySelector('[name=color]')?.value || '';
-
-    const grade =
-      app.querySelector('[name=grade]')?.value || '';
-
-    const disc =
-      app.querySelector('[name=discipline]')?.value || '';
-
-    const filtered = rows.filter(r=>{
-
-      const haystack = normalize([
-        r.TITRE,
-        r.DESCRIPTION,
-        r.SALLE,
-        r.OUVREUR,
-        r.COULEUR_PRISES
-      ].join(' '));
-
-      return (!q || haystack.includes(q)) &&
-        (!color || normalize(r.COULEUR)===normalize(color)) &&
-        (!grade || normalize(r.COTATION)===normalize(grade)) &&
-        (!disc || normalize(r.DISCIPLINE)===disc);
-
-    });
-
-    items.clear();
-
-    $('#results').innerHTML = cards(filtered,type);
-
-    hydrateImages($('#results'));
-
-  }
-
-  app.querySelectorAll(
-    '#filters input,#filters select'
-  ).forEach(el=>{
-
-    el.addEventListener('input',draw);
-    el.addEventListener('change',draw);
-
-  });
-
-  draw();
-
-}
-
-function certifications(){
-
-  app.innerHTML = hero('certifications')+`
-
-    <div class="panel">
-
-      <div class="eyebrow">
-        RÉFÉRENTIEL EAH CLIMBING
-      </div>
-
-      <h2>Faire certifier une performance</h2>
-
-      <p>
-        Une réalisation, des critères observables
-        et une validation par un coach EAH.
-      </p>
-
-      ${link('#profil','Accéder à mon profil')}
-
-    </div>
+    <h3>${t('Blasons')}</h3>
 
     <div class="grid">
 
-      ${['bloc','voie'].map(d=>`
+      ${(p.badges||[]).map(b=>`
 
-        <div class="panel">
+        <div class="card">
 
-          <h2>${d==='bloc'?'Bloc':'Voie'}</h2>
+          <div class="card-photo">
 
-          ${(catalog.criteria[d] || []).map((c,i)=>`
+            ${media(
 
-            <div class="result">
+              catalog.BLAZONS.find(
+                r=>r.COULEUR===b.COULEUR
+              )?.IMAGE,
 
-              <strong>Critère ${i+1}</strong>
+              b.COULEUR,
 
-              <p>${esc(c)}</p>
+              {
+                fallback:BADGES[b.COULEUR],
+                contain:true
+              }
+            )}
 
-            </div>
+          </div>
 
-          `).join('')}
+          <div class="card-content">
+
+            ${colorTag(b.COULEUR)}
+
+            <p>${t(disciplineLabel(b.DISCIPLINE))}</p>
+
+          </div>
 
         </div>
 
@@ -2161,391 +2927,580 @@ function certifications(){
 
     </div>
 
-    <div class="notice">
+    <h3>${t('Certifications')}</h3>
 
-      Les certifications EAH sont internes.
-      Elles ne constituent ni un diplôme fédéral
-      ni une attestation de sécurité.
+    ${(p.certifications||[]).map(c=>
 
-    </div>
+      certCard(c,false)
 
-  `;
+    ).join('')||empty()}
 
+  `);
 }
 
-function population(){
+/********************************************************
+ SESSIONS
+********************************************************/
 
-  app.innerHTML = hero('population')+`
+function saveAccount(data,newRole){
 
-    <div class="panel">
+  account=data;
 
-      ${form(
-        'search',
+  session=data.session||session;
 
-        field('Prénom, nom ou identifiant','q')+
+  role=newRole||role;
 
-        select(
-          'Discipline',
-          'discipline',
-          [['','Toutes'],...DISCS]
-        )+
+  try{
 
-        select(
-          'Couleur',
-          'color',
-          [['','Toutes'],...COLORS]
-        )+
+    sessionStorage.setItem(
 
-        select(
-          'Cotation',
-          'grade',
-          [['','Toutes'],...catalog.grades]
-        ),
+      SESSION_KEY,
 
-        'Rechercher'
-      )}
+      JSON.stringify({session,role})
 
-      <p>
-        Seuls les profils dont la publication est autorisée
-        sont accessibles.
-      </p>
+    );
 
-    </div>
-
-    <div id="populationResults"></div>
-
-  `;
-
+  }catch(e){}
 }
 
-function populationResults(rows){
+function clearAccount(){
 
-  const box = $('#populationResults');
+  account=null;
+  session='';
+  role='';
+  profileTab='dashboard';
+  coachTab='queue';
 
-  if(!box)return;
+  try{
 
-  publicCerts.clear();
+    sessionStorage.removeItem(SESSION_KEY);
 
-  box.innerHTML = rows.length?rows.map(p=>`
-
-    <div class="panel">
-
-      <div class="eyebrow">${esc(p.ID)}</div>
-
-      <h2>${esc(p.PRENOM)} ${esc(p.NOM)}</h2>
-
-      <p>${esc(p.DISCIPLINE)}</p>
-
-      <p>${esc(p.PRESENTATION)}</p>
-
-      ${(p.badges || []).map(b=>
-        colorTag(b.COULEUR)+
-        `<span class="tag">${esc(b.DISCIPLINE)}</span>`
-      ).join('')}
-
-      <h3>Performances certifiées</h3>
-
-      ${(p.certifications || []).map(c=>{
-
-        publicCerts.set(c.ID,{
-          ...c,
-          person:p.PRENOM+' '+p.NOM
-        });
-
-        return certCard(c,false);
-
-      }).join('') || empty('Aucune certification publiée.')}
-
-    </div>
-
-  `).join(''):empty('Aucun profil correspondant.');
-
+  }catch(e){}
 }
 
-/* ======================================================
-   CONNEXION ET NFC
-====================================================== */
+function restoreSession(){
 
-function authPage(mode='login'){
+  try{
 
-  if(mode==='claim' && !token){
-    mode = 'login';
+    const saved=JSON.parse(
+      sessionStorage.getItem(SESSION_KEY)||'null'
+    );
+
+    if(saved&&
+      /^[a-f0-9]{64}$/.test(saved.session)&&
+      ['member','coach'].includes(saved.role)){
+
+      session=saved.session;
+
+      role=saved.role;
+    }
+
+  }catch(e){}
+}
+
+/********************************************************
+ INSCRIPTION AUTOMATIQUE
+********************************************************/
+
+function authPage(mode='login',email='',message=''){
+
+  if(mode==='claim'&&!token){
+
+    mode='login';
   }
 
-  authMode = mode;
+  authMode=mode;
+  authEmail=email;
+  authMessage=message;
 
-  let title = '';
-  let fields = '';
-  let submit = '';
+  let title='Connexion';
+  let fields='';
+  let submit='Valider';
 
-  if(mode==='claim' || mode==='register'){
+  if(['claim','register'].includes(mode)){
 
-    title = mode==='claim'
+    title=mode==='claim'
+
       ?'Activer ma carte NFC'
+
       :'Créer mon profil';
 
-    fields =
+    fields=
+
       field('Prénom','first','text','',true)+
+
       field('Nom','last','text','',true)+
-      field('Adresse e-mail','email','email','',true)+
+
+      field('Adresse e-mail','email','email',email,true)+
+
       select('Discipline','discipline',DISCS)+
+
+      area('Présentation','description')+
+
+      check('Rendre mon profil public','public')+
+
       check(
         'Je confirme avoir 18 ans ou plus.',
         'adult',false,true
       )+
+
       check(
         'J’accepte la création de mon profil.',
         'consent',false,true
       );
 
-    if(mode==='claim'){
+    if(mode==='register'){
 
-      fields += area('Présentation','description')+
-        check('Rendre mon profil public.','public');
+      fields+=check(
 
-    }else{
-
-      fields += check(
         'Je comprends que le paiement est simulé.',
+
         'simulation',false,true
       );
-
     }
 
-    submit = mode==='claim'
-      ?'Recevoir mon code'
-      :'Envoyer ma demande';
+    submit='Recevoir mon code';
 
-  }else if(mode==='activate' || mode==='reset'){
+  }else if(['activate','reset'].includes(mode)){
 
-    title = mode==='activate'
+    title=mode==='activate'
+
       ?'Finaliser mon activation'
+
       :'Réinitialiser mon mot de passe';
 
-    fields =
-      field('Adresse e-mail','email','email','',true)+
-      field('Code reçu par e-mail','code','text','',true)+
-      field('Nouveau mot de passe','password','password','',true);
+    fields=
 
-    submit = 'Valider';
+      field('Adresse e-mail','email','email',email,true)+
+
+      field('Code reçu par e-mail','code','text','',true)+
+
+      field('Nouveau mot de passe','password','password','',true);
 
   }else if(mode==='forgot'){
 
-    title = 'Mot de passe oublié';
+    title='Mot de passe oublié';
 
-    fields = field(
-      'Adresse e-mail','email','email','',true
+    fields=field(
+
+      'Adresse e-mail','email','email',email,true
     );
 
-    submit = 'Demander la récupération';
+    submit='Recevoir mon code';
 
   }else{
 
-    title = 'Connexion à mon espace';
+    fields=
 
-    fields =
-      field('Adresse e-mail','email','email','',true)+
+      field('Adresse e-mail','email','email',email,true)+
+
       field('Mot de passe','password','password','',true);
 
-    submit = 'Me connecter';
-
+    submit='Me connecter';
   }
 
-  app.innerHTML = hero('profil')+`
+  app.innerHTML=hero('profil')+
 
-    <div class="panel form-card">
+    `<div class="panel form-card">
 
-      <h2>${esc(title)}</h2>
+      <div class="eyebrow">PASSEPORT NFC EAH</div>
+
+      <h2>${t(title)}</h2>
 
       ${mode==='register'?`
 
         <div class="notice">
 
-          Création du profil :
-          <strong>${esc(catalog.legal.PRIX_PROFIL || '40')} €</strong>
+          <strong>${esc(money(catalog.legal.PRIX_PROFIL||40))}</strong>
 
-          <br>
+          <p>
 
-          Simulation uniquement. Aucun paiement encaissé.
+            Simulation uniquement. Aucun paiement encaissé.
+            Votre lien NFC est attribué automatiquement.
+
+          </p>
 
         </div>
 
       `:''}
 
+      ${mode==='claim'?`
+
+        <div class="notice">
+
+          Associez directement cette carte NFC à votre compte.
+          Aucune validation manuelle n'est nécessaire.
+
+        </div>
+
+      `:''}
+
+      ${message?`<div class="notice">${esc(message)}</div>`:''}
+
       ${form(mode,fields,submit)}
 
       <div class="tabs">
 
-        ${token?button(
-          'Activer ma carte','auth','claim'
+        ${token?btn(
+          'Activer ma carte NFC','auth','claim','secondary'
         ):''}
 
-        ${button('Connexion','auth','login')}
+        ${btn('Connexion','auth','login','secondary')}
 
-        ${button('Créer mon profil','auth','register')}
+        ${btn('Créer mon profil','auth','register','secondary')}
 
-        ${button('Mot de passe oublié','auth','forgot')}
+        ${btn('Mot de passe oublié','auth','forgot','secondary')}
 
-        ${button('Code d’activation reçu','auth','activate')}
+        ${btn(
+          'Code d’activation reçu','auth','activate','secondary'
+        )}
 
-        ${button('Code de récupération reçu','auth','reset')}
+        ${btn(
+          'Code de récupération reçu','auth','reset','secondary'
+        )}
 
       </div>
 
-    </div>
+    </div>`;
 
-  `;
-
-  hydrateImages();
-
+  hydrate();
 }
+
+/********************************************************
+ LIENS NFC
+********************************************************/
 
 async function openNFC(arg,epoch){
 
-  token = '';
-
-  try{
-
-    token = decodeURIComponent(arg)
-      .trim()
-      .toLowerCase();
-
-  }catch(e){}
+  token=text(arg).toLowerCase();
 
   if(!/^[a-f0-9]{32,64}$/.test(token)){
 
-    app.innerHTML = empty(
-      'Le lien NFC est incomplet ou invalide.'
-    );
+    app.innerHTML=hero('profil')+
+
+      empty('Lien NFC invalide.');
+
+    hydrate();
 
     return;
-
   }
 
-  app.innerHTML = `
-    <div class="loading">
+  app.innerHTML=hero('profil')+
+
+    `<div class="loading">
+
       Vérification de votre carte NFC…
-    </div>
-  `;
+
+    </div>`;
+
+  hydrate();
 
   try{
 
-    const x = await post(
-      'cardRead',
-      {},
-      {token}
+    const result=await post(
+
+      'cardRead',{}, {token}
+
     );
 
     if(epoch!==routeVersion)return;
 
-    const status = text(x.status).toUpperCase();
+    const status=text(result.status).toUpperCase();
 
-    if(['DISPONIBLE','EN ACTIVATION'].includes(status)){
+    if(status==='DISPONIBLE'){
 
       authPage('claim');
 
+    }else if(status==='EN ACTIVATION'){
+
+      authPage(
+
+        'claim','','Une activation est déjà en cours. Utilisez votre code reçu par e-mail.'
+
+      );
+
     }else if(status==='ACTIF'){
 
-      authPage('login');
+      authPage(
+
+        'login','','Cette carte NFC est associée à un compte.'
+
+      );
 
     }else{
 
-      app.innerHTML = empty('Cette carte est indisponible.');
+      app.innerHTML=hero('profil')+
 
+        empty('Carte NFC indisponible.');
+
+      hydrate();
     }
 
   }catch(e){
 
     if(epoch!==routeVersion)return;
 
-    app.innerHTML = `
+    app.innerHTML=hero('profil')+
 
-      <div class="panel">
-
-        <h2>Vérification de la carte NFC</h2>
+      `<div class="panel">
 
         <p>${esc(e.message)}</p>
 
-        ${button('Réessayer','retry')}
+        ${btn('Réessayer','refreshRoute')}
 
-        ${link('#profil','Me connecter','secondary')}
+      </div>`;
+
+    hydrate();
+  }
+}
+
+/********************************************************
+ PASSEPORT PERSONNEL
+********************************************************/
+
+function nfcPassport(p){
+
+  const url=safeUrl(p.LIEN_NFC);
+
+  if(!url)return '';
+
+  return `<div class="nfc-card">
+
+    <div class="eyebrow">
+
+      ${t('Passeport NFC personnel')}
+
+    </div>
+
+    <h2>${esc(p.ID)}</h2>
+
+    <strong>${esc(p.PRENOM)} ${esc(p.NOM)}</strong>
+
+    <p>Votre compte est associé à ce lien NFC.</p>
+
+    <input id="personalNFC" readonly value="${esc(url)}">
+
+    <div class="actions">
+
+      ${btn('Copier mon lien NFC','copyNFC')}
+
+      <a class="btn secondary"
+        href="${esc(url)}"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        ${t('Ouvrir mon lien NFC')}
+
+      </a>
+
+    </div>
+
+    <div id="copyStatus" class="status"></div>
+
+  </div>`;
+}
+
+function member(){
+
+  if(!account?.profile){
+
+    authPage('login');
+
+    return;
+  }
+
+  const p=account.profile;
+
+  const certs=account.certifications||[];
+
+  const training=account.training||[];
+
+  app.innerHTML=`
+
+    <div class="panel">
+
+      <div class="eyebrow">EAH CLIMBING / ${esc(p.ID)}</div>
+
+      <h1>${esc(p.PRENOM)} ${esc(p.NOM)}</h1>
+
+      <p>${t(disciplineLabel(p.DISCIPLINE))}</p>
+
+      <div class="tags">
+
+        ${(p.badges||[]).map(b=>
+
+          colorTag(b.COULEUR)
+
+        ).join('')}
 
       </div>
 
-    `;
+      ${nfcPassport(p)}
 
-  }
+      <div class="stats">
 
-}
+        <div class="stat">
 
-function saveAccount(x,newRole){
+          <strong>${(p.badges||[]).length}</strong>
 
-  account = x;
-  session = x.session || '';
-  role = newRole;
+          <small>${t('Blasons')}</small>
 
-  profileTab = 'dashboard';
-  coachTab = 'queue';
+        </div>
 
-  token = '';
+        <div class="stat">
 
-  history.replaceState(
-    null,
-    '',
-    newRole==='coach'?'#coach':'#profil'
-  );
+          <strong>${certs.filter(c=>c.STATUT==='VALIDE').length}</strong>
 
-}
+          <small>${t('Certifications')}</small>
 
-/* ======================================================
-   CERTIFICATIONS PERSONNELLES
-====================================================== */
+        </div>
 
-function certCard(c,privateView=true){
+        <div class="stat">
 
-  return `<div class="result section-cert">
+          <strong>${trainingGroups(training,false).length}</strong>
 
-    <div class="eyebrow">
-      ${esc(date(c.DATE))}
+          <small>${t('Séances')}</small>
+
+        </div>
+
+      </div>
+
+      <div class="tabs">
+
+        ${[
+
+          ['dashboard','Tableau de bord'],
+
+          ['cert','Certifications'],
+
+          ['history','Historiques'],
+
+          ['account','Mon compte']
+
+        ].map(([id,label])=>btn(
+
+          label,'profileTab',id,
+
+          'secondary '+(profileTab===id?'selected':'')
+
+        )).join('')}
+
+        ${btn('Déconnexion','logout','','secondary')}
+
+      </div>
+
     </div>
 
-    <h3>${esc(c.TITRE)}</h3>
+    <div id="memberBody"></div>`;
 
-    ${colorTag(c.COULEUR)}
+  const box=$('#memberBody');
 
-    <span class="tag">${esc(c.COTATION)}</span>
-    <span class="tag">${esc(c.DISCIPLINE)}</span>
+  if(profileTab==='cert'){
 
-    ${privateView?`
+    box.innerHTML=`
 
-      <span class="tag">${esc(c.STATUT)}</span>
+      <div class="panel">
 
-      <p>${esc(c.COMMENTAIRE || '')}</p>
+        <h2>${t('Nouvelle certification')}</h2>
 
-      ${c.RETOUR?`
-        <p>Retour du coach : ${esc(c.RETOUR)}</p>
-      `:''}
+        ${certForm()}
 
-    `:''}
+      </div>`+
 
-    ${c.VIDEO?button(
-      'Voir la vidéo','video',c.VIDEO
-    ):''}
+      heading('Mes certifications')+
 
-    ${c.STATUT==='VALIDE' || !privateView?button(
-      'Certificat EAH',
-      privateView?'certificate':'publicCertificate',
-      c.ID
-    ):''}
+      (certs.filter(c=>!c.ARCHIVE_LE).map(c=>
 
-    ${privateView && !c.ARCHIVE_LE &&
-      ['VALIDE','REFUSE'].includes(c.STATUT)?button(
-      'Archiver','archiveCert',c.ID
-    ):''}
+        certCard(c,true)
 
-  </div>`;
+      ).join('')||empty());
 
+    updateCertOptions();
+
+  }else if(profileTab==='history'){
+
+    box.innerHTML=
+
+      heading('Séances')+
+
+      (trainingGroups(training,true).map(g=>
+
+        trainingCard(g,true)
+
+      ).join('')||empty())+
+
+      heading('Certifications')+
+
+      (certs.filter(c=>c.ARCHIVE_LE).map(c=>
+
+        certCard(c,true)
+
+      ).join('')||empty());
+
+  }else if(profileTab==='account'){
+
+    box.innerHTML=`<div class="panel">
+
+      <h2>${t('Mon compte')}</h2>
+
+      <p>${esc(p.EMAIL)}</p>
+
+      ${form(
+
+        'profileUpdate',
+
+        select(
+          'Discipline','discipline',DISCS,p.DISCIPLINE
+        )+
+
+        area(
+          'Présentation','description',p.PRESENTATION
+        )+
+
+        check(
+          'Rendre mon profil public',
+          'public',yes(p.PUBLICATION)
+        )
+
+      )}
+
+    </div>`;
+
+  }else{
+
+    const groups=trainingGroups(training,false);
+
+    box.innerHTML=
+
+      heading('Mes séances')+
+
+      (groups.filter(g=>g[0].TYPE==='SEANCE')
+
+        .map(g=>trainingCard(g)).join('')
+
+        ||empty('Aucune séance active.'))+
+
+      heading('Informations du coach')+
+
+      (groups.filter(g=>g[0].TYPE==='INFORMATION')
+
+        .map(g=>trainingCard(g)).join('')
+
+        ||empty('Aucune information active.'))+
+
+      heading('Mes certifications')+
+
+      (certs.filter(c=>!c.ARCHIVE_LE).map(c=>
+
+        certCard(c,true)
+
+      ).join('')||empty());
+  }
 }
+
+/********************************************************
+ CERTIFICATIONS PERSONNELLES
+********************************************************/
 
 function certForm(){
 
@@ -2553,17 +3508,24 @@ function certForm(){
 
     'submit',
 
-    select('Discipline','discipline',['bloc','voie'])+
+    select('Discipline','discipline',[
+
+      ['bloc','Bloc'],['voie','Voie']
+
+    ])+
 
     field('Nom du bloc ou de la voie','title','text','',true)+
 
     select('Cotation','grade',catalog.grades)+
 
-    select('Couleur du blason','color',COLORS)+
+    select('Couleur','color',COLORS)+
 
     select('Mode de réussite','mode',[
+
       ['FLASH','Flash'],
+
       ['APRES_TRAVAIL','Après travail']
+
     ])+
 
     field('Nombre d’essais','attempts','number','1',true)+
@@ -2578,2909 +3540,1600 @@ function certForm(){
     )+
 
     check(
-      'Autoriser la publication de la vidéo sur mon profil public.',
+      'Autoriser la publication de la vidéo.',
       'publicVideo'
     ),
 
     'Envoyer ma certification'
-
   );
-
 }
 
-/* ======================================================
-   SEANCES
-====================================================== */
+function updateCertOptions(){
 
-function trainingGroups(rows,archive=false){
-
-  const groups = new Map();
-
-  rows.filter(
-    r=>Boolean(r.ARCHIVE_LE)===archive
-  ).forEach(r=>{
-
-    if(!groups.has(r.ID_SEANCE)){
-      groups.set(r.ID_SEANCE,[]);
-    }
-
-    groups.get(r.ID_SEANCE).push(r);
-
-  });
-
-  return [...groups.values()];
-
-}
-
-function trainingCard(group,archive=false){
-
-  const r = group[0];
-
-  return `<div class="panel ${
-    r.TYPE==='SEANCE'
-      ?'section-session'
-      :'section-info'
-  }">
-
-    <div class="eyebrow">
-      ${esc(r.TYPE)} / ${esc(date(r.DATE))}
-    </div>
-
-    <h2>${esc(r.TITRE)}</h2>
-
-    ${group.map(x=>`
-
-      <div class="result">
-
-        <h3>${esc(x.EXERCICE)}</h3>
-
-        <p>${esc(x.REPETITIONS)}</p>
-
-        <p>${esc(x.CONSEIL)}</p>
-
-        ${x.URL_VIDEO?button(
-          'Voir la vidéo','video',x.URL_VIDEO
-        ):''}
-
-        ${x.RESULTAT?`
-
-          <strong class="${
-            x.RESULTAT==='REUSSI'?'good':'bad'
-          }">
-
-            ${x.RESULTAT==='REUSSI'
-              ?'✓ Réussi'
-              :'✕ Non réussi'}
-
-          </strong>
-
-        `:''}
-
-        ${x.TYPE==='SEANCE' && !archive?form(
-
-          'feedback',
-
-          select('Résultat','result',[
-            ['','Choisir'],
-            ['REUSSI','✓ Réussi'],
-            ['NON REUSSI','✕ Non réussi']
-          ],x.RESULTAT)+
-
-          area('Mon commentaire','comment',x.COMMENTAIRE),
-
-          'Enregistrer',
-          x.ID
-
-        ):`<p>${esc(x.COMMENTAIRE || '')}</p>`}
-
-      </div>
-
-    `).join('')}
-
-    ${!archive?button(
-      r.TYPE==='SEANCE'
-        ?'Terminer et archiver'
-        :'Marquer comme lu',
-      'archiveTraining',
-      r.ID_SEANCE
-    ):''}
-
-  </div>`;
-
-}
-
-/* ======================================================
-   ESPACE GRIMPEUR
-====================================================== */
-
-function member(){
-
-  if(!account?.profile){
-
-    authPage('login');
-    return;
-
-  }
-
-  const p = account.profile;
-
-  const certs = account.certifications || [];
-
-  const training = account.training || [];
-
-  app.innerHTML = `
-
-    <div class="panel">
-
-      <div class="eyebrow">
-        PASSEPORT NUMÉRIQUE / ${esc(p.ID)}
-      </div>
-
-      <h1>${esc(p.PRENOM)} ${esc(p.NOM)}</h1>
-
-      ${(p.badges || []).map(b=>
-        colorTag(b.COULEUR)+
-        `<span class="tag">${esc(b.DISCIPLINE)}</span>`
-      ).join('')}
-
-      <div class="tabs">
-
-        ${[
-          ['dashboard','Tableau de bord'],
-          ['cert','Certifications'],
-          ['history','Historiques'],
-          ['account','Mon compte']
-        ].map(([k,t])=>button(
-          t,'profileTab',k,
-          'secondary '+(profileTab===k?'selected':'')
-        )).join('')}
-
-        ${button('Déconnexion','logout')}
-
-      </div>
-
-    </div>
-
-    <div id="memberBody"></div>
-
-  `;
-
-  const box = $('#memberBody');
-
-  if(profileTab==='cert'){
-
-    box.innerHTML = `
-
-      <div class="panel section-cert">
-
-        <h2>Nouvelle certification</h2>
-
-        ${certForm()}
-
-      </div>
-
-      <div class="panel">
-
-        <h2>Mes demandes</h2>
-
-        ${certs.filter(c=>!c.ARCHIVE_LE)
-          .map(c=>certCard(c)).join('') || empty()}
-
-      </div>
-
-    `;
-
-    const f = box.querySelector('form[data-form="submit"]');
-
-    f.querySelector('[name=discipline]').onchange = ()=>{
-
-      const disc = f.querySelector('[name=discipline]').value;
-
-      const options = [
-        ['FLASH','Flash'],
-        ['APRES_TRAVAIL','Après travail']
-      ];
-
-      if(disc==='voie'){
-        options.unshift(['A_VUE','À vue']);
-      }
-
-      f.querySelector('[name=mode]').innerHTML =
-        optionList(options);
-
-    };
-
-  }else if(profileTab==='history'){
-
-    box.innerHTML = `
-
-      <h2>Historique des séances et informations</h2>
-
-      ${trainingGroups(training,true)
-        .map(g=>trainingCard(g,true)).join('') || empty()}
-
-      <h2>Historique des certifications</h2>
-
-      ${certs.filter(c=>c.ARCHIVE_LE)
-        .map(c=>certCard(c)).join('') || empty()}
-
-    `;
-
-  }else if(profileTab==='account'){
-
-    box.innerHTML = `
-
-      <div class="panel">
-
-        <h2>Mon compte</h2>
-
-        <p>${esc(p.EMAIL)}</p>
-
-        ${form(
-          'profileUpdate',
-
-          select('Discipline','discipline',DISCS,p.DISCIPLINE)+
-
-          area('Présentation','description',p.PRESENTATION)+
-
-          check(
-            'Rendre mon profil public',
-            'public',
-            yes(p.PUBLICATION)
-          )
-        )}
-
-      </div>
-
-    `;
-
-  }else{
-
-    const activeTraining = trainingGroups(training);
-
-    box.innerHTML = `
-
-      <h2>Mes séances</h2>
-
-      ${activeTraining.filter(g=>g[0].TYPE==='SEANCE')
-        .map(g=>trainingCard(g)).join('') ||
-        empty('Aucune séance active.')}
-
-      <h2>Informations du coach</h2>
-
-      ${activeTraining.filter(g=>g[0].TYPE==='INFORMATION')
-        .map(g=>trainingCard(g)).join('') ||
-        empty('Aucune information active.')}
-
-      <h2>Mes certifications</h2>
-
-      ${certs.filter(c=>!c.ARCHIVE_LE)
-        .map(c=>certCard(c)).join('') ||
-        empty('Aucune certification active.')}
-
-    `;
-
-  }
-
-}
-
-/* ======================================================
-   ESPACE COACH
-====================================================== */
-
-async function openCoach(arg,epoch){
-
-  if(!arg && role==='coach' && account){
-
-    coach();
-    return;
-
-  }
-
-  if(!arg){
-
-    app.innerHTML = `
-
-      <div class="panel">
-
-        <h2>Accès coach NFC</h2>
-
-        <p>
-          Scannez votre carte coach personnelle.
-          Ne communiquez jamais son lien.
-        </p>
-
-      </div>
-
-    `;
-
-    return;
-
-  }
-
-  app.innerHTML = `
-
-    <div class="loading">
-      Vérification de la carte coach…
-    </div>
-
-  `;
-
-  try{
-
-    const t = decodeURIComponent(arg)
-      .trim()
-      .toLowerCase();
-
-    if(!/^[a-f0-9]{32,64}$/.test(t)){
-      throw Error('Lien coach invalide.');
-    }
-
-    const x = await post(
-      'coachEnter',
-      {},
-      {token:t}
-    );
-
-    if(epoch!==routeVersion)return;
-
-    saveAccount(x,'coach');
-
-    coach();
-
-  }catch(e){
-
-    if(epoch!==routeVersion)return;
-
-    app.innerHTML = `
-
-      <div class="panel">
-
-        <h2>Accès coach indisponible</h2>
-
-        <p>${esc(e.message)}</p>
-
-        ${button('Réessayer','retry')}
-
-      </div>
-
-    `;
-
-  }
-
-}
-
-function coach(){
-
-  if(!account?.coach)return;
-
-  const people = account.athletes || [];
-
-  const queue = account.queue || [];
-
-  const requests = account.requests || [];
-
-  const personOptions = people.map(
-    p=>[p.ID,p.PRENOM+' '+p.NOM]
-  );
-
-  app.innerHTML = `
-
-    <div class="panel">
-
-      <div class="eyebrow">
-        EAH / ADMINISTRATION SPORTIVE
-      </div>
-
-      <h1>${esc(account.coach.NOM)}</h1>
-
-      <div class="stats">
-
-        ${[
-          [people.length,'Grimpeurs'],
-          [queue.length,'Certifications'],
-          [requests.length,'Demandes de compte']
-        ].map(([n,t])=>`
-
-          <div class="stat">
-            <strong>${n}</strong>
-            <small>${esc(t)}</small>
-          </div>
-
-        `).join('')}
-
-      </div>
-
-      <div class="tabs">
-
-        ${[
-          ['queue','Certifications'],
-          ['badges','Blasons'],
-          ['training','Séances'],
-          ['accounts','Comptes'],
-          ['follow','Suivi']
-        ].map(([k,t])=>button(
-          t,'coachTab',k,
-          'secondary '+(coachTab===k?'selected':'')
-        )).join('')}
-
-        ${button('Déconnexion','logout')}
-
-      </div>
-
-    </div>
-
-    <div id="coachBody"></div>
-
-  `;
-
-  const box = $('#coachBody');
-
-  if(coachTab==='queue'){
-
-    box.innerHTML = `
-
-      <h2>Certifications à valider</h2>
-
-      ${queue.map(c=>{
-
-        const p = people.find(
-          x=>x.ID===c.ID_PROFIL
-        ) || {};
-
-        return `<div class="panel section-cert">
-
-          <h3>${esc(c.TITRE)}</h3>
-
-          <p>${esc(p.PRENOM)} ${esc(p.NOM)}</p>
-
-          ${colorTag(c.COULEUR)}
-
-          <span class="tag">${esc(c.COTATION)}</span>
-
-          <p>${esc(c.MODE)} · ${esc(c.ESSAIS)} essai(s)</p>
-
-          <p>${esc(c.COMMENTAIRE)}</p>
-
-          ${button('Voir la vidéo','video',c.VIDEO)}
-
-          ${form(
-
-            'coachDecision',
-
-            (catalog.criteria[c.DISCIPLINE] || [])
-              .map((t,i)=>check(t,'c'+i)).join('')+
-
-            select('Décision','status',[
-              ['VALIDE','Valider'],
-              ['REFUSE','Refuser']
-            ])+
-
-            area('Retour au grimpeur','feedback'),
-
-            'Enregistrer la décision',
-
-            c.ID
-
-          )}
-
-        </div>`;
-
-      }).join('') ||
-        empty('Aucune certification en attente.')}
-
-    `;
-
-  }else if(coachTab==='badges'){
-
-    box.innerHTML = `
-
-      <div class="panel">
-
-        <h2>Attribuer un blason</h2>
-
-        ${people.length?form(
-
-          'coachBadge',
-
-          select('Grimpeur','profileId',personOptions)+
-
-          select('Discipline','discipline',['bloc','voie'])+
-
-          select('Couleur','color',COLORS),
-
-          'Attribuer'
-
-        ):empty('Aucun grimpeur actif.')}
-
-      </div>
-
-    `;
-
-  }else if(coachTab==='training'){
-
-    box.innerHTML = `
-
-      <div class="panel">
-
-        <h2>Transmettre une séance ou une information</h2>
-
-        ${people.length?form(
-
-          'coachSend',
-
-          select('Grimpeur','profileId',personOptions)+
-
-          select('Type','type',[
-            ['SEANCE','Séance'],
-            ['INFORMATION','Information']
-          ])+
-
-          field('Titre','title','text','',true)+
-
-          area(
-            'Une ligne par exercice : exercice | répétitions | conseil | URL vidéo',
-            'exercises'
-          )+
-
-          area('Texte de l’information','info'),
-
-          'Transmettre'
-
-        ):empty('Aucun grimpeur actif.')}
-
-      </div>
-
-    `;
-
-  }else if(coachTab==='accounts'){
-
-    box.innerHTML = `
-
-      <h2>Demandes de compte</h2>
-
-      ${requests.map(q=>`
-
-        <div class="panel">
-
-          <h3>${esc(q.TYPE)}</h3>
-
-          <p>${esc(q.PRENOM)} ${esc(q.NOM)}</p>
-
-          <p>${esc(q.EMAIL)}</p>
-
-          <p>${esc(q.PAIEMENT)}</p>
-
-          ${button('Approuver','approveAccount',q.ID)}
-
-          ${button('Refuser','refuseAccount',q.ID)}
-
-        </div>
-
-      `).join('') || empty('Aucune demande en attente.')}
-
-      <h2>Grimpeurs et accès</h2>
-
-      ${people.map(p=>`
-
-        <div class="result">
-
-          <h3>${esc(p.PRENOM)} ${esc(p.NOM)}</h3>
-
-          <p>${esc(p.EMAIL)}</p>
-
-          <p>${p.blocked
-            ?'Connexion bloquée'
-            :'Accès disponible'}</p>
-
-          ${button('Débloquer','coachUnlock',p.ID)}
-
-        </div>
-
-      `).join('')}
-
-    `;
-
-  }else{
-
-    box.innerHTML = `
-
-      <h2>Suivi des exercices</h2>
-
-      ${(account.training || []).map(r=>{
-
-        const p = people.find(
-          x=>x.ID===r.ID_PROFIL
-        ) || {};
-
-        return `<div class="result">
-
-          <strong>
-            ${esc(p.PRENOM)} ${esc(p.NOM)}
-          </strong>
-
-          <h3>${esc(r.TITRE)}</h3>
-
-          <p>${esc(r.EXERCICE)}</p>
-
-          <strong class="${
-            r.RESULTAT==='REUSSI'
-              ?'good'
-              :r.RESULTAT==='NON REUSSI'?'bad':''
-          }">
-
-            ${esc(r.RESULTAT || 'À réaliser')}
-
-          </strong>
-
-          <p>${esc(r.COMMENTAIRE)}</p>
-
-        </div>`;
-
-      }).join('') || empty('Aucun exercice enregistré.')}
-
-    `;
-
-  }
-
-}
-
-/* ======================================================
-   MENTIONS LEGALES
-====================================================== */
-
-function legal(privacy=false){
-
-  const l = catalog.legal || {};
-
-  app.innerHTML = `
-
-    <div class="panel">
-
-      <div class="eyebrow">EAH / INFORMATIONS</div>
-
-      <h1>${privacy?'Confidentialité':'Mentions légales'}</h1>
-
-      ${privacy?`
-
-        <p>
-          Les données personnelles sont utilisées pour
-          la gestion des profils, des séances et certifications.
-        </p>
-
-        <p>
-          La publication des profils est facultative.
-          Les vidéos personnelles nécessitent une
-          autorisation distincte.
-        </p>
-
-        <p>
-          Les lecteurs externes sont soumis à leurs
-          propres conditions et règles de confidentialité.
-        </p>
-
-        <p>
-          Contact pour l’exercice de vos droits :
-          ${esc(l.CONTACT || 'goin.eah@gmail.com')}
-        </p>
-
-        ${detail(
-          'Durée de conservation',
-          l.CONSERVATION || 'À compléter'
-        )}
-
-      `:`
-
-        <div class="details">
-
-          ${detail('Éditeur',l.EDITEUR || 'Emeric GOIN — EAH Conformité')}
-
-          ${detail('Statut juridique',l.STATUT_JURIDIQUE || 'À compléter')}
-
-          ${detail('Adresse',l.ADRESSE || 'À compléter')}
-
-          ${detail('SIREN',l.SIREN || 'À compléter')}
-
-          ${detail('Téléphone',l.TELEPHONE)}
-
-          ${detail('Contact',l.CONTACT || 'goin.eah@gmail.com')}
-
-          ${detail('Hébergeur',l.HEBERGEUR || 'À compléter')}
-
-          ${detail('Adresse hébergeur',l.HEBERGEUR_ADRESSE)}
-
-          ${detail('Téléphone hébergeur',l.HEBERGEUR_TELEPHONE)}
-
-          ${detail('Médiateur',l.MEDIATEUR)}
-
-        </div>
-
-        <p>Site réalisé par EAH Conformité.</p>
-
-        <p>
-          Le référentiel EAH Climbing est interne.
-          Aucun paiement bancaire réel n’est effectué
-          depuis cette version.
-        </p>
-
-      `}
-
-    </div>
-
-  `;
-
-}
-
-/* ======================================================
-   NAVIGATION
-====================================================== */
-
-async function render(){
-
-  const epoch = ++routeVersion;
-
-  const parts = location.hash.slice(1).split('/');
-
-  const id = parts[0] || 'accueil';
-
-  const arg = parts[1] || '';
-
-  items.clear();
-
-  $('#nav').innerHTML = NAV.map(([k,t])=>`
-
-    <a href="#${k}" class="${id===k?'active':''}">
-
-      ${esc(t)}
-
-    </a>
-
-  `).join('');
-
-  $('#nav').classList.remove('open');
-
-  $('#menu').setAttribute('aria-expanded','false');
-
-  if(id!=='profil' || !arg){
-    token = '';
-  }
-
-  if(id==='accueil'){
-
-    home();
-
-  }else if(id==='disciplines'){
-
-    app.innerHTML = hero(id)+cards(
-      catalog.DISCIPLINES,'discipline','five'
-    );
-
-  }else if(id==='blasons'){
-
-    app.innerHTML = hero(id)+cards(
-      catalog.BLAZONS,'blazon','four'
-    );
-
-  }else if(id==='certifications'){
-
-    certifications();
-
-  }else if(id==='population'){
-
-    population();
-
-  }else if(id==='blocs'){
-
-    filtersPage(id,catalog.NOS_BLOCS,'bloc');
-
-  }else if(id==='videos'){
-
-    filtersPage(id,catalog.VIDEOS,'video');
-
-  }else if(id==='actualites'){
-
-    filtersPage(
-      id,
-      [...catalog.ACTUALITES].reverse(),
-      'actualite'
-    );
-
-  }else if(id==='boutique'){
-
-    filtersPage(id,catalog.BOUTIQUE,'article');
-
-  }else if(id==='profil'){
-
-    if(arg==='creation'){
-
-      authPage('register');
-
-    }else if(arg){
-
-      await openNFC(arg,epoch);
-
-    }else if(role==='member' && account){
-
-      member();
-
-    }else{
-
-      authPage(authMode==='claim'?'login':authMode);
-
-    }
-
-  }else if(id==='coach'){
-
-    await openCoach(arg,epoch);
-
-  }else if(id==='mentions' || id==='confidentialite'){
-
-    legal(id==='confidentialite');
-
-  }else{
-
-    home();
-
-  }
-
-  hydrateImages();
-
-}
-
-/* ======================================================
-   FORMULAIRES
-====================================================== */
-
-document.addEventListener('submit',async e=>{
-
-  const f = e.target.closest('form[data-form]');
+  const f=app.querySelector('form[data-form="submit"]');
 
   if(!f)return;
 
-  e.preventDefault();
+  const disc=f.elements.discipline.value;
 
-  const action = f.dataset.form;
+  const grade=f.elements.grade.value;
 
-  const d = formData(f);
+  const mode=f.elements.mode;
 
-  const status = f.querySelector('.status');
+  const oldMode=mode.value;
 
-  const submit = f.querySelector('[type=submit]');
+  const modes=disc==='voie'
 
-  const epoch = routeVersion;
+    ?[
+      ['A_VUE','À vue'],
+      ['FLASH','Flash'],
+      ['APRES_TRAVAIL','Après travail']
+    ]
 
-  if(submit.disabled)return;
+    :[
+      ['FLASH','Flash'],
+      ['APRES_TRAVAIL','Après travail']
+    ];
 
-  submit.disabled = true;
+  mode.innerHTML=modes.map(([v,label])=>`
 
-  status.className = 'status';
-  status.textContent = 'En cours…';
+    <option value="${v}"
+      ${oldMode===v?'selected':''}>
 
-  try{
+      ${t(label)}
 
-    if(action==='search'){
+    </option>
 
-      const x = await get({
-        action:'search',
-        ...d
-      });
+  `).join('');
 
-      if(epoch===routeVersion && f.isConnected){
+  const g=GRADES.indexOf(grade);
 
-        populationResults(x.items || []);
+  const color=f.elements.color;
 
-        status.textContent = 'Recherche terminée.';
+  const oldColor=color.value;
 
-      }
+  color.innerHTML=COLORS.filter((c,i)=>
 
-      return;
+    g>=GRADES.indexOf(BOUNDS[i][0])&&
 
-    }
+    g<=GRADES.indexOf(BOUNDS[i][1])
 
-    if(f.dataset.id){
-      d.id = f.dataset.id;
-    }
+  ).map(c=>`
 
-    if(action==='submit'){
+    <option value="${esc(c)}"
+      ${c===oldColor?'selected':''}>
 
-      d.attempts = Number(d.attempts);
-      d.requestId = certRequest;
+      ${t(c)}
 
-    }
+    </option>
 
-    if(action==='coachDecision'){
+  `).join('');
 
-      d.criteria = [0,1,2,3].map(
-        i=>d['c'+i]===true
-      );
+  if(['FLASH','A_VUE'].includes(mode.value)){
 
-    }
-
-    if(action==='feedback' && !d.result){
-
-      throw Error('Choisissez un résultat.');
-
-    }
-
-    if(action==='coachSend'){
-
-      d.items = text(d.exercises)
-        .split('\n')
-        .filter(x=>x.trim())
-        .map(line=>{
-
-          const [
-            exercise,
-            reps='',
-            advice='',
-            video=''
-          ] = line.split('|').map(x=>x.trim());
-
-          return {exercise,reps,advice,video};
-
-        });
-
-    }
-
-    const x = await post(action,d);
-
-    if(action==='submit'){
-      certRequest = randomId();
-    }
-
-    if(epoch!==routeVersion || !f.isConnected){
-      return;
-    }
-
-    if(['login','activate','reset'].includes(action)){
-
-      saveAccount(x,'member');
-
-      await render();
-
-    }else if(action==='claim'){
-
-      authPage('activate');
-
-      app.querySelector('[name=email]').value = d.email;
-
-      app.querySelector('.status').textContent =
-        'Code envoyé. Consultez votre messagerie.';
-
-    }else if(['register','forgot'].includes(action)){
-
-      status.textContent =
-        x.message || 'Demande enregistrée.';
-
-    }else if(x.profile || x.coach){
-
-      account = x;
-      session = x.session || session;
-
-      await render();
-
-    }else{
-
-      status.textContent = 'Enregistrement effectué.';
-
-    }
-
-  }catch(err){
-
-    status.className = 'status bad';
-
-    status.textContent =
-      err.message || 'Opération indisponible.';
-
-  }finally{
-
-    submit.disabled = false;
-
+    f.elements.attempts.value='1';
   }
+}
 
-});
+function certCard(c,own){
 
-/* ======================================================
-   CERTIFICATS
-====================================================== */
+  const key=registerItem('CERT',c);
 
-function showCertificate(c,name){
+  return `<article class="panel">
 
-  if(!c){
+    <div class="eyebrow">
 
-    showModal('<p>Certificat indisponible.</p>');
-    return;
-
-  }
-
-  showModal(`
-
-    <div class="panel">
-
-      <div class="eyebrow">
-        CERTIFICATION INTERNE EAH
-      </div>
-
-      <h1>Certificat de performance</h1>
-
-      <h2>${esc(name)}</h2>
-
-      <h3>${esc(c.TITRE)}</h3>
-
-      ${colorTag(c.COULEUR)}
-
-      <p>Cotation : ${esc(c.COTATION)}</p>
-
-      <p>Discipline : ${esc(c.DISCIPLINE)}</p>
-
-      <p>Date : ${esc(date(c.DATE_DECISION))}</p>
-
-      <p>Référence : ${esc(c.ID)}</p>
-
-      <p>
-        Validation interne EAH Climbing.
-        Ne constitue pas un diplôme ou une
-        homologation officielle.
-      </p>
-
-      ${button('Imprimer / PDF','print')}
+      ${esc(date(c.DATE))} / ${t(disciplineLabel(c.DISCIPLINE))}
 
     </div>
 
-  `);
+    <h3>${esc(c.TITRE||'Certification EAH')}</h3>
 
-}
+    <div class="tags">
 
-/* ======================================================
-   ACTIONS BOUTONS
-====================================================== */
+      ${colorTag(c.COULEUR)}
 
-document.addEventListener('click',async e=>{
+      <span class="tag">${esc(c.COTATION)}</span>
 
-  const b = e.target.closest('[data-act]');
+      ${c.STATUT?`
 
-  if(!b)return;
-
-  const a = b.dataset.act;
-
-  const id = b.dataset.id || '';
-
-  try{
-
-    if(a==='detail'){
-
-      openItem(id);
-      return;
-
-    }
-
-    if(a==='enlarge'){
-
-      const r = items.get(id);
-
-      if(r){
-
-        await enlarge(
-          r.IMAGE,
-          r.TITRE || r.COULEUR || 'EAH'
-        );
-
-      }
-
-      return;
-
-    }
-
-    if(a==='video'){
-
-      openVideo(id);
-      return;
-
-    }
-
-    if(a==='allowVideo'){
-
-      setVideoConsent(true);
-
-      openVideo(id);
-
-      return;
-
-    }
-
-    if(a==='preferences'){
-
-      showModal(`
-
-        <h2>Préférences vidéo</h2>
-
-        <p>
-          Vous pouvez autoriser ou refuser les lecteurs
-          vidéo externes.
-        </p>
-
-        <p>
-          Préférence actuelle :
-          ${videoConsent?'Autorisé':'Non autorisé'}
-        </p>
-
-        ${button('Autoriser','consentYes')}
-
-        ${button('Refuser','consentNo')}
-
-      `);
-
-      return;
-
-    }
-
-    if(a==='consentYes' || a==='consentNo'){
-
-      setVideoConsent(a==='consentYes');
-
-      modal.close();
-
-      if(isPublicPage())await render();
-
-      return;
-
-    }
-
-    if(a==='retry'){
-
-      await render();
-      return;
-
-    }
-
-    if(a==='auth'){
-
-      authPage(id);
-      return;
-
-    }
-
-    if(a==='profileTab'){
-
-      profileTab = id;
-      member();
-      return;
-
-    }
-
-    if(a==='coachTab'){
-
-      coachTab = id;
-      coach();
-      return;
-
-    }
-
-    if(a==='logout'){
-
-      const oldSession = session;
-
-      account = null;
-      session = '';
-      role = '';
-      token = '';
-      authMode = 'login';
-
-      history.replaceState(null,'','#profil');
-
-      await render();
-
-      try{
-
-        await fetchJSON(API_URL,{
-          method:'POST',
-          headers:{
-            'Content-Type':'text/plain;charset=UTF-8'
-          },
-          body:JSON.stringify({
-            action:'logout',
-            data:{},
-            session:oldSession,
-            token:''
-          })
-        });
-
-      }catch(e){}
-
-      return;
-
-    }
-
-    if(a==='certificate'){
-
-      const c = (account?.certifications || [])
-        .find(x=>x.ID===id && x.STATUT==='VALIDE');
-
-      const p = account?.profile || {};
-
-      showCertificate(
-        c,
-        text(p.PRENOM+' '+p.NOM)
-      );
-
-      return;
-
-    }
-
-    if(a==='publicCertificate'){
-
-      const c = publicCerts.get(id);
-
-      showCertificate(c,c?.person || '');
-
-      return;
-
-    }
-
-    if(a==='print'){
-
-      window.print();
-      return;
-
-    }
-
-    b.disabled = true;
-
-    const epoch = routeVersion;
-
-    let x;
-
-    if(a==='archiveTraining' || a==='archiveCert'){
-
-      x = await post(a,{id});
-
-    }else if(a==='coachUnlock'){
-
-      x = await post(a,{profileId:id});
-
-    }else if(a==='approveAccount'){
-
-      if(!confirm(
-        'Avez-vous vérifié la demande et l’identité du titulaire si nécessaire ?'
-      )){
-        return;
-      }
-
-      x = await post('coachAccount',{
-        id,
-        approve:true,
-        checked:true
-      });
-
-    }else if(a==='refuseAccount'){
-
-      if(!confirm('Refuser cette demande ?')){
-        return;
-      }
-
-      x = await post('coachAccount',{
-        id,
-        approve:false
-      });
-
-    }
-
-    if(epoch===routeVersion && x && (x.profile || x.coach)){
-
-      account = x;
-      session = x.session || session;
-
-      await render();
-
-    }
-
-  }catch(err){
-
-    showModal(`
-
-      <h2>Information</h2>
-
-      <p>${esc(err.message)}</p>
-
-    `);
-
-  }finally{
-
-    b.disabled = false;
-
-  }
-
-});
-
-/* ======================================================
-   MENU MOBILE
-====================================================== */
-
-$('#menu').onclick = ()=>{
-
-  const open = $('#nav').classList.toggle('open');
-
-  $('#menu').setAttribute(
-    'aria-expanded',
-    String(open)
-  );
-
-};
-
-/* ======================================================
-   BOUTON ACTUALISER
-====================================================== */
-
-$('#refresh').onclick = async()=>{
-
-  await sync(true);
-
-  try{
-
-    if(currentPage()==='profil'){
-
-      if(role==='member' && account){
-
-        account = await post('member');
-
-        await render();
-
-      }else if(!app.querySelector('form')){
-
-        await render();
-
-      }
-
-    }else if(currentPage()==='coach'){
-
-      if(role==='coach' && account){
-
-        account = await post('coachRead');
-
-      }
-
-      await render();
-
-    }else if(currentPage()==='population'){
-
-      await render();
-
-    }
-
-  }catch(e){
-
-    showModal('<p>'+esc(e.message)+'</p>');
-
-  }
-
-};
-
-/* ======================================================
-   CHANGEMENT DE PAGE
-====================================================== */
-
-window.addEventListener('hashchange',()=>{
-
-  if(modal.open)modal.close();
-
-  window.scrollTo(0,0);
-
-  render().catch(handleError);
-
-});
-
-function handleError(e){
-
-  console.error('EAH CLIMBING',e);
-
-  $('#sync').textContent =
-    'Un problème est survenu. Utilisez Actualiser.';
-
-}
-
-/* ======================================================
-   DEMARRAGE IMMEDIAT
-====================================================== */
-
-
-/* ======================================================
-   EAH CLIMBING
-   FICHES COMPLETES / PERFORMANCE / MULTILINGUE
-====================================================== */
-
-const EAH_STYLE = document.createElement('style');
-
-EAH_STYLE.textContent = `
-
-.eah-language{
-  width:auto;
-  min-width:90px;
-  max-width:135px;
-  padding:10px;
-  font-size:14px;
-  background:#203a2e;
-  color:#f7f3e8;
-  border:1px solid #395247;
-  border-radius:9px;
-}
-
-.eah-sheet-layout{
-  display:grid;
-  grid-template-columns:1.05fr 1fr;
-  gap:25px;
-  align-items:start;
-}
-
-.eah-sheet-photo{
-  min-width:0;
-}
-
-.eah-sheet-photo .media{
-  height:clamp(260px,45vh,490px);
-  border-radius:12px;
-  background:#102019;
-}
-
-.eah-sheet-photo .media img{
-  object-fit:contain!important;
-  padding:5px;
-}
-
-.eah-sheet-photo.expanded{
-  grid-column:1/-1;
-}
-
-.eah-sheet-photo.expanded .media{
-  height:68vh;
-}
-
-.eah-sheet-photo.expanded .media img{
-  object-fit:contain!important;
-}
-
-.eah-sheet-info{
-  min-width:0;
-}
-
-.eah-sheet-info p{
-  white-space:pre-line;
-  line-height:1.65;
-}
-
-.eah-sheet-info .details{
-  grid-template-columns:1fr;
-}
-
-.eah-criteria{
-  padding:17px;
-  margin:12px 0;
-  background:#203a2e;
-  border:1px solid #395247;
-  border-left:4px solid #dfc58e;
-  border-radius:10px;
-}
-
-.eah-criteria strong{
-  color:#dfc58e;
-}
-
-.eah-criteria p{
-  margin:8px 0 0;
-  white-space:pre-line;
-}
-
-.eah-item-video{
-  margin-top:25px;
-  padding-top:18px;
-  border-top:1px solid #395247;
-}
-
-.eah-item-video iframe{
-  width:100%;
-  aspect-ratio:16/9;
-}
-
-.eah-item-video video{
-  width:100%;
-}
-
-dialog{
-  width:min(95vw,1150px);
-  max-height:94vh;
-}
-
-.modal-top{
-  position:sticky;
-  top:-25px;
-  padding:12px 0;
-  background:#192c23;
-  z-index:5;
-}
-
-.media{
-  contain:layout paint;
-}
-
-.detail{
-  white-space:normal;
-}
-
-.detail small{
-  margin-bottom:5px;
-}
-
-@media(max-width:850px){
-
-  .eah-sheet-layout{
-    grid-template-columns:1fr;
-    gap:15px;
-  }
-
-  .eah-sheet-photo .media{
-    height:38vh;
-    min-height:220px;
-  }
-
-  .eah-sheet-photo.expanded .media{
-    height:65vh;
-  }
-
-  .modal-top{
-    top:-16px;
-  }
-
-  .header-inner{
-    gap:8px;
-  }
-
-  .eah-language{
-    font-size:12px;
-    min-width:72px;
-    max-width:95px;
-    padding:9px 5px;
-  }
-
-}
-
-@media(max-width:420px){
-
-  .brand{
-    gap:6px;
-  }
-
-  .brand strong{
-    font-size:23px;
-  }
-
-  .brand svg{
-    width:25px;
-  }
-
-  .brand small{
-    letter-spacing:2px;
-    font-size:8px;
-  }
-
-  #menu{
-    padding:9px 12px;
-    font-size:13px;
-  }
-
-}
-
-`;
-
-document.head.appendChild(EAH_STYLE);
-
-/* ======================================================
-   FICHES COMPLETES
-   Une photo cliquable ouvre toujours la fiche entiere.
-====================================================== */
-
-const EAH_originalCards = cards;
-
-cards = function(rows,type,cls=''){
-
-  return EAH_originalCards(rows,type,cls)
-    .replace(
-      /data-act="enlarge"/g,
-      'data-act="detail"'
-    );
-
-};
-
-openItem = function(key){
-
-  const r = items.get(key);
-
-  if(!r)return;
-
-  const title =
-    r.TITRE || r.COULEUR || 'EAH Climbing';
-
-  const description =
-    r.DESCRIPTION || r.TEXTE || '';
-
-  showModal(`
-
-    <div id="eahFullItem">
-
-      <div class="eyebrow">
-        EAH / CLIMBING
-      </div>
-
-      <h2>${esc(title)}</h2>
-
-      <div class="eah-sheet-layout">
-
-        ${r.IMAGE?`
-
-          <div class="eah-sheet-photo">
-
-            ${media(r.IMAGE,title,true)}
-
-            <div class="actions">
-
-              <button
-                type="button"
-                class="btn secondary small"
-                data-eah-zoom="1">
-
-                Agrandir la photo
-
-              </button>
-
-            </div>
-
-          </div>
-
-        `:''}
-
-        <div class="eah-sheet-info">
-
-          ${r.COULEUR?colorTag(r.COULEUR):''}
-
-          ${r.COTATION?`
-            <span class="tag">
-              ${esc(r.COTATION)}
-            </span>
-          `:''}
-
-          ${r.COTATIONS?`
-            <span class="tag">
-              ${esc(r.COTATIONS)}
-            </span>
-          `:''}
-
-          ${description?`
-
-            <h3>Description</h3>
-
-            <p>${esc(description)}</p>
-
-          `:''}
-
-          <div class="details">
-
-            ${detail('Discipline',r.DISCIPLINE)}
-
-            ${detail('Cotation',r.COTATION||r.COTATIONS)}
-
-            ${detail('Salle',r.SALLE)}
-
-            ${detail('Ouvreur',r.OUVREUR)}
-
-            ${detail('Couleur des prises',r.COULEUR_PRISES)}
-
-            ${detail('Date',date(r.DATE))}
-
-          </div>
-
-          ${r.CRITERES_BLOC?`
-
-            <div class="eah-criteria">
-
-              <strong>Critères de réussite — Bloc</strong>
-
-              <p>${esc(r.CRITERES_BLOC)}</p>
-
-            </div>
-
-          `:''}
-
-          ${r.CRITERES_VOIE?`
-
-            <div class="eah-criteria">
-
-              <strong>Critères de réussite — Voie</strong>
-
-              <p>${esc(r.CRITERES_VOIE)}</p>
-
-            </div>
-
-          `:''}
-
-          ${r._type==='article'?`
-
-            <div class="price">
-              ${esc(r.PRIX_EUR)} €
-            </div>
-
-            <a class="btn"
-              href="mailto:goin.eah@gmail.com?subject=${encodeURIComponent(
-                'EAH Climbing - '+title
-              )}">
-
-              Demander des informations
-
-            </a>
-
-          `:''}
-
-        </div>
-
-      </div>
-
-      ${r.URL_VIDEO?`
-
-        <div class="eah-item-video"
-          data-video-url="${esc(safeUrl(r.URL_VIDEO))}">
-
-          <h3>Vidéo</h3>
-
-          ${videoHTML(r.URL_VIDEO)}
-
-        </div>
+        <span class="tag">${t(statusLabel(c.STATUT))}</span>
 
       `:''}
 
     </div>
 
-  `);
+    <div class="details">
 
-  EAH_scheduleTranslation();
+      ${detail('Mode',c.MODE)}
 
-};
+      ${detail('Nombre d’essais',c.ESSAIS)}
 
-/* ======================================================
-   AGRANDISSEMENT SANS MASQUER LES INFORMATIONS
-====================================================== */
+    </div>
 
-document.addEventListener('click',e=>{
+    ${c.COMMENTAIRE?`<p>${esc(c.COMMENTAIRE)}</p>`:''}
 
-  const zoom = e.target.closest('[data-eah-zoom]');
+    ${c.RETOUR?`
 
-  if(zoom){
+      <div class="notice">
 
-    e.preventDefault();
+        <strong>Retour du coach</strong>
 
-    const photo = zoom.closest('.eah-sheet-photo');
+        <p>${esc(c.RETOUR)}</p>
 
-    if(!photo)return;
+      </div>
 
-    const expanded =
-      photo.classList.toggle('expanded');
+    `:''}
 
-    zoom.textContent = expanded
-      ? 'Réduire la photo'
-      : 'Agrandir la photo';
+    <div class="actions">
 
-    EAH_scheduleTranslation();
+      ${videoButton(c.VIDEO)}
 
-    return;
+      ${own&&c.STATUT==='VALIDE'
 
-  }
+        ?btn('Certificat EAH','certificate',key)
 
-  // Autoriser la video dans la fiche actuelle,
-  // sans ouvrir une nouvelle fenetre.
-
-  const allow = e.target.closest(
-    '#eahFullItem [data-act="allowVideo"]'
-  );
-
-  if(allow){
-
-    e.preventDefault();
-    e.stopImmediatePropagation();
-
-    const videoBox = allow.closest('.eah-item-video');
-
-    if(!videoBox)return;
-
-    const url = videoBox.dataset.videoUrl;
-
-    setVideoConsent(true);
-
-    videoBox.innerHTML =
-      '<h3>Vidéo</h3>'+videoHTML(url);
-
-    EAH_scheduleTranslation();
-
-  }
-
-},true);
-
-/* ======================================================
-   IMAGES DRIVE : CHARGEMENT DIRECT
-   Apps Script intervient seulement si necessaire.
-====================================================== */
-
-const EAH_privateImages = new Map();
-
-let EAH_privateQueue = [];
-let EAH_privateWorkers = 0;
-
-function EAH_apiImage(id){
-
-  if(EAH_privateImages.has(id)){
-    return EAH_privateImages.get(id);
-  }
-
-  const promise = new Promise(resolve=>{
-
-    EAH_privateQueue.push({id,resolve});
-
-    EAH_runPrivateImages();
-
-  });
-
-  EAH_privateImages.set(id,promise);
-
-  promise.then(value=>{
-
-    if(!value &&
-      EAH_privateImages.get(id)===promise){
-
-      EAH_privateImages.delete(id);
-
-    }
-
-  });
-
-  return promise;
-
-}
-
-function EAH_runPrivateImages(){
-
-  while(
-    EAH_privateWorkers<3 &&
-    EAH_privateQueue.length
-  ){
-
-    const job = EAH_privateQueue.shift();
-
-    EAH_privateWorkers++;
-
-    (async()=>{
-
-      try{
-
-        const result = await get({
-
-          action:'images',
-          ids:job.id
-
-        },25000);
-
-        const raw =
-          result.images?.[job.id];
-
-        const value =
-          typeof raw==='string'
-            ? raw
-            : raw?.image;
-
-        job.resolve(
-          validDataImage(value)?value:''
-        );
-
-      }catch(e){
-
-        console.warn(
-          'EAH image Drive :',
-          e.message
-        );
-
-        job.resolve('');
-
-      }finally{
-
-        EAH_privateWorkers--;
-
-        EAH_runPrivateImages();
-
+        :''
       }
 
-    })();
+      ${own&&!c.ARCHIVE_LE&&
+        ['VALIDE','REFUSE'].includes(c.STATUT)
 
-  }
+        ?btn('Archiver','archiveCert',c.ID,'secondary')
 
+        :''
+      }
+
+    </div>
+
+  </article>`;
 }
 
-queueImage = function(im){
+function showCertificate(key){
 
-  if(im.dataset.queued)return;
+  const c=items.get(key)?.r;
 
-  im.dataset.queued='1';
+  const p=account?.profile;
 
-  if(im.dataset.src){
+  if(!c||!p||c.STATUT!=='VALIDE')return;
 
-    const url = asset(im.dataset.src);
+  showModal(`
 
-    if(url)displayImage(im,url);
+    <div style="
+      border:2px solid #dfc58e;
+      padding:35px;
+      text-align:center;
+      border-radius:12px">
 
-    return;
+      <div class="eyebrow">EAH CLIMBING</div>
 
-  }
+      <h1>Certificat de performance</h1>
 
-  const id = im.dataset.drive;
+      <h2>${esc(p.PRENOM)} ${esc(p.NOM)}</h2>
 
-  if(!id)return;
+      <p>${esc(c.TITRE)}</p>
 
-  const fallback =
-    im.parentElement?.querySelector('.visual');
+      <div class="modal-image">
 
-  let fallbackStarted=false;
-  let loaded=false;
-  let timeout;
+        ${media(
 
-  function reveal(){
+          catalog.BLAZONS.find(
+            b=>b.COULEUR===c.COULEUR
+          )?.IMAGE,
 
-    if(!im.isConnected)return;
+          c.COULEUR,
 
-    loaded=true;
+          {
+            fallback:BADGES[c.COULEUR],
+            contain:true,
+            priority:true
+          }
+        )}
 
-    clearTimeout(timeout);
+      </div>
 
-    im.hidden=false;
+      <div class="price">${esc(c.COTATION)}</div>
 
-    if(fallback)fallback.hidden=true;
+      ${colorTag(c.COULEUR)}
 
-  }
+      <p>${t(disciplineLabel(c.DISCIPLINE))}</p>
 
-  async function privateFallback(){
+      <p>${esc(date(c.DATE_DECISION||c.DATE))}</p>
 
-    if(
-      loaded ||
-      fallbackStarted ||
-      !im.isConnected
-    )return;
+      <p>Référence : ${esc(c.ID)}</p>
 
-    fallbackStarted=true;
+      <small>
+        Certification interne au programme EAH Climbing.
+      </small>
 
-    clearTimeout(timeout);
+    </div>
 
-    const data = await EAH_apiImage(id);
+    <div class="actions no-print">
 
-    if(!im.isConnected || loaded)return;
+      ${btn('Imprimer / PDF','print')}
 
-    if(data){
+    </div>
+  `);
+}
 
-      im.onerror=()=>{
+/********************************************************
+ SEANCES ET INFORMATIONS
+********************************************************/
 
-        im.hidden=true;
+function trainingGroups(rows,archive){
 
-        if(fallback)fallback.hidden=false;
+  const map=new Map();
 
-      };
+  rows.filter(r=>Boolean(r.ARCHIVE_LE)===archive)
 
-      im.onload=reveal;
+    .forEach(r=>{
 
-      im.src=data;
+      const id=r.ID_SEANCE||r.ID;
 
-    }else{
+      if(!map.has(id))map.set(id,[]);
 
-      im.hidden=true;
-
-      if(fallback)fallback.hidden=false;
-
-    }
-
-  }
-
-  im.decoding='async';
-
-  im.onload=reveal;
-
-  im.onerror=privateFallback;
-
-  timeout=setTimeout(privateFallback,7000);
-
-  // Pas de requete de test avant le chargement.
-  // Le navigateur peut reutiliser son cache.
-
-  im.src=
-    'https://drive.google.com/thumbnail?id='+
-    encodeURIComponent(id)+
-    '&sz=w1200';
-
-};
-
-/* ======================================================
-   CACHE DES CONTENUS PUBLICS
-   Aucun mot de passe, token ou profil prive stocke.
-====================================================== */
-
-const EAH_CACHE_KEY =
-  'eah-climbing-public-cache-5';
-
-const EAH_CACHE_DURATION =
-  10*60*1000;
-
-let EAH_refreshAfterModal=false;
-
-function EAH_saveCatalog(){
-
-  if(!connected || syncFailure)return;
-
-  try{
-
-    const publicData={
-
-      ok:true,
-
-      version:catalog.version,
-
-      revision:catalog.revision,
-
-      grades:catalog.grades,
-
-      colors:catalog.colors,
-
-      criteria:catalog.criteria,
-
-      legal:catalog.legal
-
-    };
-
-    PUBLIC_TABS.forEach(n=>{
-
-      publicData[n]=catalog[n]||[];
+      map.get(id).push(r);
 
     });
 
-    localStorage.setItem(
-
-      EAH_CACHE_KEY,
-
-      JSON.stringify({
-
-        savedAt:Date.now(),
-
-        data:publicData
-
-      })
-
-    );
-
-  }catch(e){}
-
+  return [...map.values()];
 }
 
-function EAH_restoreCatalog(){
+function trainingCard(group,archive=false){
+
+  const first=group[0];
+
+  return `<div class="panel">
+
+    <div class="eyebrow">
+
+      ${t(first.TYPE==='SEANCE'?'Séances':'Information')}
+
+      / ${esc(date(first.DATE))}
+
+    </div>
+
+    <h2>${esc(first.TITRE)}</h2>
+
+    ${group.map(x=>`
+
+      <div class="exercise ${
+
+        x.RESULTAT==='REUSSI'?'good':
+
+        x.RESULTAT==='NON REUSSI'?'bad':''
+
+      }">
+
+        <h3>${esc(x.EXERCICE)}</h3>
+
+        ${x.REPETITIONS?`<p>${esc(x.REPETITIONS)}</p>`:''}
+
+        ${x.CONSEIL?`<p>${esc(x.CONSEIL)}</p>`:''}
+
+        ${videoButton(x.URL_VIDEO)}
+
+        ${first.TYPE==='SEANCE'&&!archive?
+
+          form(
+
+            'feedback',
+
+            select('Résultat','result',[
+
+              ['','Choisir'],
+
+              ['REUSSI','Réussi'],
+
+              ['NON REUSSI','Non réussi']
+
+            ],x.RESULTAT)+
+
+            area('Commentaire','comment',x.COMMENTAIRE),
+
+            'Enregistrer',
+
+            x.ID
+
+          )
+
+          :`
+
+            <p>${esc(x.RESULTAT||'')}</p>
+
+            <p>${esc(x.COMMENTAIRE||'')}</p>
+
+          `
+        }
+
+      </div>
+
+    `).join('')}
+
+    ${!archive?btn(
+
+      first.TYPE==='SEANCE'
+
+        ?'Terminer et archiver'
+
+        :'Marquer comme lu',
+
+      'archiveTraining',
+
+      first.ID_SEANCE||first.ID,
+
+      'secondary'
+
+    ):''}
+
+  </div>`;
+}
+
+/********************************************************
+ ESPACE COACH
+********************************************************/
+
+async function openCoach(arg,epoch){
+
+  token=text(arg).toLowerCase();
+
+  if(!/^[a-f0-9]{32,64}$/.test(token)){
+
+    app.innerHTML=`<div class="panel form-card">
+
+      <h2>${t('Espace coach')}</h2>
+
+      <p>
+
+        Scannez votre carte NFC coach ou renseignez
+        votre lien d'accès personnel.
+
+      </p>
+
+      ${form(
+
+        'coachLink',
+
+        field('Lien NFC coach','link','url','',true),
+
+        'Connexion'
+
+      )}
+
+    </div>`;
+
+    return;
+  }
+
+  app.innerHTML=`<div class="loading">
+
+    Connexion à l’espace coach…
+
+  </div>`;
 
   try{
 
-    const raw =
-      localStorage.getItem(EAH_CACHE_KEY);
+    const result=await post(
 
-    if(!raw)return false;
+      'coachEnter',{}, {token}
 
-    const saved=JSON.parse(raw);
+    );
 
-    if(
-      !saved.savedAt ||
-      Date.now()-saved.savedAt>EAH_CACHE_DURATION
-    ){
+    if(epoch!==routeVersion)return;
 
-      localStorage.removeItem(EAH_CACHE_KEY);
+    saveAccount(result,'coach');
 
-      return false;
+    token='';
 
-    }
+    history.replaceState(null,'','#coach');
 
-    catalog=normalizeCatalog(saved.data);
-
-    publicSignature=JSON.stringify(catalog);
-
-    connected=true;
-
-    $('#sync').textContent =
-      'Contenus mémorisés · actualisation en cours';
-
-    return true;
+    coach();
 
   }catch(e){
 
-    return false;
+    if(epoch!==routeVersion)return;
 
+    app.innerHTML=`<div class="panel">
+
+      <p>${esc(e.message)}</p>
+
+      ${btn('Réessayer','refreshRoute')}
+
+    </div>`;
   }
-
 }
 
-/* ======================================================
-   SYNCHRONISATION AMELIOREE
-====================================================== */
+function coachPeople(){
 
-const EAH_originalSync=sync;
+  return (account?.athletes||[]).map(p=>[
 
-sync=async function(force=false){
+    p.ID,
 
-  if(syncing)return;
+    p.PRENOM+' '+p.NOM+' — '+p.ID
 
-  const previous=publicSignature;
-
-  await EAH_originalSync(force);
-
-  if(connected&&!syncFailure){
-
-    EAH_saveCatalog();
-
-    if(previous!==publicSignature || force){
-
-      EAH_privateImages.clear();
-
-      if(modal.open){
-
-        EAH_refreshAfterModal=true;
-
-      }
-
-      if(EAH_language!=='fr'){
-
-        EAH_loadTranslations(EAH_language);
-
-      }
-
-    }
-
-  }
-
-  EAH_scheduleTranslation();
-
-};
-
-modal.addEventListener('close',()=>{
-
-  if(EAH_refreshAfterModal){
-
-    EAH_refreshAfterModal=false;
-
-    if(isPublicPage()){
-
-      const values={};
-
-      app.querySelectorAll(
-        '#filters input,#filters select'
-      ).forEach(el=>{
-
-        values[el.name]=el.value;
-
-      });
-
-      render().then(()=>{
-
-        Object.entries(values).forEach(([k,v])=>{
-
-          const el=app.querySelector(
-            '#filters [name="'+k+'"]'
-          );
-
-          if(el)el.value=v;
-
-        });
-
-        const input=app.querySelector('#filters input');
-
-        if(input){
-
-          input.dispatchEvent(new Event('input'));
-
-        }
-
-      }).catch(handleError);
-
-    }
-
-  }
-
-});
-
-/* ======================================================
-   TRADUCTIONS
-   FR / EN / ES / DE / IT
-====================================================== */
-
-const EAH_LANGUAGES=[
-
-  ['fr','FR · Français'],
-
-  ['en','EN · English'],
-
-  ['es','ES · Español'],
-
-  ['de','DE · Deutsch'],
-
-  ['it','IT · Italiano']
-
-];
-
-const EAH_languageSelect=
-  document.createElement('select');
-
-EAH_languageSelect.id='eahLanguage';
-
-EAH_languageSelect.className='eah-language';
-
-EAH_languageSelect.setAttribute(
-  'aria-label','Langue du site'
-);
-
-EAH_languageSelect.innerHTML=
-  EAH_LANGUAGES.map(([value,label])=>
-
-    `<option value="${value}">${label}</option>`
-
-  ).join('');
-
-const EAH_headerProfile=$('#headerProfile');
-
-EAH_headerProfile.parentElement.insertBefore(
-
-  EAH_languageSelect,
-
-  EAH_headerProfile
-
-);
-
-let EAH_language='fr';
-
-try{
-
-  const savedLanguage=
-    localStorage.getItem('eah-climbing-language');
-
-  if(
-    EAH_LANGUAGES.some(
-      x=>x[0]===savedLanguage
-    )
-  ){
-
-    EAH_language=savedLanguage;
-
-  }
-
-}catch(e){}
-
-EAH_languageSelect.value=EAH_language;
-
-document.documentElement.lang=EAH_language;
-
-/* ======================================================
-   DICTIONNAIRE LOCAL
-   Ordre : FR | EN | ES | DE | IT
-====================================================== */
-
-const EAH_WORDS=[
-
-'Accueil|Home|Inicio|Startseite|Home',
-'Vidéos|Videos|Vídeos|Videos|Video',
-'Blasons|Badges|Insignias|Abzeichen|Distintivi',
-'Les blasons|Badges|Las insignias|Die Abzeichen|I distintivi',
-'Certifications|Certifications|Certificaciones|Zertifizierungen|Certificazioni',
-'Population|Climbers|Escaladores|Kletterer|Arrampicatori',
-'Disciplines|Disciplines|Disciplinas|Disziplinen|Discipline',
-'Nos blocs|Our boulders|Nuestros bloques|Unsere Boulder|I nostri blocchi',
-'Actualités|News|Noticias|Neuigkeiten|Notizie',
-'Boutique|Shop|Tienda|Shop|Negozio',
-'Mon profil|My profile|Mi perfil|Mein Profil|Il mio profilo',
-'Mon profil ↗|My profile ↗|Mi perfil ↗|Mein Profil ↗|Il mio profilo ↗',
-'☰ Menu|☰ Menu|☰ Menú|☰ Menü|☰ Menu',
-'↻ Actualiser|↻ Refresh|↻ Actualizar|↻ Aktualisieren|↻ Aggiorna',
-
-'Chaque prise. Un nouveau sommet.|Every hold. A new summit.|Cada presa. Una nueva cima.|Jeder Griff. Ein neuer Gipfel.|Ogni presa. Una nuova vetta.',
-'Explorez, grimpez, progressez.|Explore, climb, improve.|Explora, escala, progresa.|Entdecken, klettern, Fortschritte machen.|Esplora, arrampica, migliora.',
-'Explorer les disciplines|Explore disciplines|Explorar disciplinas|Disziplinen entdecken|Esplora le discipline',
-'Créer mon profil|Create my profile|Crear mi perfil|Mein Profil erstellen|Crea il mio profilo',
-'Me connecter|Sign in|Iniciar sesión|Anmelden|Accedi',
-'Créez votre profil de grimpeur|Create your climbing profile|Crea tu perfil de escalador|Erstelle dein Kletterprofil|Crea il tuo profilo di arrampicata',
-'Retrouvez vos certifications, vos blasons, vos séances et votre progression dans un seul espace.|Find your certifications, badges, training and progress in one place.|Encuentra tus certificaciones, insignias, entrenamientos y progreso en un solo lugar.|Alle Zertifizierungen, Abzeichen, Trainings und Fortschritte an einem Ort.|Trova certificazioni, distintivi, allenamenti e progressi in un unico spazio.',
-'Cinq univers. Une même passion.|Five worlds. One passion.|Cinco mundos. Una pasión.|Fünf Welten. Eine Leidenschaft.|Cinque mondi. Una passione.',
-'Cinq univers, une passion.|Five worlds, one passion.|Cinco mundos, una pasión.|Fünf Welten, eine Leidenschaft.|Cinque mondi, una passione.',
-'Tout explorer ↗|Explore all ↗|Explorar todo ↗|Alles entdecken ↗|Esplora tutto ↗',
-'Chaque étape compte.|Every step matters.|Cada paso cuenta.|Jeder Schritt zählt.|Ogni passo conta.',
-'Tous les blasons ↗|All badges ↗|Todas las insignias ↗|Alle Abzeichen ↗|Tutti i distintivi ↗',
-'Les derniers blocs|Latest boulders|Últimos bloques|Neueste Boulder|Ultimi blocchi',
-'Tous les blocs ↗|All boulders ↗|Todos los bloques ↗|Alle Boulder ↗|Tutti i blocchi ↗',
-'Types de certification|Certification types|Tipos de certificación|Zertifizierungsarten|Tipi di certificazione',
-'Cartes NFC|NFC cards|Tarjetas NFC|NFC-Karten|Carte NFC',
-'PASSEPORT NUMÉRIQUE EAH|EAH DIGITAL PASSPORT|PASAPORTE DIGITAL EAH|EAH DIGITALER PASS|PASSAPORTO DIGITALE EAH',
-
-'Bloc|Bouldering|Bloque|Bouldern|Boulder',
-'Voie|Route climbing|Escalada de vías|Seilklettern|Arrampicata su corda',
-'Vitesse|Speed climbing|Velocidad|Speedklettern|Velocità',
-'Outdoor|Outdoor|Aire libre|Outdoor|Outdoor',
-'Club|Club|Club|Verein|Club',
-'bloc|Bouldering|Bloque|Bouldern|Boulder',
-'voie|Route climbing|Vía|Seilklettern|Via',
-'vitesse|Speed|Velocidad|Speed|Velocità',
-'outdoor|Outdoor|Aire libre|Outdoor|Outdoor',
-'club|Club|Club|Verein|Club',
-'Des mouvements courts et intenses.|Short and intense movements.|Movimientos cortos e intensos.|Kurze und intensive Bewegungen.|Movimenti brevi e intensi.',
-'Technique, endurance et maîtrise.|Technique, endurance and control.|Técnica, resistencia y control.|Technik, Ausdauer und Kontrolle.|Tecnica, resistenza e controllo.',
-'Précision et rapidité.|Precision and speed.|Precisión y rapidez.|Präzision und Schnelligkeit.|Precisione e velocità.',
-'Escalade en milieu naturel.|Climbing in nature.|Escalada en la naturaleza.|Klettern in der Natur.|Arrampicata nella natura.',
-'Apprendre et progresser ensemble.|Learn and improve together.|Aprender y progresar juntos.|Gemeinsam lernen und Fortschritte machen.|Imparare e migliorare insieme.',
-'Sept niveaux de progression.|Seven progression levels.|Siete niveles de progresión.|Sieben Fortschrittsstufen.|Sette livelli di progressione.',
-'Les performances et les techniques de la communauté.|Community performances and techniques.|Rendimiento y técnicas de la comunidad.|Leistungen und Techniken der Gemeinschaft.|Prestazioni e tecniche della comunità.',
-'La vie de la communauté.|Community life.|La vida de la comunidad.|Das Gemeinschaftsleben.|La vita della comunità.',
-'Votre passeport numérique.|Your digital passport.|Tu pasaporte digital.|Dein digitaler Pass.|Il tuo passaporto digitale.',
-'Découvrez les blocs par couleur et cotation.|Discover boulders by colour and grade.|Descubre bloques por color y grado.|Boulder nach Farbe und Schwierigkeit entdecken.|Scopri i blocchi per colore e grado.',
-
-'Blanc|White|Blanco|Weiß|Bianco',
-'Orange|Orange|Naranja|Orange|Arancione',
-'Vert|Green|Verde|Grün|Verde',
-'Bleu|Blue|Azul|Blau|Blu',
-'Rouge|Red|Rojo|Rot|Rosso',
-'Noir|Black|Negro|Schwarz|Nero',
-'Violet|Purple|Violeta|Violett|Viola',
-'Niveau 1|Level 1|Nivel 1|Stufe 1|Livello 1',
-'Niveau 2|Level 2|Nivel 2|Stufe 2|Livello 2',
-'Niveau 3|Level 3|Nivel 3|Stufe 3|Livello 3',
-'Niveau 4|Level 4|Nivel 4|Stufe 4|Livello 4',
-'Niveau 5|Level 5|Nivel 5|Stufe 5|Livello 5',
-'Niveau 6|Level 6|Nivel 6|Stufe 6|Livello 6',
-'Niveau 7|Level 7|Nivel 7|Stufe 7|Livello 7',
-
-'Description|Description|Descripción|Beschreibung|Descrizione',
-'Agrandir la photo|Enlarge photo|Ampliar foto|Foto vergrößern|Ingrandisci foto',
-'Réduire la photo|Reduce photo|Reducir foto|Foto verkleinern|Riduci foto',
-'Découvrir ↗|Discover ↗|Descubrir ↗|Entdecken ↗|Scopri ↗',
-'Rechercher|Search|Buscar|Suchen|Cerca',
-'Toutes|All|Todas|Alle|Tutte',
-'Couleur|Colour|Color|Farbe|Colore',
-'Couleur du blason|Badge colour|Color de insignia|Abzeichenfarbe|Colore del distintivo',
-'Cotation|Grade|Grado|Schwierigkeit|Grado',
-'Salle|Climbing gym|Rocódromo|Kletterhalle|Palestra',
-'Ouvreur|Route setter|Equipador|Routenbauer|Tracciatore',
-'Couleur des prises|Hold colour|Color de las presas|Grifffarbe|Colore delle prese',
-'Date|Date|Fecha|Datum|Data',
-'Discipline|Discipline|Disciplina|Disziplin|Disciplina',
-'Vidéo|Video|Vídeo|Video|Video',
-'Voir la vidéo|Watch video|Ver vídeo|Video ansehen|Guarda il video',
-'Voir la vidéo ▶|Watch video ▶|Ver vídeo ▶|Video ansehen ▶|Guarda il video ▶',
-'Ouvrir la vidéo ↗|Open video ↗|Abrir vídeo ↗|Video öffnen ↗|Apri video ↗',
-'Vidéo de présentation|Introduction video|Vídeo de presentación|Vorstellungsvideo|Video di presentazione',
-'Fermer ✕|Close ✕|Cerrar ✕|Schließen ✕|Chiudi ✕',
-'Demander des informations|Request information|Solicitar información|Informationen anfragen|Richiedi informazioni',
-
-'Critères de réussite — Bloc|Success criteria — Bouldering|Criterios de éxito — Bloque|Erfolgskriterien — Bouldern|Criteri di riuscita — Boulder',
-'Critères de réussite — Voie|Success criteria — Routes|Criterios de éxito — Vía|Erfolgskriterien — Seilklettern|Criteri di riuscita — Via',
-'Au moins une performance bloc certifiée dans la plage.|At least one certified bouldering performance in this grade range.|Al menos un bloque certificado en este rango.|Mindestens eine zertifizierte Boulderleistung in diesem Gradbereich.|Almeno una prestazione boulder certificata in questo intervallo.',
-'Au moins une performance voie certifiée dans la plage.|At least one certified route performance in this grade range.|Al menos una vía certificada en este rango.|Mindestens eine zertifizierte Seilkletterleistung in diesem Gradbereich.|Almeno una via certificata in questo intervallo.',
-'Performance bloc certifiée.|Certified bouldering performance.|Bloque certificado.|Zertifizierte Boulderleistung.|Prestazione boulder certificata.',
-'Performance voie certifiée.|Certified route performance.|Vía certificada.|Zertifizierte Kletterleistung.|Prestazione su via certificata.',
-'Départ conforme aux positions imposées|Correct starting position|Posición inicial correcta|Korrekte Startposition|Posizione di partenza corretta',
-'Enchaînement sans chute ni retour au sol|Completion without falling or touching the ground|Encadenamiento sin caída ni regreso al suelo|Durchstieg ohne Sturz oder Bodenkontakt|Chiusura senza cadute o ritorno a terra',
-'Respect des prises et limites du bloc|Respect designated holds and boundaries|Respetar las presas y límites del bloque|Vorgegebene Griffe und Grenzen einhalten|Rispettare prese e limiti del blocco',
-'Arrivée conforme et stabilisée|Correct and controlled finish|Final correcto y estabilizado|Kontrollierter Abschluss|Arrivo corretto e stabilizzato',
-'Départ et itinéraire conformes|Correct start and route|Inicio e itinerario correctos|Korrekter Start und Routenverlauf|Partenza e itinerario corretti',
-'Enchaînement sans chute ni aide|Completion without falls or assistance|Encadenamiento sin caídas ni ayuda|Durchstieg ohne Sturz oder Hilfe|Chiusura senza cadute o aiuto',
-'Assurage conforme au mode annoncé|Belaying consistent with the declared climbing mode|Aseguramiento conforme a la modalidad anunciada|Sicherung entsprechend der angegebenen Begehungsart|Assicurazione conforme alla modalità dichiarata',
-'Fin de voie atteinte conformément aux règles|Route completed according to the rules|Vía completada según las reglas|Route regelkonform abgeschlossen|Via completata secondo le regole',
-'Faire certifier une performance|Certify a performance|Certificar un rendimiento|Eine Leistung zertifizieren|Certificare una prestazione',
-'Accéder à mon profil|Access my profile|Acceder a mi perfil|Mein Profil öffnen|Accedi al mio profilo',
-'Performances certifiées|Certified performances|Rendimientos certificados|Zertifizierte Leistungen|Prestazioni certificate',
-'Aucune certification publiée.|No published certification.|No hay certificaciones publicadas.|Keine veröffentlichten Zertifizierungen.|Nessuna certificazione pubblicata.',
-
-'Prénom|First name|Nombre|Vorname|Nome',
-'Nom|Last name|Apellido|Nachname|Cognome',
-'Prénom, nom ou identifiant|First name, last name or ID|Nombre, apellido o identificador|Vorname, Nachname oder Kennung|Nome, cognome o identificativo',
-'Adresse e-mail|Email address|Correo electrónico|E-Mail-Adresse|Indirizzo e-mail',
-'Mot de passe|Password|Contraseña|Passwort|Password',
-'Connexion|Sign in|Iniciar sesión|Anmelden|Accedi',
-'Connexion à mon espace|Sign in to my account|Acceder a mi cuenta|Bei meinem Konto anmelden|Accedi al mio account',
-'Déconnexion|Sign out|Cerrar sesión|Abmelden|Esci',
-'Mot de passe oublié|Forgot password|Olvidé mi contraseña|Passwort vergessen|Password dimenticata',
-'Présentation|About me|Presentación|Vorstellung|Presentazione',
-'Activer ma carte NFC|Activate my NFC card|Activar mi tarjeta NFC|Meine NFC-Karte aktivieren|Attiva la mia carta NFC',
-'Activer ma carte|Activate my card|Activar mi tarjeta|Meine Karte aktivieren|Attiva la mia carta',
-'Recevoir mon code|Receive my code|Recibir mi código|Meinen Code erhalten|Ricevi il mio codice',
-'Code reçu par e-mail|Code received by email|Código recibido por correo|Per E-Mail erhaltener Code|Codice ricevuto via e-mail',
-'Code d’activation reçu|Activation code received|Código de activación recibido|Aktivierungscode erhalten|Codice di attivazione ricevuto',
-'Code de récupération reçu|Recovery code received|Código de recuperación recibido|Wiederherstellungscode erhalten|Codice di recupero ricevuto',
-'Nouveau mot de passe|New password|Nueva contraseña|Neues Passwort|Nuova password',
-'Finaliser mon activation|Complete activation|Completar activación|Aktivierung abschließen|Completa attivazione',
-'Réinitialiser mon mot de passe|Reset my password|Restablecer mi contraseña|Passwort zurücksetzen|Reimposta password',
-'Demander la récupération|Request recovery|Solicitar recuperación|Wiederherstellung anfordern|Richiedi recupero',
-'Envoyer ma demande|Send my request|Enviar mi solicitud|Anfrage senden|Invia richiesta',
-'Je confirme avoir 18 ans ou plus.|I confirm I am at least 18 years old.|Confirmo que tengo 18 años o más.|Ich bestätige, dass ich mindestens 18 Jahre alt bin.|Confermo di avere almeno 18 anni.',
-'J’accepte la création de mon profil.|I agree to the creation of my profile.|Acepto la creación de mi perfil.|Ich stimme der Erstellung meines Profils zu.|Accetto la creazione del mio profilo.',
-'Je comprends que le paiement est simulé.|I understand that payment is simulated.|Entiendo que el pago es simulado.|Ich verstehe, dass die Zahlung simuliert wird.|Comprendo che il pagamento è simulato.',
-'Simulation uniquement. Aucun paiement encaissé.|Simulation only. No payment collected.|Solo simulación. No se cobra ningún pago.|Nur Simulation. Keine Zahlung.|Solo simulazione. Nessun pagamento riscosso.',
-'Rendre mon profil public.|Make my profile public.|Hacer público mi perfil.|Mein Profil veröffentlichen.|Rendi pubblico il mio profilo.',
-'Rendre mon profil public|Make my profile public|Hacer público mi perfil|Mein Profil veröffentlichen|Rendi pubblico il mio profilo',
-
-'Tableau de bord|Dashboard|Panel de control|Übersicht|Dashboard',
-'Historiques|History|Historial|Verlauf|Cronologia',
-'Mon compte|My account|Mi cuenta|Mein Konto|Il mio account',
-'Mes séances|My training sessions|Mis sesiones|Meine Trainingseinheiten|I miei allenamenti',
-'Informations du coach|Coach information|Información del entrenador|Trainerinformationen|Informazioni del coach',
-'Mes certifications|My certifications|Mis certificaciones|Meine Zertifizierungen|Le mie certificazioni',
-'Nouvelle certification|New certification|Nueva certificación|Neue Zertifizierung|Nuova certificazione',
-'Mes demandes|My requests|Mis solicitudes|Meine Anfragen|Le mie richieste',
-'Nom du bloc ou de la voie|Boulder or route name|Nombre del bloque o vía|Name des Boulders oder der Route|Nome del blocco o della via',
-'Mode de réussite|Ascent style|Estilo de encadenamiento|Begehungsstil|Stile di salita',
-'Nombre d’essais|Number of attempts|Número de intentos|Anzahl der Versuche|Numero di tentativi',
-'Lien vidéo HTTPS|HTTPS video link|Enlace de vídeo HTTPS|HTTPS-Videolink|Link video HTTPS',
-'À vue|Onsight|A vista|Onsight|A vista',
-'Flash|Flash|Flash|Flash|Flash',
-'Après travail|Redpoint|Ensayado|Rotpunkt|Dopo lavoro',
-'Commentaire|Comment|Comentario|Kommentar|Commento',
-'Mon commentaire|My comment|Mi comentario|Mein Kommentar|Il mio commento',
-'Résultat|Result|Resultado|Ergebnis|Risultato',
-'Choisir|Choose|Elegir|Auswählen|Scegli',
-'✓ Réussi|✓ Successful|✓ Superado|✓ Geschafft|✓ Riuscito',
-'✕ Non réussi|✕ Not completed|✕ No superado|✕ Nicht geschafft|✕ Non riuscito',
-'Terminer et archiver|Complete and archive|Finalizar y archivar|Abschließen und archivieren|Termina e archivia',
-'Marquer comme lu|Mark as read|Marcar como leído|Als gelesen markieren|Segna come letto',
-'Archiver|Archive|Archivar|Archivieren|Archivia',
-'Enregistrer|Save|Guardar|Speichern|Salva',
-'Valider|Confirm|Validar|Bestätigen|Conferma',
-'Envoyer ma certification|Submit my certification|Enviar mi certificación|Zertifizierung einreichen|Invia certificazione',
-'Historique des séances et informations|Training and information history|Historial de sesiones e información|Trainings- und Informationsverlauf|Cronologia allenamenti e informazioni',
-'Historique des certifications|Certification history|Historial de certificaciones|Zertifizierungsverlauf|Cronologia certificazioni',
-
-'Accès coach|Coach access|Acceso entrenador|Trainerzugang|Accesso coach',
-'Accès coach NFC|NFC coach access|Acceso NFC entrenador|NFC-Trainerzugang|Accesso NFC coach',
-'Espace coach|Coach area|Área del entrenador|Trainerbereich|Area coach',
-'Grimpeurs|Climbers|Escaladores|Kletterer|Arrampicatori',
-'Demandes de compte|Account requests|Solicitudes de cuenta|Kontoanfragen|Richieste account',
-'Certifications à valider|Certifications to review|Certificaciones por validar|Zu prüfende Zertifizierungen|Certificazioni da convalidare',
-'Attribuer un blason|Award a badge|Otorgar una insignia|Abzeichen vergeben|Assegna un distintivo',
-'Attribuer|Award|Otorgar|Vergeben|Assegna',
-'Grimpeur|Climber|Escalador|Kletterer|Arrampicatore',
-'Type|Type|Tipo|Typ|Tipo',
-'Séance|Training session|Sesión|Trainingseinheit|Allenamento',
-'Séances|Training sessions|Sesiones|Trainingseinheiten|Allenamenti',
-'Information|Information|Información|Information|Informazione',
-'Titre|Title|Título|Titel|Titolo',
-'Transmettre|Send|Enviar|Senden|Invia',
-'Comptes|Accounts|Cuentas|Konten|Account',
-'Suivi|Monitoring|Seguimiento|Verlauf|Monitoraggio',
-'Suivi des exercices|Exercise tracking|Seguimiento de ejercicios|Übungsverfolgung|Monitoraggio esercizi',
-'Approuver|Approve|Aprobar|Genehmigen|Approva',
-'Refuser|Reject|Rechazar|Ablehnen|Rifiuta',
-'Débloquer|Unlock|Desbloquear|Entsperren|Sblocca',
-'Décision|Decision|Decisión|Entscheidung|Decisione',
-'Retour au grimpeur|Feedback to climber|Comentarios al escalador|Rückmeldung an den Kletterer|Feedback all’arrampicatore',
-'Enregistrer la décision|Save decision|Guardar decisión|Entscheidung speichern|Salva decisione',
-'Certificat EAH|EAH certificate|Certificado EAH|EAH-Zertifikat|Certificato EAH',
-'Certificat de performance|Performance certificate|Certificado de rendimiento|Leistungszertifikat|Certificato di prestazione',
-'Imprimer / PDF|Print / PDF|Imprimir / PDF|Drucken / PDF|Stampa / PDF',
-
-'Mentions légales|Legal notice|Aviso legal|Impressum|Note legali',
-'Confidentialité|Privacy|Privacidad|Datenschutz|Privacy',
-'Préférences vidéo|Video preferences|Preferencias de vídeo|Videoeinstellungen|Preferenze video',
-'Contact|Contact|Contacto|Kontakt|Contatto',
-'Autoriser|Allow|Permitir|Erlauben|Consenti',
-'Autoriser et lire la vidéo|Allow and watch video|Permitir y ver vídeo|Erlauben und Video ansehen|Consenti e guarda il video',
-'Ce lecteur externe peut utiliser des traceurs.|This external player may use trackers.|Este reproductor externo puede utilizar rastreadores.|Dieser externe Player kann Tracker verwenden.|Questo lettore esterno può utilizzare tracker.',
-'Aucun contenu publié.|No content published.|No hay contenido publicado.|Keine Inhalte veröffentlicht.|Nessun contenuto pubblicato.',
-'Aucun profil correspondant.|No matching profile.|No hay perfiles coincidentes.|Kein passendes Profil.|Nessun profilo corrispondente.',
-'Aucune séance active.|No active training session.|No hay sesiones activas.|Keine aktive Trainingseinheit.|Nessun allenamento attivo.',
-'Aucune information active.|No active information.|No hay información activa.|Keine aktiven Informationen.|Nessuna informazione attiva.',
-'Aucune certification active.|No active certification.|No hay certificaciones activas.|Keine aktive Zertifizierung.|Nessuna certificazione attiva.',
-'En cours…|In progress…|En curso…|Wird bearbeitet…|In corso…',
-'Réessayer|Try again|Reintentar|Erneut versuchen|Riprova',
-'Recherche terminée.|Search completed.|Búsqueda completada.|Suche abgeschlossen.|Ricerca completata.'
-
-];
-
-/* ======================================================
-   MOTEUR DE TRADUCTION
-====================================================== */
-
-const EAH_dictionaries={
-
-  en:new Map(),
-
-  es:new Map(),
-
-  de:new Map(),
-
-  it:new Map()
-
-};
-
-function EAH_cleanText(value){
-
-  return String(value??'')
-
-    .replace(/\s+/g,' ')
-
-    .trim();
-
+  ]);
 }
 
-EAH_WORDS.forEach(line=>{
+function coachCert(c){
 
-  const [fr,en,es,de,it]=line.split('|');
+  const p=(account.athletes||[]).find(
 
-  const key=EAH_cleanText(fr);
-
-  const values={en,es,de,it};
-
-  Object.keys(values).forEach(lang=>{
-
-    if(values[lang]){
-
-      EAH_dictionaries[lang].set(
-        key,values[lang]
-      );
-
-    }
-
-  });
-
-});
-
-const EAH_originalTexts=new WeakMap();
-
-const EAH_remoteTranslations={};
-
-const EAH_translationRequests=new Map();
-
-let EAH_translationFrame=0;
-
-function EAH_translatePage(){
-
-  const walker=document.createTreeWalker(
-
-    document.body,
-
-    NodeFilter.SHOW_TEXT
+    x=>x.ID===c.ID_PROFIL
 
   );
 
-  let node;
+  const criteria=catalog.criteria[c.DISCIPLINE]||[];
 
-  const local=EAH_dictionaries[EAH_language];
+  return `<div class="panel">
 
-  const remote=
-    EAH_remoteTranslations[EAH_language]||new Map();
+    <div class="eyebrow">
 
-  while(node=walker.nextNode()){
+      ${esc(p?p.PRENOM+' '+p.NOM:c.ID_PROFIL)}
 
-    const parent=node.parentElement;
+    </div>
 
-    if(!parent)continue;
+    <h2>${esc(c.TITRE)}</h2>
 
-    if(parent.closest(
+    <div class="tags">
 
-      'script,style,textarea,#eahLanguage,'+
-      '[contenteditable=true]'
+      ${colorTag(c.COULEUR)}
 
-    ))continue;
+      <span class="tag">${esc(c.COTATION)}</span>
 
-    const current=node.nodeValue;
+    </div>
 
-    if(!current.trim())continue;
+    <p>${esc(c.COMMENTAIRE)}</p>
 
-    let saved=EAH_originalTexts.get(node);
+    ${videoButton(c.VIDEO)}
 
-    if(!saved || current!==saved.output){
+    ${form(
 
-      saved={
+      'coachDecision',
 
-        original:current,
+      criteria.map((label,i)=>
 
-        output:current
+        check(label,'c'+(i+1))
 
-      };
+      ).join('')+
 
-      EAH_originalTexts.set(node,saved);
+      select('Décision','status',[
 
+        ['VALIDE','Validé'],
+
+        ['REFUSE','Refusé']
+
+      ])+
+
+      area('Retour au grimpeur','feedback','',true),
+
+      'Enregistrer',
+
+      c.ID
+    )}
+
+  </div>`;
+}
+
+function coach(){
+
+  if(!account?.coach){
+
+    openCoach('',routeVersion);
+
+    return;
+  }
+
+  const athletes=account.athletes||[];
+
+  const queue=account.queue||[];
+
+  const training=account.training||[];
+
+  app.innerHTML=`
+
+    <div class="panel">
+
+      <div class="eyebrow">EAH CLIMBING / COACH</div>
+
+      <h1>${esc(account.coach.NOM)}</h1>
+
+      <div class="stats">
+
+        <div class="stat">
+
+          <strong>${athletes.length}</strong>
+
+          <small>${t('Grimpeurs')}</small>
+
+        </div>
+
+        <div class="stat">
+
+          <strong>${queue.length}</strong>
+
+          <small>${t('Certifications')}</small>
+
+        </div>
+
+        <div class="stat">
+
+          <strong>${trainingGroups(training,false).length}</strong>
+
+          <small>${t('Séances')}</small>
+
+        </div>
+
+      </div>
+
+      <div class="tabs">
+
+        ${[
+
+          ['queue','Certifications'],
+
+          ['athletes','Grimpeurs'],
+
+          ['badge','Blasons'],
+
+          ['send','Séances'],
+
+          ['tracking','Suivi des exercices']
+
+        ].map(([id,label])=>btn(
+
+          label,'coachTab',id,
+
+          'secondary '+(coachTab===id?'selected':'')
+
+        )).join('')}
+
+        ${btn('Déconnexion','logout','','secondary')}
+
+      </div>
+
+    </div>
+
+    <div id="coachBody"></div>`;
+
+  const box=$('#coachBody');
+
+  if(coachTab==='queue'){
+
+    box.innerHTML=
+
+      heading('Certifications à valider')+
+
+      (queue.map(c=>coachCert(c)).join('')||empty());
+
+  }else if(coachTab==='athletes'){
+
+    box.innerHTML=`<div class="grid">
+
+      ${athletes.map(p=>`
+
+        <div class="card">
+
+          <div class="card-content">
+
+            <div class="eyebrow">${esc(p.ID)}</div>
+
+            <h3>${esc(p.PRENOM)} ${esc(p.NOM)}</h3>
+
+            <p>${esc(p.EMAIL)}</p>
+
+            <p>${t(disciplineLabel(p.DISCIPLINE))}</p>
+
+            ${(p.badges||[]).map(b=>
+
+              colorTag(b.COULEUR)
+
+            ).join('')}
+
+            ${p.blocked?`
+
+              <div class="notice">Compte bloqué</div>
+
+              ${btn('Débloquer','coachUnlock',p.ID)}
+
+            `:''}
+
+          </div>
+
+        </div>
+
+      `).join('')}
+
+    </div>`;
+
+  }else if(coachTab==='badge'){
+
+    box.innerHTML=`<div class="panel">
+
+      <h2>${t('Attribuer un blason')}</h2>
+
+      ${athletes.length?form(
+
+        'coachBadge',
+
+        select('Grimpeur','profileId',coachPeople())+
+
+        select('Discipline','discipline',[
+
+          ['bloc','Bloc'],['voie','Voie']
+
+        ])+
+
+        select('Couleur','color',COLORS),
+
+        'Valider'
+
+      ):empty()}
+
+    </div>`;
+
+  }else if(coachTab==='send'){
+
+    box.innerHTML=`<div class="panel">
+
+      <h2>${t('Séances')}</h2>
+
+      ${athletes.length?form(
+
+        'coachSend',
+
+        select('Grimpeur','profileId',coachPeople())+
+
+        select('Type','type',[
+
+          ['SEANCE','Séances'],
+
+          ['INFORMATION','Information']
+
+        ])+
+
+        field('Titre','title','text','',true)+
+
+        area('Exercices : un exercice par ligne','exercises')+
+
+        area('Information','info'),
+
+        'Transmettre'
+
+      ):empty()}
+
+      <div class="notice">
+
+        Un exercice par ligne :
+
+        <br>
+
+        Exercice | Répétitions | Conseil | Lien vidéo
+
+      </div>
+
+    </div>`;
+
+  }else{
+
+    box.innerHTML=
+
+      heading('Suivi des exercices')+
+
+      (training.map(x=>{
+
+        const p=athletes.find(a=>a.ID===x.ID_PROFIL);
+
+        return `<div class="exercise ${
+
+          x.RESULTAT==='REUSSI'?'good':
+
+          x.RESULTAT==='NON REUSSI'?'bad':''
+
+        }">
+
+          <div class="eyebrow">
+
+            ${esc(p?p.PRENOM+' '+p.NOM:x.ID_PROFIL)}
+
+          </div>
+
+          <h3>${esc(x.EXERCICE)}</h3>
+
+          <p>${esc(x.TITRE)}</p>
+
+          ${detail('Date',date(x.DATE))}
+
+          ${detail('Résultat',x.RESULTAT)}
+
+          ${detail('Commentaire',x.COMMENTAIRE)}
+
+        </div>`;
+
+      }).join('')||empty());
+  }
+}
+
+/********************************************************
+ MENTIONS LEGALES
+********************************************************/
+
+function legal(){
+
+  const l=catalog.legal||{};
+
+  showModal(`
+
+    <h2>${t('Mentions légales')}</h2>
+
+    <h3>Éditeur</h3>
+
+    <p>${esc(l.EDITEUR||'Emeric GOIN — EAH Conformité')}</p>
+
+    ${detail('Statut juridique',l.STATUT_JURIDIQUE)}
+
+    ${detail('Adresse',l.ADRESSE)}
+
+    ${detail('SIREN',l.SIREN)}
+
+    ${detail('Téléphone',l.TELEPHONE)}
+
+    ${detail('Contact',l.CONTACT||CONTACT)}
+
+    <h3>Hébergement</h3>
+
+    <p>${esc(l.HEBERGEUR||'GitHub Pages')}</p>
+
+    ${detail('Adresse',l.HEBERGEUR_ADRESSE)}
+
+    ${detail('Téléphone',l.HEBERGEUR_TELEPHONE)}
+
+    <h3>Propriété intellectuelle</h3>
+
+    <p>
+
+      Toute réutilisation des contenus doit respecter
+      les droits de leurs auteurs.
+
+    </p>
+
+    <h3>Certifications</h3>
+
+    <p>
+
+      Les certifications EAH Climbing sont des évaluations
+      internes au programme EAH. Elles ne constituent
+      pas un diplôme d'État.
+
+    </p>
+
+    <p>Les paiements sont actuellement simulés.</p>
+
+    ${detail('Médiateur',l.MEDIATEUR)}
+
+  `);
+}
+
+function privacy(){
+
+  const l=catalog.legal||{};
+
+  showModal(`
+
+    <h2>${t('Confidentialité')}</h2>
+
+    <p>
+
+      Les informations du profil, les séances et
+      les certifications sont traitées pour la gestion
+      de votre espace personnel EAH Climbing.
+
+    </p>
+
+    <p>
+
+      La publication du profil est facultative.
+      Vous pouvez modifier sa visibilité depuis votre compte.
+
+    </p>
+
+    <p>
+
+      Google Sheets et Google Apps Script sont utilisés
+      pour la gestion administrative du service.
+
+    </p>
+
+    <p>
+
+      Le site conserve localement une copie temporaire
+      des contenus publics et la langue sélectionnée.
+
+    </p>
+
+    <p>
+
+      Les lecteurs vidéo et les images externes peuvent
+      transmettre des données techniques à leurs fournisseurs.
+
+    </p>
+
+    ${detail('Durée de conservation',l.CONSERVATION)}
+
+    <h3>Vos droits</h3>
+
+    <p>
+
+      Pour exercer vos droits d'accès, de rectification
+      ou d'effacement, contactez :
+
+    </p>
+
+    <a href="mailto:${CONTACT}">${CONTACT}</a>
+
+  `);
+}
+
+/********************************************************
+ ROUTEUR
+********************************************************/
+
+function getRoute(){
+
+  const parts=(location.hash.slice(1)||'accueil').split('/');
+
+  return {
+
+    id:parts.shift(),
+
+    arg:parts.join('/')
+  };
+}
+
+function renderPublic(){
+
+  items.clear();
+
+  if(currentPage==='accueil'){
+
+    app.innerHTML=home();
+
+  }else if(currentPage==='certifications'){
+
+    app.innerHTML=certificationPage();
+
+  }else if(currentPage==='population'){
+
+    app.innerHTML=population();
+
+  }else if(CONTENT[currentPage]){
+
+    app.innerHTML=contentPage(currentPage);
+
+  }else{
+
+    app.innerHTML=home();
+  }
+
+  hydrate();
+}
+
+async function render(){
+
+  const epoch=++routeVersion;
+
+  const route=getRoute();
+
+  currentPage=[...NAV.map(x=>x[0]),'coach'].includes(route.id)
+
+    ?route.id
+
+    :'accueil';
+
+  pendingRefresh=false;
+
+  if(modal.open)modal.close();
+
+  items.clear();
+
+  $('#nav').classList.remove('open');
+
+  $('#menuButton').setAttribute('aria-expanded','false');
+
+  buildNav();
+
+  if(currentPage==='profil'){
+
+    if(route.arg){
+
+      await openNFC(route.arg,epoch);
+
+      return;
     }
 
-    const source=saved.original;
+    token='';
 
-    const key=EAH_cleanText(source);
+    if(role==='member'&&account?.profile){
 
-    let translated=key;
+      member();
 
-    if(EAH_language!=='fr'){
+    }else if(role==='member'&&session){
 
-      translated=
+      app.innerHTML='<div class="loading">Connexion…</div>';
 
-        local?.get(key)||
+      try{
 
-        (
-          isPublicPage()
-            ? remote.get(key)
-            : ''
-        )||
+        const data=await post('member');
 
-        key;
+        if(epoch!==routeVersion)return;
 
-      // Les dates des synchronisations restent exactes.
+        saveAccount(data,'member');
 
-      if(key.startsWith('● Google Sheets connecté')){
+        member();
 
-        const time=key.split('·').pop().trim();
+      }catch(e){
 
-        const messages={
+        if(epoch!==routeVersion)return;
 
-          en:'● Google Sheets connected',
+        if(/session|connexion/i.test(e.message)){
 
-          es:'● Google Sheets conectado',
+          clearAccount();
+        }
 
-          de:'● Google Sheets verbunden',
-
-          it:'● Google Sheets connesso'
-
-        };
-
-        translated=
-
-          messages[EAH_language]+' · '+time;
-
+        authPage('login','',e.message);
       }
 
+    }else{
+
+      authPage(authMode==='claim'?'login':authMode);
     }
 
-    const leading=source.match(/^\s*/)[0];
+  }else if(currentPage==='coach'){
 
-    const trailing=source.match(/\s*$/)[0];
+    if(route.arg){
 
-    const next=EAH_language==='fr'
+      await openCoach(route.arg,epoch);
 
-      ? source
+    }else if(role==='coach'&&account?.coach){
 
-      : leading+translated+trailing;
+      coach();
 
-    saved.output=next;
+    }else if(role==='coach'&&session){
 
-    if(node.nodeValue!==next){
+      try{
 
-      node.nodeValue=next;
+        const data=await post('coachRead');
 
+        if(epoch!==routeVersion)return;
+
+        saveAccount(data,'coach');
+
+        coach();
+
+      }catch(e){
+
+        if(epoch!==routeVersion)return;
+
+        if(/session|connexion/i.test(e.message)){
+
+          clearAccount();
+        }
+
+        openCoach('',epoch);
+      }
+
+    }else{
+
+      openCoach('',epoch);
     }
 
-  }
+  }else{
 
+    token='';
+
+    renderPublic();
+  }
 }
 
-function EAH_scheduleTranslation(){
+/********************************************************
+ FORMULAIRES
+********************************************************/
 
-  if(EAH_translationFrame)return;
+document.addEventListener('submit',async e=>{
 
-  EAH_translationFrame=requestAnimationFrame(()=>{
+  const f=e.target.closest('form[data-form]');
 
-    EAH_translationFrame=0;
+  if(!f)return;
 
-    EAH_translatePage();
+  e.preventDefault();
 
-  });
+  if(f.dataset.busy==='1')return;
 
-}
+  f.dataset.busy='1';
 
-/* ======================================================
-   TRADUCTIONS DES CONTENUS GOOGLE SHEETS
-   Utilisation de l'ancienne API si disponible.
-====================================================== */
+  const action=f.dataset.form;
 
-async function EAH_loadTranslations(lang){
+  const d=readForm(f);
 
-  if(lang==='fr')return;
+  const id=f.dataset.id;
 
-  const key=lang+':'+(catalog.revision||'0');
+  const epoch=routeVersion;
 
-  if(EAH_translationRequests.has(key))return;
+  const status=f.querySelector('.status');
 
-  EAH_translationRequests.set(key,true);
+  const submit=f.querySelector('button[type=submit]');
 
-  if(!EAH_remoteTranslations[lang]){
+  submit.disabled=true;
 
-    EAH_remoteTranslations[lang]=new Map();
+  status.className='status';
 
-  }
+  status.textContent=tr('En cours…');
 
   try{
 
-    const result=await get({
+    if(action==='search'){
 
-      action:'translations',
+      if(!d.q&&!d.discipline&&!d.color&&!d.grade){
 
-      lang
+        throw Error('Renseignez au moins un critère.');
+      }
 
-    },12000);
+      const result=await get({
 
-    Object.entries(result.entries||{})
-
-      .forEach(([source,translated])=>{
-
-        if(typeof translated==='string'){
-
-          EAH_remoteTranslations[lang].set(
-
-            EAH_cleanText(source),
-
-            translated
-
-          );
-
-        }
+        action:'search',
+        ...d
 
       });
 
+      if(epoch!==routeVersion||!f.isConnected)return;
+
+      searchResults=result.items||[];
+
+      searchDone=true;
+
+      $('#searchResults').innerHTML=peopleHTML(searchResults);
+
+      status.textContent='Recherche terminée.';
+
+      return;
+    }
+
+    if(action==='coachLink'){
+
+      const url=new URL(d.link);
+
+      const expected=new URL(SITE_URL);
+
+      if(
+
+        url.origin!==expected.origin||
+
+        url.pathname.replace(/\/$/,'')!==
+          expected.pathname.replace(/\/$/,'')||
+
+        !/^#coach\/[a-f0-9]{32,64}$/i.test(url.hash)
+
+      ){
+
+        throw Error('Lien NFC coach invalide.');
+      }
+
+      location.hash=url.hash;
+
+      return;
+    }
+
+    if(id)d.id=id;
+
+    if(action==='submit'){
+
+      d.requestId=certRequest;
+
+      d.attempts=Number(d.attempts);
+    }
+
+    if(action==='feedback'&&!d.result){
+
+      throw Error('Sélectionnez un résultat.');
+    }
+
+    if(action==='coachDecision'){
+
+      d.criteria=[
+
+        d.c1===true,
+
+        d.c2===true,
+
+        d.c3===true,
+
+        d.c4===true
+      ];
+    }
+
+    if(action==='coachSend'&&d.type==='SEANCE'){
+
+      d.items=text(d.exercises)
+
+        .split('\n')
+
+        .map(line=>line.trim())
+
+        .filter(Boolean)
+
+        .map(line=>{
+
+          const [
+
+            exercise,
+
+            reps='',
+
+            advice='',
+
+            video=''
+
+          ]=line.split('|').map(v=>v.trim());
+
+          return {exercise,reps,advice,video};
+
+        });
+
+      if(!d.items.length){
+
+        throw Error('Ajoutez au moins un exercice.');
+      }
+    }
+
+    const result=await post(action,d);
+
+    if(epoch!==routeVersion||!f.isConnected)return;
+
+    if(['login','activate','reset'].includes(action)){
+
+      saveAccount(result,'member');
+
+      token='';
+
+      profileTab='dashboard';
+
+      authMode='login';
+
+      history.replaceState(null,'','#profil');
+
+      currentPage='profil';
+
+      member();
+
+      window.scrollTo(0,0);
+
+      return;
+    }
+
+    if(['claim','register'].includes(action)){
+
+      authPage('activate',d.email,result.message);
+
+      return;
+    }
+
+    if(action==='forgot'){
+
+      authPage('reset',d.email,result.message);
+
+      return;
+    }
+
+    if(action==='submit'){
+
+      certRequest=makeId();
+    }
+
+    if(result.profile){
+
+      saveAccount(result,'member');
+
+      member();
+
+    }else if(result.coach){
+
+      saveAccount(result,'coach');
+
+      coach();
+
+    }else{
+
+      status.className='status success';
+
+      status.textContent='Enregistrement effectué.';
+    }
+
   }catch(e){
 
-    // Le dictionnaire local continue a fonctionner
-    // meme si la route translations n'existe plus.
+    if(status.isConnected){
 
-    console.info(
+      status.className='status error';
 
-      'EAH : traductions distantes indisponibles.'
+      status.textContent=e.message;
+    }
 
-    );
+  }finally{
 
-    EAH_translationRequests.delete(key);
+    f.dataset.busy='0';
 
+    if(submit.isConnected){
+
+      submit.disabled=false;
+    }
   }
+});
 
-  if(EAH_language===lang){
+/********************************************************
+ ACTIONS DES BOUTONS
+********************************************************/
 
-    EAH_scheduleTranslation();
+async function protectedAction(action,data,el){
 
-  }
+  const epoch=routeVersion;
 
-}
-
-/* ======================================================
-   CHANGEMENT DE LANGUE
-====================================================== */
-
-EAH_languageSelect.addEventListener('change',()=>{
-
-  EAH_language=EAH_languageSelect.value;
-
-  document.documentElement.lang=EAH_language;
+  el.disabled=true;
 
   try{
 
-    localStorage.setItem(
+    const result=await post(action,data);
 
-      'eah-climbing-language',
+    if(epoch!==routeVersion)return;
 
-      EAH_language
+    if(result.profile){
+
+      saveAccount(result,'member');
+
+      member();
+
+    }else if(result.coach){
+
+      saveAccount(result,'coach');
+
+      coach();
+    }
+
+  }catch(e){
+
+    if(epoch!==routeVersion)return;
+
+    showModal(`
+
+      <h2>EAH CLIMBING</h2>
+
+      <p>${esc(e.message)}</p>
+
+      ${btn('Fermer','close')}
+
+    `);
+
+  }finally{
+
+    if(el.isConnected){
+
+      el.disabled=false;
+    }
+  }
+}
+
+document.addEventListener('click',async e=>{
+
+  const el=e.target.closest('[data-action]');
+
+  if(!el)return;
+
+  const action=el.dataset.action;
+
+  const value=el.dataset.value||'';
+
+  if(action==='details'){
+
+    showDetails(value);
+
+  }else if(action==='person'){
+
+    showPerson(value);
+
+  }else if(action==='video'){
+
+    showModal(
+
+      '<h2>'+t('Vidéos')+'</h2>'+videoHTML(value)
 
     );
 
+  }else if(action==='close'){
+
+    modal.close();
+
+  }else if(action==='legal'){
+
+    legal();
+
+  }else if(action==='privacy'){
+
+    privacy();
+
+  }else if(action==='auth'){
+
+    authMode=value;
+
+    if(currentPage!=='profil'){
+
+      location.hash='#profil';
+
+    }else{
+
+      routeVersion++;
+
+      authPage(value,authEmail);
+    }
+
+  }else if(action==='profileTab'){
+
+    routeVersion++;
+
+    profileTab=value;
+
+    member();
+
+  }else if(action==='coachTab'){
+
+    routeVersion++;
+
+    coachTab=value;
+
+    coach();
+
+  }else if(action==='archiveTraining'){
+
+    await protectedAction(
+
+      'archiveTraining',{id:value},el
+
+    );
+
+  }else if(action==='archiveCert'){
+
+    await protectedAction(
+
+      'archiveCert',{id:value},el
+
+    );
+
+  }else if(action==='coachUnlock'){
+
+    await protectedAction(
+
+      'coachUnlock',{profileId:value},el
+
+    );
+
+  }else if(action==='certificate'){
+
+    showCertificate(value);
+
+  }else if(action==='print'){
+
+    window.print();
+
+  }else if(action==='copyNFC'){
+
+    const input=$('#personalNFC');
+
+    if(!input)return;
+
+    try{
+
+      await navigator.clipboard.writeText(input.value);
+
+      $('#copyStatus').textContent='Lien NFC copié.';
+
+    }catch(e){
+
+      input.select();
+
+      $('#copyStatus').textContent=
+
+        'Sélectionnez puis copiez le lien.';
+    }
+
+  }else if(action==='logout'){
+
+    const oldSession=session;
+
+    routeVersion++;
+
+    clearAccount();
+
+    token='';
+
+    authMode='login';
+
+    fetchJSON(API_URL,{
+
+      method:'POST',
+
+      headers:{
+        'Content-Type':'text/plain;charset=UTF-8'
+      },
+
+      body:JSON.stringify({
+
+        action:'logout',
+
+        session:oldSession,
+
+        data:{}
+
+      })
+
+    }).catch(()=>{});
+
+    history.replaceState(null,'','#profil');
+
+    render();
+
+  }else if(action==='refreshRoute'){
+
+    render();
+  }
+
+});
+
+/********************************************************
+ MENU MOBILE ET LANGUE
+********************************************************/
+
+$('#menuButton').addEventListener('click',()=>{
+
+  const opened=$('#nav').classList.toggle('open');
+
+  $('#menuButton').setAttribute(
+
+    'aria-expanded',String(opened)
+  );
+
+});
+
+$('#language').value=language;
+
+$('#language').addEventListener('change',e=>{
+
+  language=e.target.value;
+
+  document.documentElement.lang=language;
+
+  try{
+
+    localStorage.setItem(LANG_KEY,language);
+
   }catch(e){}
 
-  EAH_scheduleTranslation();
+  buildNav();
 
-  if(EAH_language!=='fr'){
+  if(currentPage==='profil'){
 
-    EAH_loadTranslations(EAH_language);
+    if(account?.profile&&role==='member'){
 
+      member();
+
+    }else{
+
+      authPage(authMode,authEmail,authMessage);
+    }
+
+  }else if(currentPage==='coach'){
+
+    if(account?.coach){
+
+      coach();
+
+    }else{
+
+      render();
+    }
+
+  }else{
+
+    renderPublic();
   }
 
 });
 
-// Traduit aussi les nouvelles fiches et les nouveaux
-// contenus affiches apres une synchronisation.
+document.addEventListener('change',e=>{
 
-const EAH_translationObserver=new MutationObserver(()=>{
+  if(e.target.closest('form[data-form="submit"]')&&
 
-  if(EAH_language!=='fr'){
+    ['discipline','grade','mode'].includes(e.target.name)){
 
-    EAH_scheduleTranslation();
-
+    updateCertOptions();
   }
-
 });
 
-EAH_translationObserver.observe(document.body,{
+window.addEventListener('hashchange',()=>{
 
-  subtree:true,
-
-  childList:true,
-
-  characterData:true
-
-});
-
-/* ======================================================
-   DEMARRAGE RAPIDE DU SITE
-====================================================== */
-
-function start(){
-
-  // Affichage des derniers contenus publics memorises.
-
-  EAH_restoreCatalog();
-
-  // Le site s'affiche sans attendre Apps Script.
+  window.scrollTo(0,0);
 
   render().catch(handleError);
+});
 
-  // Actualisation immediate des donnees.
+function handleError(e){
 
-  sync().catch(handleError);
+  console.error(e);
 
-  if(EAH_language!=='fr'){
+  app.innerHTML=`<div class="panel">
 
-    EAH_loadTranslations(EAH_language);
+    <h2>EAH CLIMBING</h2>
 
-  }
+    <p>${esc(e.message||'Service indisponible.')}</p>
 
-  EAH_scheduleTranslation();
+    ${btn('Réessayer','refreshRoute')}
 
+  </div>`;
 }
 
-/* ======================================================
-   ACTUALISATION AUTOMATIQUE
-====================================================== */
+/********************************************************
+ SYNCHRONISATION AUTOMATIQUE
+********************************************************/
 
 setInterval(()=>{
 
-  if(
+  if(!document.hidden&&!syncing){
 
-    !document.hidden &&
-
-    isPublicPage() &&
-
-    !syncing &&
-
-    !modal.open
-
-  ){
-
-    sync().catch(handleError);
-
+    sync();
   }
 
-},20000);
-
-// Synchronisation quand l'utilisateur revient sur le site.
+},SYNC_INTERVAL);
 
 document.addEventListener('visibilitychange',()=>{
 
-  if(
+  if(!document.hidden){
 
-    !document.hidden &&
-
-    !syncing &&
-
-    !modal.open &&
-
-    isPublicPage()
-
-  ){
-
-    sync().catch(handleError);
-
+    sync();
   }
-
 });
 
-// Actualisation lors du retour de la connexion internet.
+window.addEventListener('online',sync);
 
-window.addEventListener('online',()=>{
+window.addEventListener('offline',()=>{
 
-  if(isPublicPage()&&!modal.open){
-
-    sync(true).catch(handleError);
-
-  }
-
+  connection('offline');
 });
+
+/********************************************************
+ DEMARRAGE RAPIDE
+********************************************************/
+
+function start(){
+
+  $('#year').textContent=new Date().getFullYear();
+
+  document.documentElement.lang=language;
+
+  restoreCatalog();
+
+  restoreSession();
+
+  buildNav();
+
+  connection('initial');
+
+  // Le site s'affiche sans attendre Google Sheets.
+
+  render().catch(handleError);
+
+  // Les modifications Sheets sont récupérées ensuite.
+
+  sync();
+}
 
 start();
 
 </script>
+
 </body>
 </html>
