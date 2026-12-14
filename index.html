@@ -1,101 +1,4412 @@
-<!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101f19"><meta name="referrer" content="no-referrer"><title>EAH CLIMBING — Chaque prise. Un nouveau sommet.</title><meta name="description" content="Votre passeport numérique de l’escalade : blasons, certifications, séances et carte NFC."><link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com">
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101f19">
+<meta name="referrer" content="no-referrer">
+
+<title>EAH CLIMBING — Chaque prise. Un nouveau sommet.</title>
+
+<meta name="description" content="Votre passeport numérique de l’escalade : blasons, certifications, séances et carte NFC.">
+
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
+
 <style>
-:root{--bg:#101e18;--panel:#192c23;--line:#344e40;--gold:#e5c992;--white:#f7f3e8;--muted:#b7c8bb;--green:#80d2a3;--red:#f0a3a3}*{box-sizing:border-box}html{color-scheme:dark;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.6 system-ui,Arial,sans-serif}a{text-decoration:none;color:inherit}button,input,select,textarea{font:inherit}button,a.button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}button,.button{border:1px solid var(--line);border-radius:11px;padding:12px 19px;background:#1f382b;color:var(--gold);font-weight:650;display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:44px}.primary{background:var(--gold);color:#14261c;border-color:var(--gold)}.ghost{background:transparent}.link{border:0;background:none;color:var(--gold);padding:8px 0;min-height:40px;text-decoration:underline}button:hover,.button:hover{filter:brightness(1.13)}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}h1,h2,h3,p{margin:0 0 12px}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.13}h1{font-size:clamp(34px,6vw,72px)}h2{font-size:clamp(25px,3vw,38px)}h3{font-size:21px;line-height:1.3}p{color:var(--muted);white-space:pre-line}small{color:var(--muted)}header{position:sticky;top:0;z-index:10;background:#101e18f5;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}.top{max-width:1600px;margin:auto;padding:16px 3.5%;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:13px;flex-shrink:0}.brand svg{width:49px;stroke:var(--gold);fill:none;stroke-width:2}.brand b{font:34px Georgia,serif;letter-spacing:5px;display:block;line-height:1}.brand small{font-size:10px;letter-spacing:4px;color:var(--gold)}nav{display:flex;gap:15px;flex-wrap:wrap;justify-content:center}nav a{font-size:13px;color:var(--muted);padding:7px 0;white-space:nowrap}nav a.active{color:var(--gold);border-bottom:1px solid var(--gold)}.top-right{display:flex;gap:8px;align-items:center}#menu{display:none}#lang{padding:9px;width:auto}main{max-width:1500px;margin:auto;padding:25px 4% 65px;min-height:75vh}.hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:23px;background:#213c2e;min-height:240px;display:flex;align-items:center;margin-bottom:26px}.hero.home{min-height:clamp(440px,47vw,610px)}.hero .photo{position:absolute;inset:0;z-index:-2;height:100%;aspect-ratio:auto}.hero:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,21,15,.94),rgba(8,21,15,.70) 48%,rgba(8,21,15,.12))}.hero-copy{padding:clamp(25px,6vw,82px);max-width:850px}.hero p{font-size:clamp(15px,2vw,18px);max-width:590px;color:#e1e9e2}.eyebrow{font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:750;text-transform:uppercase;margin-bottom:12px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}.panel{padding:clamp(20px,4vw,36px);margin-bottom:20px}.card{box-shadow:0 12px 35px #0002}.card-content{padding:22px}.card h3{margin:5px 0 12px}.photo{position:relative;overflow:hidden;aspect-ratio:4/3;background:#254437}.photo img{width:100%;height:100%;display:block;object-fit:cover}.photo.contain img{object-fit:contain;padding:18px}.photo-btn{padding:0;display:block;width:100%;border:0;border-radius:0;background:transparent}.section{margin:35px 0 18px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}.stat{padding:17px;border-radius:12px;border:1px solid var(--line);background:#15271e}.stat b{font:32px Georgia,serif;color:var(--gold);display:block}.stat small{display:block}.auth{max-width:670px;margin:20px auto}.auth h1{font-size:40px}.auth form{margin-top:24px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fields .wide{grid-column:1/-1}label{display:block;font-weight:600;color:#e6e9df;font-size:13px}input,textarea,select{width:100%;border:1px solid #496052;background:#101f18;color:var(--white);padding:12px 14px;border-radius:9px;margin-top:6px;min-height:45px}textarea{min-height:90px;resize:vertical}input[type=checkbox]{width:18px;min-height:auto;margin:0 9px 0 0;accent-color:var(--gold)}.check{display:flex;align-items:flex-start;font-weight:400}.form-footer{margin-top:18px;display:grid;gap:8px}.form-footer button{width:100%}.status{min-height:23px;margin-top:10px;color:var(--red)}.notice{padding:13px 15px;border:1px solid var(--line);background:#13251b;border-radius:10px;color:var(--muted);margin:14px 0}.profile-top{display:flex;gap:20px;align-items:center}.avatar{height:104px;width:104px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#344e40;border:2px solid var(--gold);display:grid;place-items:center;color:var(--gold);font:36px Georgia,serif}.avatar.small{width:70px;height:70px}.tag{display:inline-block;padding:5px 11px;background:#263f31;border:1px solid #476050;border-radius:30px;font-size:12px;margin:3px;color:#e3ddc8}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 22px}.tabs .selected{background:var(--gold);color:var(--bg)}.exercise{padding:17px;background:#12261c;border:1px solid var(--line);border-radius:12px;margin:12px 0}.good{border-left:4px solid var(--green)}.bad{border-left:4px solid var(--red)}.video{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#07120d;display:block;margin:14px 0}dialog{border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--white);width:min(850px,94vw);max-height:90vh;padding:24px}dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.dialog-head button{padding:6px 14px}.empty{padding:30px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}footer{border-top:1px solid var(--line);padding:35px 4%;text-align:center;color:var(--muted)}footer .actions{justify-content:center;margin:14px 0}#sync{font-size:11px;color:var(--muted)}.demo{padding:8px;text-align:center;background:#e5c992;color:#14261c;font-size:12px} [hidden]{display:none!important}@media(max-width:1120px){#menu{display:inline-flex}nav{display:none;position:absolute;top:100%;left:0;right:0;background:#13261c;border-bottom:1px solid var(--line);padding:18px 4%;grid-template-columns:repeat(3,1fr);gap:10px}nav.open{display:grid}nav a{border:1px solid var(--line);border-radius:8px;text-align:center;padding:11px 5px}nav a.active{border:1px solid var(--gold)}}@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.top{padding:12px 4%}.brand b{font-size:28px}.brand svg{width:37px}.hero.home{min-height:410px}.hero:after{background:linear-gradient(90deg,#0b2015e8,#0b201568)}.card-content{padding:16px}.card h3{font-size:19px}.panel{padding:20px}.fields{grid-template-columns:1fr}.profile-top{align-items:flex-start}.avatar{width:80px;height:80px}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:25px}}@media(max-width:480px){.grid{grid-template-columns:1fr}nav{grid-template-columns:repeat(2,1fr)}.hero-copy{padding:24px}.hero.home{min-height:400px}.actions>*{flex:1}.top-right button{padding:8px 12px}.auth h1{font-size:33px}}@media print{header,footer,.actions,nav,.dialog-head{display:none}dialog{position:static;max-height:none;width:100%;color:#000;background:white}}
-</style></head><body>
-<header><div class="top"><a class="brand" href="#accueil" aria-label="EAH Climbing accueil"><svg viewBox="0 0 56 48"><path d="M3 42 21 5 31 24 40 9 53 42Z M13 22l8 8 10-6 7 8 5-6"/></svg><span><b>EAH</b><small>CLIMBING</small></span></a><nav id="nav" aria-label="Navigation"></nav><div class="top-right"><select id="lang" aria-label="Langue"><option value="fr">FR</option><option value="en">EN</option><option value="es">ES</option><option value="de">DE</option><option value="it">IT</option></select><button id="menu" aria-label="Menu" aria-expanded="false">☰</button></div></div></header>
-<div id="demo" class="demo" hidden>APERÇU INTERACTIF — données de démonstration, aucun compte réel créé.</div><main id="app"></main><footer><div class="eyebrow">EAH CLIMBING</div><p>Chaque prise. Un nouveau sommet.</p><div class="actions"><button class="ghost" data-action="legal">Mentions légales</button><button class="ghost" data-action="privacy">Confidentialité</button><a class="button ghost" href="mailto:goin.eah@gmail.com">Contact</a><a class="button ghost" href="#coach">Espace coach</a></div><small>© Emeric GOIN — EAH Conformité</small><div id="sync" role="status">Catalogue local</div></footer><dialog id="modal"><div class="dialog-head"><span class="eyebrow">EAH CLIMBING</span><button data-action="close" aria-label="Fermer">×</button></div><div id="modalBody"></div></dialog>
+:root{
+  --bg:#101e18;
+  --panel:#192c23;
+  --line:#344e40;
+  --gold:#e5c992;
+  --white:#f7f3e8;
+  --muted:#b7c8bb;
+  --green:#80d2a3;
+  --red:#f0a3a3;
+}
+
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font:15px/1.6 system-ui,Arial,sans-serif;
+}
+
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+button,a.button{cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+
+button,.button{
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:12px 19px;
+  background:#1f382b;
+  color:var(--gold);
+  font-weight:650;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  gap:6px;
+  min-height:44px;
+}
+
+.primary{
+  background:var(--gold);
+  color:#14261c;
+  border-color:var(--gold);
+}
+
+.ghost{background:transparent}
+.link{border:0;background:none;color:var(--gold);padding:8px 0;min-height:40px;text-decoration:underline}
+button:hover,.button:hover{filter:brightness(1.13)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+h1,h2,h3,p{margin:0 0 12px}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.13}
+h1{font-size:clamp(34px,6vw,72px)}
+h2{font-size:clamp(25px,3vw,38px)}
+h3{font-size:21px;line-height:1.3}
+p{color:var(--muted);white-space:pre-line;overflow-wrap:anywhere}
+small{color:var(--muted)}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#101e18f5;
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(10px);
+}
+
+.top{
+  max-width:1600px;
+  margin:auto;
+  padding:16px 3.5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+
+.brand{display:flex;align-items:center;gap:13px;flex-shrink:0}
+.brand svg{width:49px;stroke:var(--gold);fill:none;stroke-width:2}
+.brand b{font:34px Georgia,serif;letter-spacing:5px;display:block;line-height:1}
+.brand small{font-size:10px;letter-spacing:4px;color:var(--gold)}
+
+nav{display:flex;gap:15px;flex-wrap:wrap;justify-content:center}
+nav a{font-size:13px;color:var(--muted);padding:7px 0;white-space:nowrap}
+nav a.active{color:var(--gold);border-bottom:1px solid var(--gold)}
+
+.top-right{display:flex;gap:8px;align-items:center}
+#menu{display:none}
+#lang{padding:9px;width:auto}
+
+main{
+  max-width:1500px;
+  margin:auto;
+  padding:25px 4% 65px;
+  min-height:75vh;
+}
+
+.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:23px;
+  background:#213c2e;
+  min-height:240px;
+  display:flex;
+  align-items:center;
+  margin-bottom:26px;
+}
+
+.hero.home{min-height:clamp(440px,47vw,610px)}
+
+.hero .photo{
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  height:100%;
+  aspect-ratio:auto;
+}
+
+.hero:after{
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(90deg,rgba(8,21,15,.94),rgba(8,21,15,.70) 48%,rgba(8,21,15,.12));
+}
+
+.hero-copy{padding:clamp(25px,6vw,82px);max-width:850px}
+.hero p{font-size:clamp(15px,2vw,18px);max-width:590px;color:#e1e9e2}
+
+.eyebrow{
+  font-size:11px;
+  letter-spacing:3px;
+  color:var(--gold);
+  font-weight:750;
+  text-transform:uppercase;
+  margin-bottom:12px;
+}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+
+.card,.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:18px;
+  overflow:hidden;
+}
+
+.panel{padding:clamp(20px,4vw,36px);margin-bottom:20px}
+.card{box-shadow:0 12px 35px #0002}
+.card-content{padding:22px}
+.card h3{margin:5px 0 12px}
+
+.photo{position:relative;overflow:hidden;aspect-ratio:4/3;background:#254437}
+.photo img{width:100%;height:100%;display:block;object-fit:cover}
+.photo.contain img{object-fit:contain;padding:18px}
+.photo-btn{padding:0;display:block;width:100%;border:0;border-radius:0;background:transparent}
+
+.section{margin:35px 0 18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.stat{padding:17px;border-radius:12px;border:1px solid var(--line);background:#15271e}
+.stat b{font:32px Georgia,serif;color:var(--gold);display:block}
+.stat small{display:block}
+
+.auth{max-width:670px;margin:20px auto}
+.auth h1{font-size:40px}
+.auth form{margin-top:24px}
+
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fields .wide{grid-column:1/-1}
+
+label{display:block;font-weight:600;color:#e6e9df;font-size:13px}
+
+input,textarea,select{
+  width:100%;
+  border:1px solid #496052;
+  background:#101f18;
+  color:var(--white);
+  padding:12px 14px;
+  border-radius:9px;
+  margin-top:6px;
+  min-height:45px;
+}
+
+textarea{min-height:90px;resize:vertical}
+input[type=checkbox]{width:18px;min-height:auto;margin:0 9px 0 0;accent-color:var(--gold)}
+.check{display:flex;align-items:flex-start;font-weight:400}
+
+.form-footer{margin-top:18px;display:grid;gap:8px}
+.form-footer button{width:100%}
+.status{min-height:23px;margin-top:10px;color:var(--red)}
+
+.notice{
+  padding:13px 15px;
+  border:1px solid var(--line);
+  background:#13251b;
+  border-radius:10px;
+  color:var(--muted);
+  margin:14px 0;
+}
+
+.profile-top{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+
+.avatar{
+  height:104px;
+  width:104px;
+  border-radius:50%;
+  object-fit:cover;
+  flex-shrink:0;
+  background:#344e40;
+  border:2px solid var(--gold);
+  display:grid;
+  place-items:center;
+  color:var(--gold);
+  font:36px Georgia,serif;
+}
+
+.avatar.small{width:70px;height:70px}
+
+.tag{
+  display:inline-block;
+  padding:5px 11px;
+  background:#263f31;
+  border:1px solid #476050;
+  border-radius:30px;
+  font-size:12px;
+  margin:3px;
+  color:#e3ddc8;
+}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 22px}
+.tabs .selected{background:var(--gold);color:var(--bg)}
+
+.exercise{
+  padding:17px;
+  background:#12261c;
+  border:1px solid var(--line);
+  border-radius:12px;
+  margin:12px 0;
+}
+
+.good{border-left:4px solid var(--green)}
+.bad{border-left:4px solid var(--red)}
+
+.video{
+  width:100%;
+  aspect-ratio:16/9;
+  border:0;
+  border-radius:12px;
+  background:#07120d;
+  display:block;
+  margin:14px 0;
+}
+
+dialog{
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:var(--panel);
+  color:var(--white);
+  width:min(850px,94vw);
+  max-height:90vh;
+  padding:24px;
+}
+
+dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.dialog-head button{padding:6px 14px}
+
+.empty{
+  padding:30px;
+  text-align:center;
+  border:1px dashed var(--line);
+  border-radius:12px;
+  color:var(--muted);
+}
+
+/* POPULATION PREMIUM */
+
+.population-card{
+  padding:24px;
+  border-radius:20px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  box-shadow:0 10px 30px #0002;
+}
+
+.population-head{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-bottom:18px;
+  flex-wrap:wrap;
+}
+
+.population-identity{flex:1;min-width:110px}
+.population-identity h3{text-transform:capitalize;margin-bottom:5px}
+.population-identity p{margin:0}
+
+.public-avatar{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  border:2px solid var(--gold);
+  background:#263e31;
+  color:var(--gold);
+  font-size:27px;
+  font-weight:600;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  object-fit:cover;
+}
+
+.badge-list{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  flex-wrap:wrap;
+  margin:15px 0;
+}
+
+.badge-item{
+  padding:8px;
+  text-align:center;
+  min-width:85px;
+  max-width:120px;
+}
+
+.badge-item img{
+  width:80px;
+  height:100px;
+  object-fit:contain;
+  display:block;
+  margin:0 auto 6px;
+}
+
+.badge-name{
+  font-size:12px;
+  color:var(--gold);
+  font-weight:700;
+}
+
+.badge-item small{text-transform:capitalize}
+.search-placeholder{padding:35px 20px;text-align:center}
+.result-count{margin:15px 0;color:var(--gold)}
+.population-card .actions{margin-top:12px}
+.population-card .actions button{flex:1;font-size:13px}
+
+footer{border-top:1px solid var(--line);padding:35px 4%;text-align:center;color:var(--muted)}
+footer .actions{justify-content:center;margin:14px 0}
+#sync{font-size:11px;color:var(--muted)}
+.demo{padding:8px;text-align:center;background:#e5c992;color:#14261c;font-size:12px}
+[hidden]{display:none!important}
+
+@media(max-width:1120px){
+  #menu{display:inline-flex}
+  nav{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    background:#13261c;
+    border-bottom:1px solid var(--line);
+    padding:18px 4%;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+  }
+  nav.open{display:grid}
+  nav a{border:1px solid var(--line);border-radius:8px;text-align:center;padding:11px 5px}
+  nav a.active{border:1px solid var(--gold)}
+}
+
+@media(max-width:760px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .top{padding:12px 4%}
+  .brand b{font-size:28px}
+  .brand svg{width:37px}
+  .hero.home{min-height:410px}
+  .hero:after{background:linear-gradient(90deg,#0b2015e8,#0b201568)}
+  .card-content{padding:16px}
+  .card h3{font-size:19px}
+  .panel,.population-card{padding:20px}
+  .fields{grid-template-columns:1fr}
+  .profile-top{align-items:flex-start}
+  .avatar{width:80px;height:80px}
+  .public-avatar{width:76px;height:76px}
+  .stats{gap:7px}
+  .stat{padding:11px}
+  .stat b{font-size:25px}
+}
+
+@media(max-width:480px){
+  .grid{grid-template-columns:1fr}
+  nav{grid-template-columns:repeat(2,1fr)}
+  .hero-copy{padding:24px}
+  .hero.home{min-height:400px}
+  .actions>*{flex:1}
+  .top-right button{padding:8px 12px}
+  .auth h1{font-size:33px}
+}
+
+@media print{
+  header,footer,.actions,nav,.dialog-head{display:none}
+  dialog{position:static;max-height:none;width:100%;color:#000;background:white}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="top">
+
+  <a class="brand" href="#accueil" aria-label="EAH Climbing accueil">
+    <svg viewBox="0 0 56 48">
+      <path d="M3 42 21 5 31 24 40 9 53 42Z M13 22l8 8 10-6 7 8 5-6"/>
+    </svg>
+    <span><b>EAH</b><small>CLIMBING</small></span>
+  </a>
+
+  <nav id="nav" aria-label="Navigation"></nav>
+
+  <div class="top-right">
+
+    <select id="lang" aria-label="Langue">
+      <option value="fr">FR</option>
+      <option value="en">EN</option>
+      <option value="es">ES</option>
+      <option value="de">DE</option>
+      <option value="it">IT</option>
+    </select>
+
+    <button id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+
+  </div>
+
+</div>
+</header>
+
+<div id="demo" class="demo" hidden>
+APERÇU INTERACTIF — données de démonstration, aucun compte réel créé.
+</div>
+
+<main id="app"></main>
+
+<footer>
+  <div class="eyebrow">EAH CLIMBING</div>
+  <p>Chaque prise. Un nouveau sommet.</p>
+
+  <div class="actions">
+    <button class="ghost" data-action="legal">Mentions légales</button>
+    <button class="ghost" data-action="privacy">Confidentialité</button>
+    <a class="button ghost" href="mailto:goin.eah@gmail.com">Contact</a>
+    <a class="button ghost" href="#coach">Espace coach</a>
+  </div>
+
+  <small>© Emeric GOIN — EAH Conformité</small>
+  <div id="sync" role="status">Catalogue local</div>
+</footer>
+
+<dialog id="modal">
+  <div class="dialog-head">
+    <span class="eyebrow">EAH CLIMBING</span>
+    <button data-action="close" aria-label="Fermer">×</button>
+  </div>
+  <div id="modalBody"></div>
+</dialog>
+
 <script>
 'use strict';
-const API='https://script.google.com/macros/s/AKfycbx4TsQlRU7fXJPODXdbyALy5TU1KBxPAGdg_qZ3v1Aasp1TMEVbCObb0mqxVYfeGkWN/exec';
-const SITE='https://eahconform.github.io/EAH-Climbing/', DEMO=false, VERSION='CLIMBING-SOCIAL-2', CACHE='eah-climbing-social-catalog', SESSION='eah-climbing-fast-session';
-const NAV=[['accueil','Accueil','Home','Inicio','Startseite','Home'],['videos','Vidéos','Videos','Vídeos','Videos','Video'],['blasons','Blasons','Badges','Insignias','Abzeichen','Distintivi'],['certifications','Certifications','Certifications','Certificaciones','Zertifizierungen','Certificazioni'],['population','Population','Community','Comunidad','Community','Comunità'],['disciplines','Disciplines','Disciplines','Disciplinas','Disziplinen','Discipline'],['blocs','Nos blocs','Our boulders','Bloques','Boulder','Blocchi'],['actualites','Actualités','News','Noticias','Aktuelles','Notizie'],['boutique','Boutique','Shop','Tienda','Shop','Negozio'],['profil','Mon profil','My profile','Mi perfil','Mein Profil','Il mio profilo']];
-const DISCS=[['bloc','Bloc'],['voie','Voie'],['vitesse','Vitesse'],['outdoor','Outdoor'],['club','Club']], COLORS=['Blanc','Orange','Vert','Bleu','Rouge','Noir','Violet'], BOUNDS=['3a – 3c','4a – 4c','5a – 5c','6a – 6b','6c – 7a','7a – 7b','7b+ et plus'];
-const DRIVE={bloc:'1WgKc8BPcC-3eAN2an1WWf2VWXPmZHEBJ',voie:'15ByQHD1IC-DEP7OBYGpxR94SolHvnBQy',vitesse:'1dgYHY7e2kjEheZBepMFOKZw4n6lZmdip',outdoor:'11UEyzFz8SS_zkBCx_pjHxv1x9z7KcsLz',club:'12vI0hcldHsGhv6WpbniK9PlNFv0NO8iY'};
-const FALL={accueil:'outdoor',videos:'voie',blasons:'bloc',certifications:'voie',population:'club',disciplines:'bloc',blocs:'bloc',actualites:'club',boutique:'outdoor',profil:'outdoor'};
-const TEXTS=['Explorez, grimpez, progressez.','Les performances et les techniques de la communauté.','Sept niveaux de progression.','Une performance observée, une progression reconnue.','Retrouvez les grimpeurs et leurs performances certifiées.','Cinq univers, une passion.','Découvrez les blocs par couleur et cotation.','La vie de la communauté.','Les articles et accessoires EAH.','Votre passeport numérique.'];
-const BASE={revision:'local',legal:{EDITEUR:'Emeric GOIN — EAH Conformité',CONTACT:'goin.eah@gmail.com',PRIX_PROFIL:'40'},PAGES:NAV.map(([ID,TITRE],i)=>({ID,TITRE:ID==='accueil'?'Chaque prise. Un nouveau sommet.':TITRE,TEXTE:TEXTS[i],IMAGE:ID==='profil'?'':ID+'.webp'})),DISCIPLINES:DISCS.map(([ID,TITRE],i)=>({ID,TITRE,DESCRIPTION:['Des mouvements courts et intenses.','Technique, endurance et maîtrise.','Précision et rapidité.','Escalade en milieu naturel.','Apprendre et progresser ensemble.'][i],IMAGE:'drive:'+DRIVE[ID]})),BLAZONS:COLORS.map((COULEUR,i)=>({ID:'BZ-'+COULEUR.toLowerCase(),COULEUR,COTATIONS:BOUNDS[i],DESCRIPTION:'Niveau '+(i+1),IMAGE:'blazon-'+COULEUR.toLowerCase()+'.png',CRITERES_BLOC:'Au moins une performance bloc certifiée dans la plage.',CRITERES_VOIE:'Au moins une performance voie certifiée dans la plage.'})),VIDEOS:[],NOS_BLOCS:[{ID:'BLOC-84F68191454B',TITRE:'TEST',COULEUR:'Blanc',COTATION:'3a',SALLE:'VAISE',DESCRIPTION:'nouveau bloc',IMAGE:'drive:'+DRIVE.bloc,URL_VIDEO:'https://youtu.be/c1CCTlUSpl0',OUVREUR:'Emeric',COULEUR_PRISES:'noir'}],ACTUALITES:[],BOUTIQUE:[]};
-const TABS={videos:'VIDEOS',blasons:'BLAZONS',disciplines:'DISCIPLINES',blocs:'NOS_BLOCS',actualites:'ACTUALITES',boutique:'BOUTIQUE'};
-const $=s=>document.querySelector(s), app=$('#app');let catalog=BASE, lang='fr', session='', role='member', authRole='member', account=null, routeID=0, page='accueil', token='', profileTab='dashboard', coachTab='queue', loading=false, activeForm=false, details=[];
-const escapeHTML=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const e=escapeHTML;
-function storeGet(k,where='localStorage'){try{return window[where].getItem(k)}catch(_){return null}}function storeSet(k,v,where='localStorage'){try{window[where].setItem(k,v)}catch(_){}}function storeDel(k,where='localStorage'){try{window[where].removeItem(k)}catch(_){}}
-try{let x=JSON.parse(storeGet(CACHE)||'null');if(x?.PAGES&&x?.BLAZONS)catalog={...BASE,...x}}catch(_){}lang=storeGet('eah-climbing-language')||'fr';if(!['fr','en','es','de','it'].includes(lang))lang='fr';try{let x=JSON.parse(storeGet(SESSION,'sessionStorage')||'null');session=x?.session||'';role=x?.role==='coach'?'coach':'member'}catch(_){}
-const text=(id)=>{let r=NAV.find(a=>a[0]===id);return r?r[1+['fr','en','es','de','it'].indexOf(lang)]:id};const button=(label,action,value='',cls='')=>`<button type="button" class="${cls}" data-action="${e(action)}" data-value="${e(value)}">${e(label)}</button>`;const link=(label,href,cls='')=>`<a class="button ${cls}" href="${e(href)}">${e(label)}</a>`;const tag=t=>t?`<span class="tag">${e(t)}</span>`:'';const empty=t=>`<div class="empty">${e(t||'Aucun contenu publié pour le moment.')}</div>`;const date=v=>v?new Date(v).toLocaleDateString('fr-FR'):'';const cash=v=>Number(v||0).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
-function safeURL(v){try{let u=new URL(String(v));return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch(_){return ''}}
-function driveId(v){let s=String(v||'').trim();return s.match(/^drive:([\w-]{15,150})$/)?.[1]||s.match(/^([\w-]{20,150})$/)?.[1]||(/^https:\/\/(?:drive|docs)\.google\.com\//i.test(s)?s.match(/\/d\/([\w-]{15,150})/)?.[1]||s.match(/[?&]id=([\w-]{15,150})/)?.[1]:'')||''}
-function thumb(id){return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w1200'}
-// Illustration de secours légère, jamais de texte « chargement » bloqué.
-function fallbackSVG(type){const title=type==='club'?'CLUB':type==='voie'?'VOIE':type==='vitesse'?'VITESSE':type==='bloc'?'BLOC':'OUTDOOR';let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#345744"/><stop offset="1" stop-color="#101e18"/></linearGradient><pattern id="p" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40L40 0" stroke="#d5ba7b" opacity=".055"/></pattern></defs><rect width="1000" height="650" fill="url(#g)"/><rect width="1000" height="650" fill="url(#p)"/><g fill="none" stroke="#d7bf87" stroke-width="2" opacity=".38"><path d="M-50 610L290 125 485 410 640 215 1050 610M-20 650L310 195 485 455 645 290 1000 650M290 125L335 260 400 255 485 410M640 215L700 345 735 320"/><circle cx="780" cy="150" r="70"/></g><text x="70" y="565" fill="#dfc58e" opacity=".6" font-family="Arial" font-size="20" letter-spacing="9">EAH / ${title}</text></svg>`;return 'data:image/svg+xml,'+encodeURIComponent(svg)}
-function sources(v,f='outdoor'){let s=String(v||'').trim(),id=driveId(s),result=[];let local=type=>['climbing-'+type+'.jpg'];if(id){let disc=Object.keys(DRIVE).find(k=>DRIVE[k]===id);if(disc)result.push(...local(disc));result.push(thumb(id))}else if(safeURL(s))result.push(safeURL(s));else if(/^(?:[\w-]+\/)*[\w.-]+\.(?:webp|png|jpe?g|gif)$/i.test(s)&&!s.includes('..'))result.push(s);if(DRIVE[f])result.push(...local(f),thumb(DRIVE[f]));return [...new Set(result)].concat(fallbackSVG(f))}
-// Chargement natif immédiat, secours successifs si le fichier n'existe pas.
-function photo(v,alt,f='outdoor',contain=false,priority=false){let a=sources(v,f);return `<div class="photo${contain?' contain':''}"><img alt="${e(alt)}" src="${e(DEMO?fallbackSVG(f):a[0])}" data-sources="${e(JSON.stringify(a.slice(1)))}" decoding="async" loading="eager" ${priority?'fetchpriority="high"':''}></div>`}
-document.addEventListener('error',ev=>{let im=ev.target;if(im.tagName!=='IMG'||!im.dataset.sources)return;let a;try{a=JSON.parse(im.dataset.sources)}catch(_){a=[]}if(a.length){im.dataset.sources=JSON.stringify(a.slice(1));im.src=a[0]}else im.removeAttribute('data-sources')},true);
-function video(v){let s=safeURL(v);if(!s)return '';let u=new URL(s),id='',src='';if(u.hostname==='youtu.be')id=u.pathname.slice(1);if(['youtube.com','www.youtube.com','m.youtube.com','www.youtube-nocookie.com'].includes(u.hostname))id=u.searchParams.get('v')||u.pathname.match(/\/(?:shorts|embed|live)\/([\w-]+)/)?.[1]||'';if(/^[\w-]{11}$/.test(id))src='https://www.youtube-nocookie.com/embed/'+id;else if(driveId(s))src='https://drive.google.com/file/d/'+driveId(s)+'/preview';else if(/(^|\.)vimeo\.com$/.test(u.hostname)&&/\d+/.test(u.pathname))src='https://player.vimeo.com/video/'+u.pathname.match(/\d+/)[0];else if(/\.(mp4|webm)(\?|$)/i.test(s))return `<video class="video" controls playsinline preload="metadata" src="${e(s)}"></video>`;if(src)return `<iframe class="video" title="Vidéo EAH Climbing" src="${e(src)}" loading="eager" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;return `<a class="button" href="${e(s)}" target="_blank" rel="noopener noreferrer">Ouvrir la vidéo</a>`}
-function nav(){document.documentElement.lang=lang;$('#nav').innerHTML=NAV.map(([id])=>`<a href="#${id}" ${id===page?'class="active" aria-current="page"':''}>${e(text(id))}</a>`).join('');$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}
-function pData(id){return catalog.PAGES.find(x=>x.ID===id)||BASE.PAGES.find(x=>x.ID===id)||{}}
-function hero(id){let p=pData(id),title=id==='accueil'?p.TITRE||'Chaque prise. Un nouveau sommet.':p.TITRE||text(id);return `<section class="hero ${id==='accueil'?'home':''}">${photo(p.IMAGE,title,FALL[id]||'outdoor',false,true)}<div class="hero-copy"><div class="eyebrow">EAH CLIMBING / ${e(text(id))}</div><h1>${e(title)}</h1><p>${e(p.TEXTE||'')}</p>${id==='accueil'?`<div class="actions">${link('Créer mon profil','#inscription','primary')}${link('Mon profil','#profil','ghost')}${link('Explorer','#disciplines','ghost')}</div>`:''}</div></section>${p.URL_VIDEO?video(p.URL_VIDEO):''}`}
-function home(){return hero('accueil')+`<section class="panel"><div class="eyebrow">PASSEPORT NUMÉRIQUE NFC</div><h2>Votre progression. Votre identité.</h2><p>Vos blasons, certifications et séances, réunis dans un espace personnel.</p><div class="stats"><div class="stat"><b>7</b><small>Blasons</small></div><div class="stat"><b>5</b><small>Disciplines</small></div><div class="stat"><b>NFC</b><small>Passeport numérique</small></div></div>${link('Créer mon profil','#inscription','primary')}</section><h2 class="section">Explorer l'univers EAH</h2><div class="grid">${['disciplines','blasons','certifications','population','blocs','videos','actualites','boutique','profil'].map(id=>{let p=pData(id);return `<article class="card"><a class="photo-btn" href="#${id}">${photo(p.IMAGE,text(id),FALL[id])}</a><div class="card-content"><div class="eyebrow">EAH CLIMBING</div><h3>${e(text(id))}</h3><p>${e(p.TEXTE)}</p>${link('Explorer','#'+id,'ghost')}</div></article>`}).join('')}</div>`}
-function detailKey(r,type){return details.push({r,type})-1}
-function cards(list,type){return list.length?`<div class="grid">${list.map(r=>{let title=r.TITRE||r.COULEUR||'EAH Climbing',k=detailKey(r,type),f=DRIVE[r.ID]?r.ID:type==='VIDEOS'?'voie':'bloc';return `<article class="card"><button class="photo-btn" data-action="details" data-value="${k}">${photo(r.IMAGE,title,f,type==='BLAZONS')}</button><div class="card-content"><div class="eyebrow">${e(r.DATE?date(r.DATE):'EAH CLIMBING')}</div><h3>${e(title)}</h3>${tag(r.COULEUR)}${tag(r.COTATION||r.COTATIONS)}<p>${e(r.DESCRIPTION||r.TEXTE||'')}</p>${r.PRIX_EUR?`<h3>${e(cash(r.PRIX_EUR))}</h3>`:''}${button(r.URL_VIDEO?'Voir la vidéo et la fiche':'Voir la fiche','details',k,'ghost')}</div></article>`}).join('')}</div>`:empty()}
-function showModal(html){$('#modalBody').innerHTML=html;if(!$('#modal').open)$('#modal').showModal()}
-function showDetails(k){let x=details[Number(k)];if(!x)return;let {r,type}=x,title=r.TITRE||r.COULEUR||'EAH Climbing';showModal(`<h2>${e(title)}</h2>${photo(r.IMAGE,title,DRIVE[r.ID]?r.ID:'bloc',type==='BLAZONS')}${tag(r.COULEUR)}${tag(r.COTATION||r.COTATIONS)}<p>${e(r.DESCRIPTION||r.TEXTE||'')}</p>${r.SALLE?`<p>Salle : ${e(r.SALLE)}</p>`:''}${r.OUVREUR?`<p>Ouvreur : ${e(r.OUVREUR)}</p>`:''}${r.COULEUR_PRISES?`<p>Couleur des prises : ${e(r.COULEUR_PRISES)}</p>`:''}${r.CRITERES_BLOC?`<h3>Critères bloc</h3><p>${e(r.CRITERES_BLOC)}</p>`:''}${r.CRITERES_VOIE?`<h3>Critères voie</h3><p>${e(r.CRITERES_VOIE)}</p>`:''}${r.PRIX_EUR?`<h3>${e(cash(r.PRIX_EUR))}</h3>`:''}${video(r.URL_VIDEO)}`)}
-function field(label,name,type='text',value='',req=false,wide=false,extra=''){return `<label class="${wide?'wide':''}">${e(label)}<input name="${e(name)}" type="${type}" value="${e(value)}" ${req?'required':''} ${extra}></label>`}
-function select(label,name,opts,value='',wide=false){return `<label class="${wide?'wide':''}">${e(label)}<select name="${name}">${opts.map(x=>{let [v,l]=Array.isArray(x)?x:[x,x];return `<option value="${e(v)}" ${v===value?'selected':''}>${e(l)}</option>`}).join('')}</select></label>`}
-function area(label,name,value=''){return `<label class="wide">${e(label)}<textarea name="${name}" maxlength="1000">${e(value)}</textarea></label>`}
-function check(label,name,checked=false,req=false){return `<label class="wide check"><input type="checkbox" name="${name}" ${checked?'checked':''} ${req?'required':''}><span>${e(label)}</span></label>`}
-function form(action,fields,label,extras='',id=''){return `<form data-form="${action}" data-id="${e(id)}"><div class="fields">${fields}</div><div class="form-footer"><button class="primary" type="submit">${e(label)}</button>${extras}</div><div class="status" role="status" aria-live="polite"></div></form>`}
-function population(){return hero('population')+`<section class="panel"><h2>Rechercher un grimpeur</h2>${form('search',field('Prénom, nom ou cotation','q','search','',false,true)+select('Cotation exacte','grade',allGrades())+select('Couleur du niveau','color',allColors())+select('Difficulté minimale','min',allGrades())+select('Difficulté maximale','max',allGrades())+select('Discipline du profil','discipline',[['','Toutes'],...DISCS]),'Rechercher')}</section><div id="results"></div>`}
-function publicPage(id){details=[];if(id==='accueil')return home();if(id==='population')return population();if(id==='certifications')return hero(id)+`<div class="panel"><h2>Faites reconnaître vos performances.</h2><p>Les certifications EAH sont des reconnaissances internes de progression.</p>${link('Mon profil','#profil','primary')}</div>${criteriaPanels()}<h2 class="section">Certifications de la communauté</h2><div class="panel">${form('publicCerts',select('Cotation','grade',allGrades())+select('Couleur','color',allColors())+select('Discipline','discipline',[['','Toutes'],...DISCS.slice(0,2)]),'Afficher les certifications')}</div><div id="certResults"></div><h2 class="section">Les sept blasons</h2>`+cards(catalog.BLAZONS,'BLAZONS');if(['videos','blocs'].includes(id))return hero(id)+filterPanel(id);if(TABS[id])return hero(id)+cards(catalog[TABS[id]]||[],TABS[id]);return home()}
-function loginPage(message='',isCoach=false){authRole=isCoach?'coach':'member';app.innerHTML=`<section class="panel auth"><div class="eyebrow">${isCoach?'ESPACE COACH':'PASSEPORT NUMÉRIQUE NFC'}</div><h1>Connexion</h1><p>Accédez à votre espace personnel.</p>${message?`<div class="notice">${e(message)}</div>`:''}${form('login',field('Adresse e-mail','email','email','',true,true,'autocomplete="email" maxlength="254"')+field('Mot de passe','password','password','',true,true,'autocomplete="current-password" maxlength="128"'),'Se connecter',button('Mot de passe oublié ?','forgot','','link'))}</section>`}
-function forgotPage(){app.innerHTML=`<section class="panel auth"><div class="eyebrow">SÉCURITÉ</div><h1>Mot de passe oublié</h1><p>Un lien valable 30 minutes sera envoyé à votre adresse e-mail.</p>${form('resetRequest',field('Adresse e-mail','email','email','',true,true,'autocomplete="email"'),'Envoyer le lien',button('Retour à la connexion','login','','link'))}</section>`}
-function resetPage(){app.innerHTML=`<section class="panel auth"><div class="eyebrow">SÉCURITÉ</div><h1>Nouveau mot de passe</h1>${form('resetPassword',field('Adresse e-mail','email','email','',true,true,'autocomplete="email"')+field('Nouveau code personnel (4 caractères minimum)','password','password','',true,true,'autocomplete="new-password" minlength="4" maxlength="128"')+field('Confirmer le mot de passe','confirm','password','',true,true,'autocomplete="new-password" minlength="4" maxlength="128"'),'Enregistrer et me connecter')}</section>`}
-function registerPage(claim=false){authRole='member';app.innerHTML=`<section class="panel auth"><div class="eyebrow">${claim?'CARTE NFC / PREMIÈRE ACTIVATION':'PASSEPORT NUMÉRIQUE NFC'}</div><h1>Créer mon profil</h1><p>${claim?'Votre carte sera associée à votre compte automatiquement.':'Une carte disponible vous sera attribuée dans l’ordre.'} Votre espace s’ouvrira juste après validation.</p>${!claim?`<div class="notice">Création : ${e(cash(catalog.legal.PRIX_PROFIL||40))} — simulation, aucun paiement encaissé.</div>`:''}${form('register',`<label class="wide">Photo de profil (facultative)<div style="display:flex;align-items:center;gap:15px;margin-top:8px"><div id="photoPreview" class="avatar small">EAH</div><input name="photo" type="file" accept="image/*" aria-label="Importer une photo de profil"></div><small>Galerie ou appareil photo. Photo privée par défaut.</small></label>`+field('Prénom','first','text','',true,false,'maxlength="80" autocomplete="given-name"')+field('Nom','last','text','',true,false,'maxlength="80" autocomplete="family-name"')+field('Adresse e-mail','email','email','',true,true,'autocomplete="email" maxlength="254"')+field('Code personnel (4 caractères minimum)','password','password','',true,true,'autocomplete="new-password" minlength="4" maxlength="128"')+field('Confirmer le mot de passe','confirm','password','',true,true,'autocomplete="new-password" minlength="4" maxlength="128"')+select('Discipline','discipline',DISCS,'bloc',true)+area('Présentation (facultative)','description')+check('Rendre mon nom, ma présentation et mes performances autorisées visibles dans la population.','public')+check('Je confirme être autorisé à rendre mon profil public (accord du représentant légal si mineur).','publicRights',false)+check('J’autorise la publication de ma photo et confirme disposer des droits nécessaires (autorisation du représentant légal si mineur).','imageRights')+check('J’accepte la création de mon profil et le traitement de mes données.','consent',false,true)+(!claim?check('Je comprends que le paiement est simulé.','simulation',false,true):''),'Créer mon profil et me connecter')}</section>`}
-function avatar(p){return account?.photo&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(account.photo)?`<img class="avatar" src="${e(account.photo)}" alt="Photo de profil">`:`<div class="avatar">${e((p.PRENOM||'E').slice(0,1)+(p.NOM||'A').slice(0,1))}</div>`}
-function certCard(c,own=true){return `<div class="panel"><div class="eyebrow">${e(date(c.DATE))} / ${e(c.DISCIPLINE)}</div><h3>${e(c.TITRE)}</h3>${tag(c.COTATION)}${tag(c.COULEUR)}${tag(c.STATUT)}<p>${e(c.COMMENTAIRE)}</p>${c.RETOUR?`<p>Retour du coach : ${e(c.RETOUR)}</p>`:''}<div class="actions">${c.VIDEO?button('Voir la vidéo','video',c.VIDEO):''}${own&&c.STATUT==='VALIDE'?button('Certificat EAH','certificate',c.ID):''}${own&&!c.ARCHIVE_LE&&['VALIDE','REFUSE'].includes(c.STATUT)?button('Archiver','archiveCert',c.ID,'ghost'):''}</div></div>`}
-function groups(list,archived){let m=new Map();list.filter(r=>!!r.ARCHIVE_LE===archived).forEach(r=>{let id=r.ID_SEANCE||r.ID;if(!m.has(id))m.set(id,[]);m.get(id).push(r)});return [...m.values()]}
-function trainingCard(g,archived){let r=g[0];return `<div class="panel"><div class="eyebrow">${e(r.TYPE)} / ${e(date(r.DATE))}</div><h3>${e(r.TITRE)}</h3>${g.map(x=>`<div class="exercise ${x.RESULTAT==='REUSSI'?'good':x.RESULTAT==='NON REUSSI'?'bad':''}"><h3>${e(x.EXERCICE)}</h3><p>${e(x.REPETITIONS)}\n${e(x.CONSEIL)}</p>${video(x.URL_VIDEO)}${!archived&&r.TYPE==='SEANCE'?form('feedback',select('Résultat','result',[['','Choisir'],['REUSSI','Réussi'],['NON REUSSI','Non réussi']],x.RESULTAT,true)+area('Mon commentaire','comment',x.COMMENTAIRE),'Enregistrer','',x.ID):`<p>${e(x.RESULTAT)} ${e(x.COMMENTAIRE)}</p>`}</div>`).join('')}${!archived?button('Terminer et archiver','archiveTraining',r.ID_SEANCE,'ghost'):''}</div>`}
-const grades=['3a','3b','3c','4a','4b','4c','5a','5b','5c','6a','6a+','6b','6b+','6c','6c+','7a','7a+','7b','7b+','7c','7c+','8a','8a+','8b','8b+','8c','8c+','9a','9a+','9b','9b+','9c'];
-function memberPage(){let p=account?.profile;if(!p){loginPage();return}let c=account.certifications||[],s=account.training||[];app.innerHTML=`<section class="panel"><div class="profile-top">${avatar(p)}<div><div class="eyebrow">PASSEPORT NFC / ${e(p.ID)}</div><h1 style="font-size:clamp(29px,4vw,50px)">${e(p.PRENOM)} ${e(p.NOM)}</h1><p>${e(p.DISCIPLINE)}</p>${(p.badges||[]).map(b=>tag(b.COULEUR+' · '+b.DISCIPLINE)).join('')}</div></div><div class="stats"><div class="stat"><b>${p.badges?.length||0}</b><small>Blasons</small></div><div class="stat"><b>${c.filter(x=>x.STATUT==='VALIDE').length}</b><small>Certifications</small></div><div class="stat"><b>${groups(s,false).length}</b><small>Séances actives</small></div></div><div class="notice"><strong>Carte NFC active — ${e(p.ID)}</strong><p>Votre passeport personnel est associé à votre compte.</p>${button('Copier mon lien NFC','copyNFC')}</div><div class="tabs">${[['dashboard','Tableau de bord'],['cert','Certifications'],['badges','Mes blasons'],['social','Social'],['history','Historiques'],['account','Mon compte']].map(([id,l])=>button(l,'profileTab',id,profileTab===id?'selected':'ghost')).join('')}${button('Déconnexion','logout','','ghost')}</div></section><div id="profileBody"></div>`;let box=$('#profileBody');if(profileTab==='account'){box.innerHTML=`<div class="panel"><h2>Mon compte</h2><p>${e(p.EMAIL)}</p>${form('profileUpdate',select('Discipline','discipline',DISCS,p.DISCIPLINE,true)+area('Présentation','description',p.PRESENTATION)+check('Rendre mon profil public','public',p.PUBLICATION==='OUI')+check('Je confirme être autorisé à rendre mon profil public (accord du représentant légal si mineur).','publicRights',false)+check('J’autorise la publication de ma photo et confirme disposer des droits nécessaires (autorisation du représentant légal si mineur).','imageRights',p.DROIT_IMAGE==='OUI')+`<label class="wide">Modifier ma photo<input type="file" name="photo" accept="image/*"></label>`,'Enregistrer')}</div>`}else if(profileTab==='social'){box.innerHTML=socialPage()}else if(profileTab==='badges'){box.innerHTML=badgePage()}else if(profileTab==='cert'){box.innerHTML=`<div class="panel"><h2>Nouvelle certification</h2>${form('submit',select('Discipline','discipline',DISCS.slice(0,2))+field('Nom du bloc ou de la voie','title','text','',true)+select('Cotation','grade',grades)+select('Couleur','color',COLORS)+select('Mode','mode',[['FLASH','Flash'],['A_VUE','À vue'],['APRES_TRAVAIL','Après travail']])+field('Essais','attempts','number','1',true,false,'min="1" max="999"')+field('Lien vidéo HTTPS','video','url','',true,true)+area('Commentaire','comment')+check('Je dispose des droits sur cette vidéo.','rights',false,true)+check('Autoriser la publication de la vidéo.','publicVideo'),'Envoyer ma certification')}</div><h2 class="section">Mes certifications</h2>${c.filter(x=>!x.ARCHIVE_LE).map(x=>certCard(x)).join('')||empty()}`}else if(profileTab==='history'){box.innerHTML=`<h2 class="section">Historiques</h2>${groups(s,true).map(g=>trainingCard(g,true)).join('')||empty('Aucune séance archivée.')}${c.filter(x=>x.ARCHIVE_LE).map(x=>certCard(x,false)).join('')}<h2 class="section">Notifications sociales archivées</h2>${socialRows((account.social?.incoming||[]).filter(r=>r.ARCHIVE_LE),false)}<h2 class="section">Demandes de blason archivées</h2>${badgeRows((account.badgeRequests||[]).filter(r=>r.ARCHIVE_LE),false)}`}else{box.innerHTML=`<h2 class="section">Mes séances</h2>${groups(s,false).filter(g=>g[0].TYPE==='SEANCE').map(g=>trainingCard(g,false)).join('')||empty('Aucune séance active.')}<h2 class="section">Informations du coach</h2>${groups(s,false).filter(g=>g[0].TYPE==='INFORMATION').map(g=>trainingCard(g,false)).join('')||empty('Aucune information active.')}<h2 class="section">Mes certifications</h2>${c.filter(x=>!x.ARCHIVE_LE).map(x=>certCard(x)).join('')||empty('Aucune certification active.')}`}}
-function coachPage(){if(!account?.coach){loginPage('',true);return}let a=account.athletes||[],q=account.queue||[],s=account.training||[],people=a.map(p=>[p.ID,p.PRENOM+' '+p.NOM+' · '+p.ID]);app.innerHTML=`<div class="panel"><div class="eyebrow">EAH CLIMBING / COACH</div><h1 style="font-size:42px">${e(account.coach.NOM)}</h1><div class="stats"><div class="stat"><b>${a.length}</b><small>Grimpeurs</small></div><div class="stat"><b>${q.length}</b><small>À certifier</small></div><div class="stat"><b>${groups(s,false).length}</b><small>Séances</small></div></div><div class="tabs">${[['queue','Certifications'],['athletes','Grimpeurs'],['badge','Blasons'],['send','Séances'],['tracking','Suivi']].map(([id,l])=>button(l,'coachTab',id,coachTab===id?'selected':'ghost')).join('')}${button('Déconnexion','logout')}</div></div><div id="coachBody"></div>`;let b=$('#coachBody');if(coachTab==='queue'){b.innerHTML=q.map(c=>`<div class="panel"><h3>${e(c.TITRE)}</h3><p>${e(c.ID_PROFIL)} · ${e(c.COTATION)} · ${e(c.COULEUR)}</p>${video(c.VIDEO)}${form('coachDecision',criteriaFields(c.DISCIPLINE)+select('Décision','status',[['VALIDE','Validé'],['REFUSE','Refusé']], '',true)+area('Retour au grimpeur','feedback'),'Enregistrer','',c.ID)}</div>`).join('')||empty('Aucune certification en attente.')}else if(coachTab==='athletes'){b.innerHTML=`<div class="grid">${a.map(p=>`<div class="panel"><h3>${e(p.PRENOM)} ${e(p.NOM)}</h3><p>${e(p.ID)}<br>${e(p.EMAIL)}<br>${e(p.DISCIPLINE)}</p></div>`).join('')}</div>`}else if(coachTab==='badge'){b.innerHTML=`<div class="panel"><h2>Attribuer un blason</h2>${people.length?form('coachBadge',select('Grimpeur','profileId',people,'',true)+select('Discipline','discipline',DISCS.slice(0,2))+select('Couleur','color',COLORS),'Attribuer'):empty()}</div><h2 class="section">Demandes de blasons</h2>${coachBadgeRows()}`}else if(coachTab==='send'){b.innerHTML=`<div class="panel"><h2>Envoyer une séance</h2>${people.length?form('coachSend',select('Grimpeur','profileId',people,'',true)+select('Type','type',[['SEANCE','Séance'],['INFORMATION','Information']])+field('Titre','title','text','',true)+area('Exercices : Exercice | Répétitions | Conseil | Lien vidéo (un par ligne)','exercises')+area('Information','info'),'Transmettre'):empty()}</div>`}else b.innerHTML=s.map(r=>`<div class="exercise ${r.RESULTAT==='REUSSI'?'good':r.RESULTAT==='NON REUSSI'?'bad':''}"><h3>${e(r.EXERCICE)}</h3><p>${e(r.ID_PROFIL)} · ${e(r.TITRE)} · ${e(r.RESULTAT)}</p><p>${e(r.COMMENTAIRE)}</p></div>`).join('')||empty()}
-async function request(action,data={},method='POST',timeout=20000){if(DEMO)return demoRequest(action,data);const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),timeout);try{const url=method==='GET'?API+'?action='+encodeURIComponent(action):API;let res=await fetch(url,method==='GET'?{signal:ctrl.signal,redirect:'follow',cache:'no-store'}:{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action,...data}),signal:ctrl.signal,redirect:'follow'});if(!res.ok)throw Error('Serveur indisponible.');let x=await res.json();if(!x.ok)throw Error(x.error||'Opération impossible.');return x}catch(err){if(err.name==='AbortError')throw Error('Le serveur met trop de temps à répondre. Réessayez.');throw err}finally{clearTimeout(timer)}}
-async function sync(){if(loading||DEMO)return;loading=true;try{let x=await request('public',{},'GET',12000);if(x.version!==VERSION)throw Error('Déploiement Apps Script à mettre à jour.');if(!Array.isArray(x.PAGES)||!Array.isArray(x.BLAZONS))throw Error('Catalogue invalide.');let changed=x.revision!==catalog.revision;catalog={...BASE,...x};storeSet(CACHE,JSON.stringify(catalog));$('#sync').textContent='Catalogue synchronisé';if(changed&&!activeForm&&!$('#modal').open&&!['profil','coach','inscription','reset','population'].includes(page)){app.innerHTML=publicPage(page);loadCommunity(page,routeID)}}catch(err){$('#sync').textContent='Catalogue local — '+err.message}finally{loading=false}}
-async function passwordKey(em,pwd){if(DEMO)return 'demo';if(!crypto.subtle)throw Error('Une connexion HTTPS est requise.');if(pwd.length<4||pwd.length>128)throw Error('Utilisez un mot de passe de 4 à 128 caractères.');let enc=new TextEncoder(),key=await crypto.subtle.importKey('raw',enc.encode(pwd),'PBKDF2',false,['deriveBits']);let bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('EAH-CLIMBING-PASSWORD-v1:'+em.trim().toLowerCase()),iterations:210000},key,256);return [...new Uint8Array(bits)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-async function compress(file){if(!file||!file.size)return '';if(!file.type.startsWith('image/')||file.size>15000000)throw Error('Choisissez une image de moins de 15 Mo.');let url=URL.createObjectURL(file);try{let im=new Image();im.src=url;await im.decode();let c=document.createElement('canvas'),scale=Math.min(1,640/Math.max(im.width,im.height));c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));let ctx=c.getContext('2d');ctx.fillStyle='#192c23';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.78)}finally{URL.revokeObjectURL(url)}}
-function saveAccount(x){let oldPhoto=account?.photo,oldID=account?.profile?.ID;account=x;if(!x.photo&&oldPhoto&&x.profile&&account.profile.ID===oldID&&!x.session)account.photo=oldPhoto;if(x.session)session=x.session;role=x.coach?'coach':'member';storeSet(SESSION,JSON.stringify({session,role}),'sessionStorage')}
-function clearAccount(){account=null;session='';storeDel(SESSION,'sessionStorage')}
-function goProfile(x){saveAccount(x);token='';profileTab='dashboard';try{history.replaceState(null,'',role==='coach'?'#coach':'#profil')}catch(_){location.hash=role==='coach'?'#coach':'#profil'};page=role==='coach'?'coach':'profil';nav();role==='coach'?coachPage():memberPage();window.scrollTo(0,0)}
-async function render(){let epoch=++routeID;activeForm=false;details=[];let h=location.hash.slice(1),query=new URLSearchParams(location.search),parts=h.split('/');page=parts[0]||'accueil';token='';if(query.has('card')&&!h){page='profil';parts=['profil',query.get('card')]}
-if(!NAV.some(x=>x[0]===page)&&!['inscription','coach','reset'].includes(page))page='accueil';nav();if(page==='reset'){authRole=parts[1]==='coach'?'coach':'member';token=parts[2]||'';resetPage();return}if(page==='inscription'){registerPage(false);return}if(page==='profil'&&parts[1]){token=parts[1];app.innerHTML=`<div class="panel auth"><div class="eyebrow">PASSEPORT NFC</div><h2>Votre carte EAH</h2><p>Vérification de la carte…</p></div>`;try{let x=await request('cardRead',{token});if(epoch!==routeID)return;if(x.status==='LIBRE'){registerPage(true)}else if(x.status==='ACTIF'){if(account?.profile&&account.profile.LIEN_NFC.endsWith('/'+token)){memberPage()}else loginPage('Cette carte est déjà activée. Connectez-vous.')}else app.innerHTML=`<div class="panel auth"><h2>Carte indisponible</h2><p>Vérifiez votre lien ou contactez EAH.</p>${link('Mon profil','#profil')}</div>`}catch(err){if(epoch===routeID)app.innerHTML=`<div class="panel auth"><h2>Carte NFC</h2><p>${e(err.message)}</p>${button('Réessayer','refresh')}</div>`}return}if(page==='profil'||page==='coach'){let wanted=page==='coach'?'coach':'member';if(account&&role===wanted){wanted==='coach'?coachPage():memberPage();return}if(session&&role===wanted){app.innerHTML=`<div class="panel auth"><h2>Votre espace</h2><p>Restauration de la session…</p></div>`;try{let x=await request(wanted==='coach'?'coachRead':'member',{session});if(epoch!==routeID)return;saveAccount(x);wanted==='coach'?coachPage():memberPage();return}catch(err){if(epoch!==routeID)return;clearAccount()}}loginPage('',wanted==='coach');return}app.innerHTML=publicPage(page);loadCommunity(page,epoch)}
-function publicPeople(items){return items.length?`<div class="grid">${items.map(r=>`<article class="panel"><div class="eyebrow">${e(r.ID)}</div><h3>${e(r.PRENOM)} ${e(r.NOM)}</h3><p>${e(r.DISCIPLINE)}\n${e(r.PRESENTATION)}</p>${(r.badges||[]).map(b=>tag(b.COULEUR+' · '+b.DISCIPLINE)).join('')}${(r.grades||[]).map(tag).join('')}<div class="actions">${button('Voir le profil','publicProfile',r.ID,'ghost')}</div>${socialButtons('PROFILE',r.ID,r.social)}</article>`).join('')}</div>`:empty('Aucun profil correspondant.')}
-app.addEventListener('input',()=>{activeForm=true});app.addEventListener('change',async ev=>{if(ev.target.name==='photo'&&$('#photoPreview')){try{let img=await compress(ev.target.files[0]);$('#photoPreview').innerHTML=img?`<img class="avatar small" src="${e(img)}" alt="Aperçu de la photo">`:'EAH'}catch(err){ev.target.value='';showModal(`<h2>Photo</h2><p>${e(err.message)}</p>`)}}});
-document.addEventListener('submit',async ev=>{let f=ev.target.closest('form[data-form]');if(!f)return;ev.preventDefault();let action=f.dataset.form;if(['search','publicCerts'].includes(action))communityStamp++;let btn=f.querySelector('button[type=submit]'),status=f.querySelector('.status'),epoch=routeID;if(btn.disabled)return;btn.disabled=true;let old=btn.textContent;btn.textContent='Traitement…';status.textContent='';try{let d={};for(let [k,v] of new FormData(f)){if(!(v instanceof File))d[k]=v}f.querySelectorAll('input[type=checkbox]').forEach(x=>d[x.name]=x.checked);d.id=f.dataset.id;d.role=authRole;d.token=token;if(['register','login','resetPassword'].includes(action)){if(action!=='login'&&d.password!==d.confirm)throw Error('Les mots de passe ne correspondent pas.');d.credential=await passwordKey(d.email,d.password);delete d.password;delete d.confirm;}if(f.elements.photo?.files[0])d.photo=await compress(f.elements.photo.files[0]);if(['register','profileUpdate'].includes(action)&&d.public&&!d.publicRights)throw Error('Confirmez l’autorisation de publication du profil.');if(action==='register'&&!token&&!d.simulation)throw Error('Confirmez la simulation de paiement.');let x=await request(action,{...d,session},'POST',action==='register'?35000:20000);if(epoch!==routeID)return;activeForm=false;if(action==='search'){$('#results').innerHTML=publicPeople(x.items||[]);return}if(action==='publicCerts'){$('#certResults').innerHTML=publicCertCards(x.items||[]);return}if(action==='resetRequest'){status.style.color='var(--green)';status.textContent=x.message;return}if(['register','login','resetPassword'].includes(action)){goProfile(x);return}if(x.profile||x.coach){saveAccount(x);role==='coach'?coachPage():memberPage()}}catch(err){if(status.isConnected){status.style.color='var(--red)';status.textContent=err.message}}finally{if(btn.isConnected){btn.disabled=false;btn.textContent=old}}});
-async function mutate(action,id,el){if(el.disabled)return;el.disabled=true;try{let x=await request(action,{id,session});saveAccount(x);role==='coach'?coachPage():memberPage()}catch(err){showModal(`<h2>EAH Climbing</h2><p>${e(err.message)}</p>`)}finally{el.disabled=false}}
-document.addEventListener('click',async ev=>{let el=ev.target.closest('[data-action]');if(!el)return;let a=el.dataset.action,v=el.dataset.value;switch(a){case 'details':showDetails(v);break;case 'publicProfile':await openPublicProfile(v);break;case 'socialToggle':await toggleSocial(el,v);break;case 'socialRemove':await removeSocial(el,v);break;case 'close':$('#modal').close();break;case 'video':showModal('<h2>Vidéo</h2>'+video(v));break;case 'forgot':forgotPage();break;case 'login':loginPage('',authRole==='coach');break;case 'refresh':render();break;case 'profileTab':profileTab=v;memberPage();if(['social','badges'].includes(v))await refreshMemberTab(v);break;case 'refreshSocial':await refreshMemberTab(profileTab);break;case 'coachTab':coachTab=v;coachPage();break;case 'archiveTraining':case 'archiveCert':case 'socialArchive':case 'archiveBadge':await mutate(a,v,el);break;case 'copyNFC':try{await navigator.clipboard.writeText(account.profile.LIEN_NFC);el.textContent='Lien copié'}catch(_){showModal(`<h2>Mon lien NFC</h2><p>${e(account.profile.LIEN_NFC)}</p>`)}break;case 'logout':{let old=session;clearAccount();token='';try{history.replaceState(null,'',role==='coach'?'#coach':'#profil')}catch(_){location.hash=role==='coach'?'#coach':'#profil'};render();request('logout',{session:old}).catch(()=>{});break}case 'certificate':{let c=account.certifications.find(x=>x.ID===v&&x.STATUT==='VALIDE');if(c)showModal(`<div class="panel" style="text-align:center;border:2px solid var(--gold)"><div class="eyebrow">EAH CLIMBING</div><h2>Certificat de performance</h2><h3>${e(account.profile.PRENOM)} ${e(account.profile.NOM)}</h3><p>${e(c.TITRE)} · ${e(c.COTATION)} · ${e(c.COULEUR)}</p><p>${e(c.ID)} · ${e(date(c.DATE_DECISION))}</p><small>Certification interne EAH Climbing.</small></div>${button('Imprimer','print')}`);break}case 'print':window.print();break;case 'legal':showModal(`<h2>Mentions légales</h2><p>${e(catalog.legal.EDITEUR||'Emeric GOIN — EAH Conformité')}</p>${['STATUT_JURIDIQUE','ADRESSE','SIREN','HEBERGEUR','HEBERGEUR_ADRESSE','HEBERGEUR_TELEPHONE','TELEPHONE','TVA','MEDIATEUR'].filter(k=>catalog.legal[k]).map(k=>`<p>${e(k.replaceAll('_',' '))} : ${e(catalog.legal[k])}</p>`).join('')}<p>Contact : ${e(catalog.legal.CONTACT||'goin.eah@gmail.com')}</p>`);break;case 'privacy':showModal(`<h2>Confidentialité</h2><p>Les données du compte permettent de gérer votre passeport, vos séances et vos certifications. La photo de profil est conservée dans un dossier Drive privé. La publication du nom, de la présentation et de la photo est facultative. La photo ne devient publique qu’avec l’autorisation dédiée. Les interactions sociales sont visibles entre profils publics et peuvent être retirées. En cas de minorité, le représentant légal doit autoriser la publication de l’image. Pour accéder à vos données, les rectifier ou demander leur suppression : ${e(catalog.legal.CONTACT||'goin.eah@gmail.com')}.</p><p>Les vidéos intégrées peuvent charger des services tiers. Le catalogue et la langue sont enregistrés localement ; la session reste dans l’onglet du navigateur.</p>`);break}});
 
-// EAH CLIMBING SOCIAL — filtres, communauté et demandes.
+// CONFIGURATION
+
+const API='https://script.google.com/macros/s/AKfycbx4TsQlRU7fXJPODXdbyALy5TU1KBxPAGdg_qZ3v1Aasp1TMEVbCObb0mqxVYfeGkWN/exec';
+
+const SITE='https://eahconform.github.io/EAH-Climbing/';
+const DEMO=false;
+const VERSION='CLIMBING-SOCIAL-2';
+const CACHE='eah-climbing-social-catalog';
+const SESSION='eah-climbing-fast-session';
+
+const NAV=[
+['accueil','Accueil','Home','Inicio','Startseite','Home'],
+['videos','Vidéos','Videos','Vídeos','Videos','Video'],
+['blasons','Blasons','Badges','Insignias','Abzeichen','Distintivi'],
+['certifications','Certifications','Certifications','Certificaciones','Zertifizierungen','Certificazioni'],
+['population','Population','Community','Comunidad','Community','Comunità'],
+['disciplines','Disciplines','Disciplines','Disciplinas','Disziplinen','Discipline'],
+['blocs','Nos blocs','Our boulders','Bloques','Boulder','Blocchi'],
+['actualites','Actualités','News','Noticias','Aktuelles','Notizie'],
+['boutique','Boutique','Shop','Tienda','Shop','Negozio'],
+['profil','Mon profil','My profile','Mi perfil','Mein Profil','Il mio profilo']
+];
+
+const DISCS=[
+['bloc','Bloc'],
+['voie','Voie'],
+['vitesse','Vitesse'],
+['outdoor','Outdoor'],
+['club','Club']
+];
+
+const COLORS=['Blanc','Orange','Vert','Bleu','Rouge','Noir','Violet'];
+
+const BOUNDS=[
+'3a – 3c','4a – 4c','5a – 5c',
+'6a – 6b','6c – 7a','7a – 7b','7b+ et plus'
+];
+
+const grades=[
+'3a','3b','3c','4a','4b','4c',
+'5a','5b','5c','6a','6a+','6b','6b+',
+'6c','6c+','7a','7a+','7b','7b+','7c','7c+',
+'8a','8a+','8b','8b+','8c','8c+',
+'9a','9a+','9b','9b+','9c'
+];
+
+const DRIVE={
+bloc:'1WgKc8BPcC-3eAN2an1WWf2VWXPmZHEBJ',
+voie:'15ByQHD1IC-DEP7OBYGpxR94SolHvnBQy',
+vitesse:'1dgYHY7e2kjEheZBepMFOKZw4n6lZmdip',
+outdoor:'11UEyzFz8SS_zkBCx_pjHxv1x9z7KcsLz',
+club:'12vI0hcldHsGhv6WpbniK9PlNFv0NO8iY'
+};
+
+const FALL={
+accueil:'outdoor',
+videos:'voie',
+blasons:'bloc',
+certifications:'voie',
+population:'club',
+disciplines:'bloc',
+blocs:'bloc',
+actualites:'club',
+boutique:'outdoor',
+profil:'outdoor'
+};
+
+const TEXTS=[
+'Explorez, grimpez, progressez.',
+'Les performances et les techniques de la communauté.',
+'Sept niveaux de progression.',
+'Une performance observée, une progression reconnue.',
+'Retrouvez les grimpeurs et leurs performances certifiées.',
+'Cinq univers, une passion.',
+'Découvrez les blocs par couleur et cotation.',
+'La vie de la communauté.',
+'Les articles et accessoires EAH.',
+'Votre passeport numérique.'
+];
+
+const BASE={
+revision:'local',
+legal:{
+EDITEUR:'Emeric GOIN — EAH Conformité',
+CONTACT:'goin.eah@gmail.com',
+PRIX_PROFIL:'40'
+},
+
+PAGES:NAV.map(([ID,TITRE],i)=>({
+ID,
+TITRE:ID==='accueil'?'Chaque prise. Un nouveau sommet.':TITRE,
+TEXTE:TEXTS[i],
+IMAGE:ID==='profil'?'':ID+'.webp'
+})),
+
+DISCIPLINES:DISCS.map(([ID,TITRE],i)=>({
+ID,TITRE,
+DESCRIPTION:[
+'Des mouvements courts et intenses.',
+'Technique, endurance et maîtrise.',
+'Précision et rapidité.',
+'Escalade en milieu naturel.',
+'Apprendre et progresser ensemble.'
+][i],
+IMAGE:'drive:'+DRIVE[ID]
+})),
+
+BLAZONS:COLORS.map((COULEUR,i)=>({
+ID:'BZ-'+COULEUR.toLowerCase(),
+COULEUR,
+COTATIONS:BOUNDS[i],
+DESCRIPTION:'Niveau '+(i+1),
+IMAGE:'blazon-'+COULEUR.toLowerCase()+'.png',
+CRITERES_BLOC:'Au moins une performance bloc certifiée dans la plage.',
+CRITERES_VOIE:'Au moins une performance voie certifiée dans la plage.'
+})),
+
+VIDEOS:[],
+
+NOS_BLOCS:[{
+ID:'BLOC-84F68191454B',
+TITRE:'TEST',
+COULEUR:'Blanc',
+COTATION:'3a',
+SALLE:'VAISE',
+DESCRIPTION:'nouveau bloc',
+IMAGE:'drive:'+DRIVE.bloc,
+URL_VIDEO:'https://youtu.be/c1CCTlUSpl0',
+OUVREUR:'Emeric',
+COULEUR_PRISES:'noir'
+}],
+
+ACTUALITES:[],
+BOUTIQUE:[]
+};
+
+const TABS={
+videos:'VIDEOS',
+blasons:'BLAZONS',
+disciplines:'DISCIPLINES',
+blocs:'NOS_BLOCS',
+actualites:'ACTUALITES',
+boutique:'BOUTIQUE'
+};
+
+const $=s=>document.querySelector(s);
+const app=$('#app');
+
+let catalog=BASE;
+let lang='fr';
+let session='';
+let role='member';
+let authRole='member';
+let account=null;
+let routeID=0;
+let page='accueil';
+let token='';
+let profileTab='dashboard';
+let coachTab='queue';
+let loading=false;
+let activeForm=false;
+let details=[];
 let communityStamp=0;
-const allGrades=()=>[['','Toutes'],...grades];const allColors=()=>[['','Toutes'],...COLORS];
-const CRITERES_BASE={bloc:['Départ conforme : prises de départ et position imposée respectées.','Progression sur les prises autorisées, sans aide ni contact interdit.','Arrivée contrôlée : prise finale stabilisée ou sortie conforme.','Vidéo continue permettant de vérifier le départ, les mouvements et la réussite.'],voie:['Départ conforme et utilisation des prises autorisées.','Progression sans chute, repos sur la corde ni aide extérieure pour une réussite en libre.','Arrivée conforme : fin de voie atteinte et assurage/mousquetonnage adapté à la pratique.','Vidéo suffisamment complète pour vérifier les conditions et le mode de réussite.']};
-function criteriaList(d){return catalog.criteria?.[d]?.length?catalog.criteria[d]:CRITERES_BASE[d]||[]}
-function criteriaPanels(){return `<div class="grid">${['bloc','voie'].map(d=>`<section class="panel"><div class="eyebrow">CRITÈRES DE RÉUSSITE</div><h2>${d==='bloc'?'Bloc':'Voie'}</h2><ol>${criteriaList(d).map(s=>`<li style="margin:9px 0">${e(s)}</li>`).join('')}</ol></section>`).join('')}</div>`}
-function criteriaFields(d){return criteriaList(d).map((s,i)=>check(s,'c'+(i+1))).join('')}
-function filterPanel(id){let list=catalog[TABS[id]]||[],holds=[...new Set(list.map(r=>String(r.COULEUR_PRISES||'').trim()).filter(Boolean))].sort();return `<div class="panel"><h2>Filtrer ${id==='blocs'?'les blocs':'les vidéos'}</h2><div class="fields" id="filters">${select('Cotation','grade',allGrades())}${select('Couleur du niveau','color',allColors())}${id==='blocs'?select('Couleur des prises','holds',[['','Toutes'],...holds]):select('Discipline','discipline',[['','Toutes'],...DISCS])}</div><p id="filterCount">${list.length} résultat(s)</p></div><div id="filteredCards">${cards(list,TABS[id])}</div>`}
-function updateFilters(){let f=$('#filters');if(!f)return;let val=n=>f.querySelector('[name="'+n+'"]')?.value||'',g=val('grade'),c=val('color'),p=val('holds'),d=val('discipline');let list=(catalog[TABS[page]]||[]).filter(r=>(!g||String(r.COTATION).toLowerCase()===g.toLowerCase())&&(!c||String(r.COULEUR).toLowerCase()===c.toLowerCase())&&(!p||String(r.COULEUR_PRISES)===p)&&(!d||String(r.DISCIPLINE).toLowerCase()===d.toLowerCase()));details=[];$('#filteredCards').innerHTML=cards(list,TABS[page]);$('#filterCount').textContent=list.length+' résultat(s)'}
-app.addEventListener('change',ev=>{if(ev.target.closest('#filters'))updateFilters()});
-function socialButtons(kind,id,s={}){return `<div class="actions" data-social-kind="${e(kind)}" data-social-id="${e(id)}">${button((s.liked?'♥':'♡')+' '+(s.likes||0)+' J’aime','socialToggle',kind+'|'+id+'|LIKE',s.liked?'primary':'ghost')}${button((s.followed?'✓ Suivi':'＋ Suivre')+' · '+(s.follows||0),'socialToggle',kind+'|'+id+'|FOLLOW',s.followed?'primary':'ghost')}</div>`}
-function publicCertCards(items){return items.length?`<div class="grid">${items.map(c=>`<article class="panel"><div class="eyebrow">${e(c.DISCIPLINE)} / ${e(date(c.DATE))}</div><h3>${e(c.TITRE)}</h3>${tag(c.COTATION)}${tag(c.COULEUR)}<p>${e(c.NOM_PUBLIC)} · ${e(c.MODE)}</p>${video(c.VIDEO).replace('loading="eager"','loading="lazy"')}${button('Voir le profil','publicProfile',c.ID_PROFIL,'ghost')}${socialButtons('CERT',c.ID,c.social)}</article>`).join('')}</div>`:empty('Aucune certification publique.')}
-async function loadCommunity(id,epoch){let dest=id==='population'?'results':id==='certifications'?'certResults':'';if(!dest||!$('#'+dest))return;let node=$('#'+dest);let stamp=++communityStamp;node.innerHTML='<p>Chargement de la communauté…</p>';try{let x=await request(id==='population'?'search':'publicCerts',{session});if(epoch!==routeID||stamp!==communityStamp||!node.isConnected||activeForm)return;node.innerHTML=id==='population'?publicPeople(x.items||[]):publicCertCards(x.items||[])}catch(err){if(node.isConnected)node.innerHTML=`<p>${e(err.message)}</p>`}}
-async function openPublicProfile(id){let epoch=routeID;showModal('<h2>Profil public</h2><p>Chargement…</p>');try{let x=await request('publicProfile',{id,session});if(epoch!==routeID||!$('#modal').open)return;let p=x.person;showModal(`<div class="profile-top">${/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.photo||'')?`<img class="avatar" src="${e(x.photo)}" alt="Photo publique">`:`<div class="avatar">${e((p.PRENOM||'E')[0]+(p.NOM||'A')[0])}</div>`}<div><h2>${e(p.PRENOM)} ${e(p.NOM)}</h2><p>${e(p.DISCIPLINE)}</p></div></div><p>${e(p.PRESENTATION)}</p>${(p.badges||[]).map(b=>tag(b.COULEUR+' · '+b.DISCIPLINE)).join('')}${socialButtons('PROFILE',p.ID,p.social)}<h3>Certifications publiques</h3>${publicCertCards(x.certifications||[])}`)}catch(err){if(epoch===routeID&&$('#modal').open)showModal(`<h2>Profil public</h2><p>${e(err.message)}</p>`)}}
-async function toggleSocial(el,v){if(!session||role!=='member'){showModal(`<h2>Rejoignez la communauté</h2><p>Connectez-vous pour aimer ou suivre.</p>${link('Se connecter','#profil','primary')}`);return}let [kind,id,type]=v.split('|');let group=el.closest('[data-social-kind]');group?.querySelectorAll('button').forEach(b=>b.disabled=true);try{let x=await request('socialToggle',{kind,id,type,session});document.querySelectorAll('[data-social-kind]').forEach(n=>{if(n.dataset.socialKind===kind&&n.dataset.socialId===id)n.outerHTML=socialButtons(kind,id,x.social)})}catch(err){alert(err.message)}finally{group?.querySelectorAll('button').forEach(b=>b.disabled=false)}}
-async function removeSocial(el,v){let [kind,id,type]=v.split('|');el.disabled=true;try{await request('socialToggle',{kind,id,type,session,remove:true});let x=await request('member',{session});saveAccount(x);memberPage()}catch(err){alert(err.message)}finally{el.disabled=false}}
-function socialRows(list,canArchive=true,outgoing=false){return list.length?list.map(r=>`<div class="exercise"><div class="eyebrow">${e(date(r.DATE))} · ${r.TYPE==='LIKE'?'J’aime':'Abonnement'}</div><h3>${e(outgoing?r.cible:r.acteur)}</h3><p>${e(r.titre)}</p><div class="actions">${outgoing?button('Retirer','socialRemove',r.CIBLE_TYPE+'|'+r.CIBLE+'|'+r.TYPE,'ghost'):canArchive?button('Archiver la notification','socialArchive',r.ID,'ghost'):''}</div></div>`).join(''):empty('Aucune interaction.')}
-async function refreshMemberTab(tab){let epoch=routeID;try{let x=await request('member',{session});if(epoch!==routeID||profileTab!==tab||page!=='profil')return;saveAccount(x);memberPage()}catch(err){console.warn(err.message)}}
-function socialPage(){let s=account.social||{},inc=s.incoming||[],out=s.outgoing||[],live=inc.filter(r=>!r.ARCHIVE_LE);return `<div class="panel"><div class="eyebrow">EAH COMMUNITY</div><h2>Mon espace social</h2><p>Les interactions sont possibles entre profils publics. Archiver une notification ne supprime pas le like ou l’abonnement.</p><div class="stats"><div class="stat"><b>${inc.filter(r=>r.TYPE==='FOLLOW'&&r.CIBLE_TYPE==='PROFILE').length}</b><small>Abonnés</small></div><div class="stat"><b>${out.filter(r=>r.TYPE==='FOLLOW'&&r.CIBLE_TYPE==='PROFILE').length}</b><small>Abonnements</small></div><div class="stat"><b>${inc.filter(r=>r.TYPE==='LIKE').length}</b><small>J’aime reçus</small></div></div>${button('Actualiser','refreshSocial','','ghost')}${link('Explorer la population','#population','primary')}${link('Certifications publiques','#certifications','ghost')}</div><h2 class="section">Nouvelles interactions</h2>${socialRows(live)}<h2 class="section">Mes likes et abonnements</h2>${socialRows(out,false,true)}<h2 class="section">Archives sociales</h2>${socialRows(inc.filter(r=>r.ARCHIVE_LE),false)}`}
-function badgeRows(list,canArchive=true){return list.length?list.map(r=>`<div class="panel"><div class="eyebrow">${e(date(r.DATE))}</div><h3>${e(r.COULEUR)} · ${e(r.DISCIPLINE)}</h3>${tag(r.STATUT)}<p>${e(r.COMMENTAIRE)}</p>${r.RETOUR?`<p>Retour coach : ${e(r.RETOUR)}</p>`:''}${canArchive&&r.STATUT!=='EN ATTENTE'?button('Archiver','archiveBadge',r.ID,'ghost'):''}</div>`).join(''):empty('Aucune demande.')}
-function badgePage(){return `<div class="panel"><h2>Mes blasons obtenus</h2>${(account.profile.badges||[]).map(b=>tag(b.COULEUR+' · '+b.DISCIPLINE)).join('')||empty('Aucun blason attribué.')}</div><div class="panel"><h2>Demander un blason</h2><p>Le coach vérifiera votre demande selon les critères du niveau choisi.</p>${form('badgeRequest',select('Discipline','discipline',DISCS.slice(0,2))+select('Couleur','color',COLORS)+area('Justification / performances','comment'),'Envoyer la demande')}</div><h2 class="section">Suivi de mes demandes</h2>${badgeRows((account.badgeRequests||[]).filter(r=>!r.ARCHIVE_LE))}`}
-function coachBadgeRows(){return (account.badgeRequests||[]).map(r=>`<div class="panel"><h3>${e(r.COULEUR)} · ${e(r.DISCIPLINE)}</h3><p>${e(account.athletes?.find(a=>a.ID===r.ID_PROFIL)?.PRENOM||'')} ${e(account.athletes?.find(a=>a.ID===r.ID_PROFIL)?.NOM||r.ID_PROFIL)} — ${e(r.COMMENTAIRE)}</p>${form('coachBadgeDecision',select('Décision','status',[['VALIDE','Valider'],['REFUSE','Refuser']])+area('Retour au grimpeur','feedback'),'Enregistrer la décision','',r.ID)}</div>`).join('')||empty('Aucune demande en attente.')}
-$('#modal').addEventListener('close',()=>{$('#modalBody').innerHTML=''});$('#menu').onclick=()=>{let x=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(x))};$('#lang').value=lang;$('#lang').onchange=ev=>{lang=ev.target.value;storeSet('eah-climbing-language',lang);nav()};window.addEventListener('hashchange',()=>{if($('#modal').open)$('#modal').close();window.scrollTo(0,0);render()});window.addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(()=>{if(!document.hidden)sync()},60000);
-// Le mode aperçu n'appelle jamais le serveur.
-async function demoRequest(action,d){if(action==='cardRead')return {ok:true,status:'LIBRE'};if(action==='resetRequest')return {ok:true,message:'Aperçu : aucun e-mail réel envoyé.'};if(action==='search')return {ok:true,items:[]};if(['login','register','resetPassword','member','profileUpdate'].includes(action)){return {ok:true,session:'demo',profile:{ID:'CL-DEMO',PRENOM:d.first||account?.profile?.PRENOM||'Camille',NOM:d.last||account?.profile?.NOM||'Martin',EMAIL:d.email||'demo@example.fr',DISCIPLINE:d.discipline||'bloc',PRESENTATION:d.description||'',PUBLICATION:d.public?'OUI':'NON',LIEN_NFC:SITE+'#profil/demo',badges:[{COULEUR:'Vert',DISCIPLINE:'bloc'}]},photo:d.photo||account?.photo||'',certifications:[],training:[]}}return {ok:true}}
-if(DEMO){$('#demo').hidden=false;clearAccount();catalog=BASE;}render();sync();
-</script></body></html>
+let publicProfileStamp=0;
+
+const escapeHTML=v=>String(v??'').replace(
+/[&<>"']/g,
+c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])
+);
+
+const e=escapeHTML;
+
+function storeGet(k,where='localStorage'){
+try{return window[where].getItem(k)}catch(_){return null}
+}
+
+function storeSet(k,v,where='localStorage'){
+try{window[where].setItem(k,v)}catch(_){}
+}
+
+function storeDel(k,where='localStorage'){
+try{window[where].removeItem(k)}catch(_){}
+}
+
+try{
+let x=JSON.parse(storeGet(CACHE)||'null');
+if(x?.PAGES&&x?.BLAZONS)catalog={...BASE,...x};
+}catch(_){}
+
+lang=storeGet('eah-climbing-language')||'fr';
+
+if(!['fr','en','es','de','it'].includes(lang))lang='fr';
+
+try{
+let x=JSON.parse(storeGet(SESSION,'sessionStorage')||'null');
+session=x?.session||'';
+role=x?.role==='coach'?'coach':'member';
+}catch(_){}
+
+const text=id=>{
+let r=NAV.find(a=>a[0]===id);
+return r?r[1+['fr','en','es','de','it'].indexOf(lang)]:id;
+};
+
+const button=(label,action,value='',cls='')=>
+`<button type="button" class="${cls}" data-action="${e(action)}" data-value="${e(value)}">${e(label)}</button>`;
+
+const link=(label,href,cls='')=>
+`<a class="button ${cls}" href="${e(href)}">${e(label)}</a>`;
+
+const tag=t=>t?`<span class="tag">${e(t)}</span>`:'';
+
+const empty=t=>
+`<div class="empty">${e(t||'Aucun contenu publié pour le moment.')}</div>`;
+
+const date=v=>v?new Date(v).toLocaleDateString('fr-FR'):'';
+
+const cash=v=>Number(v||0).toLocaleString('fr-FR',{
+style:'currency',currency:'EUR'
+});
+
+const allGrades=()=>[['','Toutes'],...grades];
+const allColors=()=>[['','Toutes'],...COLORS];
+
+const normaliser=v=>String(v||'').trim().toLowerCase();
+
+function safeURL(v){
+try{
+let u=new URL(String(v));
+return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';
+}catch(_){return ''}
+}
+
+function driveId(v){
+let s=String(v||'').trim();
+
+return s.match(/^drive:([\w-]{15,150})$/)?.[1]
+||s.match(/^([\w-]{20,150})$/)?.[1]
+||(/^https:\/\/(?:drive|docs)\.google\.com\//i.test(s)
+?s.match(/\/d\/([\w-]{15,150})/)?.[1]
+||s.match(/[?&]id=([\w-]{15,150})/)?.[1]
+:'')||'';
+}
+
+function thumb(id){
+return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w1200';
+}
+
+function fallbackSVG(type){
+
+const title=type==='club'?'CLUB':
+type==='voie'?'VOIE':
+type==='vitesse'?'VITESSE':
+type==='bloc'?'BLOC':'OUTDOOR';
+
+let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650">
+<defs>
+<linearGradient id="g" x2="1" y2="1">
+<stop stop-color="#345744"/>
+<stop offset="1" stop-color="#101e18"/>
+</linearGradient>
+</defs>
+<rect width="1000" height="650" fill="url(#g)"/>
+<g fill="none" stroke="#d7bf87" stroke-width="2" opacity=".38">
+<path d="M-50 610L290 125 485 410 640 215 1050 610M-20 650L310 195 485 455 645 290 1000 650"/>
+<circle cx="780" cy="150" r="70"/>
+</g>
+<text x="70" y="565" fill="#dfc58e" opacity=".6" font-family="Arial" font-size="20" letter-spacing="9">EAH / ${title}</text>
+</svg>`;
+
+return 'data:image/svg+xml,'+encodeURIComponent(svg);
+}
+
+function sources(v,f='outdoor'){
+
+let s=String(v||'').trim();
+let id=driveId(s);
+let result=[];
+let local=type=>['climbing-'+type+'.jpg'];
+
+if(id){
+let disc=Object.keys(DRIVE).find(k=>DRIVE[k]===id);
+if(disc)result.push(...local(disc));
+result.push(thumb(id));
+
+}else if(safeURL(s)){
+result.push(safeURL(s));
+
+}else if(/^(?:[\w-]+\/)*[\w.-]+\.(?:webp|png|jpe?g|gif)$/i.test(s)&&!s.includes('..')){
+result.push(s);
+}
+
+if(DRIVE[f])result.push(...local(f),thumb(DRIVE[f]));
+
+return [...new Set(result)].concat(fallbackSVG(f));
+}
+
+function photo(v,alt,f='outdoor',contain=false,priority=false){
+
+let a=sources(v,f);
+
+return `<div class="photo${contain?' contain':''}">
+<img alt="${e(alt)}"
+src="${e(DEMO?fallbackSVG(f):a[0])}"
+data-sources="${e(JSON.stringify(a.slice(1)))}"
+decoding="async"
+loading="eager"
+${priority?'fetchpriority="high"':''}>
+</div>`;
+}
+
+document.addEventListener('error',ev=>{
+
+let im=ev.target;
+
+if(im.tagName!=='IMG')return;
+
+if(im.dataset.sources){
+
+let a;
+
+try{a=JSON.parse(im.dataset.sources)}catch(_){a=[]}
+
+if(a.length){
+im.dataset.sources=JSON.stringify(a.slice(1));
+im.src=a[0];
+}else{
+im.removeAttribute('data-sources');
+if(im.classList.contains('badge-image'))im.hidden=true;
+}
+
+}else if(im.dataset.initials){
+
+let avatar=document.createElement('div');
+avatar.className=im.className;
+avatar.textContent=im.dataset.initials;
+im.replaceWith(avatar);
+
+}
+
+},true);
+
+function video(v){
+
+let s=safeURL(v);
+if(!s)return '';
+
+let u=new URL(s),id='',src='';
+
+if(u.hostname==='youtu.be')id=u.pathname.slice(1);
+
+if(['youtube.com','www.youtube.com','m.youtube.com','www.youtube-nocookie.com'].includes(u.hostname)){
+id=u.searchParams.get('v')
+||u.pathname.match(/\/(?:shorts|embed|live)\/([\w-]+)/)?.[1]
+||'';
+}
+
+if(/^[\w-]{11}$/.test(id)){
+src='https://www.youtube-nocookie.com/embed/'+id;
+
+}else if(driveId(s)){
+src='https://drive.google.com/file/d/'+driveId(s)+'/preview';
+
+}else if(/(^|\.)vimeo\.com$/.test(u.hostname)&&/\d+/.test(u.pathname)){
+src='https://player.vimeo.com/video/'+u.pathname.match(/\d+/)[0];
+
+}else if(/\.(mp4|webm)(\?|$)/i.test(s)){
+return `<video class="video" controls playsinline preload="metadata" src="${e(s)}"></video>`;
+}
+
+if(src)return `<iframe class="video"
+title="Vidéo EAH Climbing"
+src="${e(src)}"
+loading="eager"
+allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+allowfullscreen
+referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+
+return `<a class="button" href="${e(s)}" target="_blank" rel="noopener noreferrer">Ouvrir la vidéo</a>`;
+}
+
+// PHOTOS ET BLAZONS DES PROFILS
+
+function publicAvatarEAH(p){
+
+const initiales=(
+String(p.PRENOM||'E').slice(0,1)+
+String(p.NOM||'A').slice(0,1)
+).toUpperCase();
+
+const image=String(p.photo||'');
+
+if(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(image)){
+
+return `<img class="public-avatar"
+src="${e(image)}"
+data-initials="${e(initiales)}"
+alt="Photo de profil"
+loading="lazy"
+decoding="async">`;
+
+}
+
+return `<div class="public-avatar">${e(initiales)}</div>`;
+}
+
+function publicBadgeImagesEAH(badges){
+
+if(!Array.isArray(badges)||!badges.length)return '';
+
+const valides=badges.filter(b=>
+COLORS.some(c=>normaliser(c)===normaliser(b.COULEUR))
+);
+
+const uniques=valides.filter((b,i,liste)=>
+liste.findIndex(x=>
+normaliser(x.COULEUR)===normaliser(b.COULEUR)&&
+normaliser(x.DISCIPLINE)===normaliser(b.DISCIPLINE)
+)===i
+);
+
+if(!uniques.length)return '';
+
+return `<div class="badge-list">
+
+${uniques.map(b=>{
+
+const couleur=normaliser(b.COULEUR);
+
+const fiche=(catalog.BLAZONS||[]).find(
+x=>normaliser(x.COULEUR)===couleur
+);
+
+const fichier='blazon-'+couleur+'.png';
+
+const images=[
+...sources(fiche?.IMAGE||fichier,'').slice(0,-1),
+fichier
+];
+
+const liens=[...new Set(images)];
+
+return `<div class="badge-item">
+
+<img class="badge-image"
+src="${e(liens[0])}"
+data-sources="${e(JSON.stringify(liens.slice(1)))}"
+alt="Blason ${e(b.COULEUR)}"
+loading="lazy"
+decoding="async">
+
+<div class="badge-name">${e(b.COULEUR)}</div>
+<small>${e(b.DISCIPLINE||'')}</small>
+
+</div>`;
+
+}).join('')}
+
+</div>`;
+}
+
+// NAVIGATION
+
+function nav(){
+
+document.documentElement.lang=lang;
+
+$('#nav').innerHTML=NAV.map(([id])=>
+`<a href="#${id}" ${id===page?'class="active" aria-current="page"':''}>${e(text(id))}</a>`
+).join('');
+
+$('#nav').classList.remove('open');
+$('#menu').setAttribute('aria-expanded','false');
+}
+
+function pData(id){
+return catalog.PAGES.find(x=>x.ID===id)
+||BASE.PAGES.find(x=>x.ID===id)||{};
+}
+
+function hero(id){
+
+let p=pData(id);
+
+let title=id==='accueil'
+?p.TITRE||'Chaque prise. Un nouveau sommet.'
+:p.TITRE||text(id);
+
+return `<section class="hero ${id==='accueil'?'home':''}">
+
+${photo(p.IMAGE,title,FALL[id]||'outdoor',false,true)}
+
+<div class="hero-copy">
+<div class="eyebrow">EAH CLIMBING / ${e(text(id))}</div>
+<h1>${e(title)}</h1>
+<p>${e(p.TEXTE||'')}</p>
+
+${id==='accueil'?`<div class="actions">
+${link('Créer mon profil','#inscription','primary')}
+${link('Mon profil','#profil','ghost')}
+${link('Explorer','#disciplines','ghost')}
+</div>`:''}
+
+</div>
+</section>
+${p.URL_VIDEO?video(p.URL_VIDEO):''}`;
+}
+
+function home(){
+
+return hero('accueil')+`
+
+<section class="panel">
+
+<div class="eyebrow">PASSEPORT NUMÉRIQUE NFC</div>
+<h2>Votre progression. Votre identité.</h2>
+<p>Vos blasons, certifications et séances, réunis dans un espace personnel.</p>
+
+<div class="stats">
+<div class="stat"><b>7</b><small>Blasons</small></div>
+<div class="stat"><b>5</b><small>Disciplines</small></div>
+<div class="stat"><b>NFC</b><small>Passeport numérique</small></div>
+</div>
+
+${link('Créer mon profil','#inscription','primary')}
+
+</section>
+
+<h2 class="section">Explorer l'univers EAH</h2>
+
+<div class="grid">
+
+${['disciplines','blasons','certifications','population','blocs','videos','actualites','boutique','profil'].map(id=>{
+
+let p=pData(id);
+
+return `<article class="card">
+<a class="photo-btn" href="#${id}">${photo(p.IMAGE,text(id),FALL[id])}</a>
+<div class="card-content">
+<div class="eyebrow">EAH CLIMBING</div>
+<h3>${e(text(id))}</h3>
+<p>${e(p.TEXTE)}</p>
+${link('Explorer','#'+id,'ghost')}
+</div>
+</article>`;
+
+}).join('')}
+
+</div>`;
+}
+
+function detailKey(r,type){
+return details.push({r,type})-1;
+}
+
+function cards(list,type){
+
+return list.length?`<div class="grid">
+
+${list.map(r=>{
+
+let title=r.TITRE||r.COULEUR||'EAH Climbing';
+let k=detailKey(r,type);
+let f=DRIVE[r.ID]?r.ID:type==='VIDEOS'?'voie':'bloc';
+
+return `<article class="card">
+
+<button class="photo-btn" data-action="details" data-value="${k}">
+${photo(r.IMAGE,title,f,type==='BLAZONS')}
+</button>
+
+<div class="card-content">
+
+<div class="eyebrow">${e(r.DATE?date(r.DATE):'EAH CLIMBING')}</div>
+
+<h3>${e(title)}</h3>
+${tag(r.COULEUR)}
+${tag(r.COTATION||r.COTATIONS)}
+
+<p>${e(r.DESCRIPTION||r.TEXTE||'')}</p>
+
+${r.PRIX_EUR?`<h3>${e(cash(r.PRIX_EUR))}</h3>`:''}
+
+${button(r.URL_VIDEO?'Voir la vidéo et la fiche':'Voir la fiche','details',k,'ghost')}
+
+</div>
+</article>`;
+
+}).join('')}
+
+</div>`:empty();
+}
+
+function showModal(html){
+$('#modalBody').innerHTML=html;
+if(!$('#modal').open)$('#modal').showModal();
+}
+
+function showDetails(k){
+
+let x=details[Number(k)];
+if(!x)return;
+
+let {r,type}=x;
+let title=r.TITRE||r.COULEUR||'EAH Climbing';
+
+showModal(`
+
+<h2>${e(title)}</h2>
+
+${photo(r.IMAGE,title,DRIVE[r.ID]?r.ID:'bloc',type==='BLAZONS')}
+
+${tag(r.COULEUR)}
+${tag(r.COTATION||r.COTATIONS)}
+
+<p>${e(r.DESCRIPTION||r.TEXTE||'')}</p>
+
+${r.SALLE?`<p>Salle : ${e(r.SALLE)}</p>`:''}
+${r.OUVREUR?`<p>Ouvreur : ${e(r.OUVREUR)}</p>`:''}
+${r.COULEUR_PRISES?`<p>Couleur des prises : ${e(r.COULEUR_PRISES)}</p>`:''}
+
+${r.CRITERES_BLOC?`<h3>Critères bloc</h3><p>${e(r.CRITERES_BLOC)}</p>`:''}
+${r.CRITERES_VOIE?`<h3>Critères voie</h3><p>${e(r.CRITERES_VOIE)}</p>`:''}
+
+${r.PRIX_EUR?`<h3>${e(cash(r.PRIX_EUR))}</h3>`:''}
+
+${video(r.URL_VIDEO)}
+
+`);
+}
+
+// FORMULAIRES
+
+function field(label,name,type='text',value='',req=false,wide=false,extra=''){
+
+return `<label class="${wide?'wide':''}">
+${e(label)}
+<input name="${e(name)}" type="${type}" value="${e(value)}" ${req?'required':''} ${extra}>
+</label>`;
+}
+
+function select(label,name,opts,value='',wide=false){
+
+return `<label class="${wide?'wide':''}">
+${e(label)}
+<select name="${e(name)}">
+
+${opts.map(x=>{
+let [v,l]=Array.isArray(x)?x:[x,x];
+return `<option value="${e(v)}" ${v===value?'selected':''}>${e(l)}</option>`;
+}).join('')}
+
+</select>
+</label>`;
+}
+
+function area(label,name,value=''){
+
+return `<label class="wide">
+${e(label)}
+<textarea name="${e(name)}" maxlength="1000">${e(value)}</textarea>
+</label>`;
+}
+
+function check(label,name,checked=false,req=false){
+
+return `<label class="wide check">
+<input type="checkbox" name="${e(name)}" ${checked?'checked':''} ${req?'required':''}>
+<span>${e(label)}</span>
+</label>`;
+}
+
+function form(action,fields,label,extras='',id=''){
+
+return `<form data-form="${e(action)}" data-id="${e(id)}">
+<div class="fields">${fields}</div>
+<div class="form-footer">
+<button class="primary" type="submit">${e(label)}</button>
+${extras}
+</div>
+<div class="status" role="status" aria-live="polite"></div>
+</form>`;
+}
+
+// POPULATION : RECHERCHE MANUELLE UNIQUEMENT
+
+function searchPlaceholder(){
+
+return `<div class="panel search-placeholder">
+
+<div class="eyebrow">EAH COMMUNITY</div>
+<h3>Découvrez la communauté</h3>
+<p>Recherchez un grimpeur par son nom, son prénom, son identifiant ou sa cotation.</p>
+<small>Aucun profil ne s'affiche sans recherche.</small>
+
+</div>`;
+}
+
+function population(){
+
+return hero('population')+`
+
+<section class="panel">
+
+<h2>Rechercher un grimpeur</h2>
+
+<p>Renseignez au moins un critère pour accéder aux profils publics.</p>
+
+${form(
+'search',
+
+field('Prénom, nom, identifiant ou cotation','q','search','',false,true,'maxlength="80" placeholder="Ex. : Emeric, CL-001 ou 6a"')+
+
+select('Cotation exacte','grade',allGrades())+
+
+select('Couleur du niveau','color',allColors())+
+
+select('Difficulté minimale','min',allGrades())+
+
+select('Difficulté maximale','max',allGrades())+
+
+select('Discipline du profil','discipline',[['','Toutes'],...DISCS]),
+
+'Rechercher',
+
+button('Effacer la recherche','clearSearch','','ghost')
+
+)}
+
+</section>
+
+<div id="results" aria-live="polite">
+${searchPlaceholder()}
+</div>`;
+}
+
+function publicPeople(items){
+
+if(!Array.isArray(items)||!items.length){
+return empty('Aucun profil correspondant à votre recherche.');
+}
+
+return `
+
+<p class="result-count">${items.length} profil(s) trouvé(s)</p>
+
+<div class="grid">
+
+${items.map(r=>`
+
+<article class="population-card">
+
+<div class="population-head">
+
+${publicAvatarEAH(r)}
+
+<div class="population-identity">
+<div class="eyebrow">${e(r.ID)}</div>
+<h3>${e(r.PRENOM)} ${e(r.NOM)}</h3>
+<p>${e(r.DISCIPLINE)}</p>
+</div>
+
+</div>
+
+${r.PRESENTATION?`<p>${e(r.PRESENTATION)}</p>`:''}
+
+${publicBadgeImagesEAH(r.badges)}
+
+<div>${(r.grades||[]).map(tag).join('')}</div>
+
+<div class="actions">
+${button('Voir le profil','publicProfile',r.ID,'ghost')}
+</div>
+
+${socialButtons('PROFILE',r.ID,r.social)}
+
+</article>
+
+`).join('')}
+
+</div>`;
+}
+
+function publicPage(id){
+
+details=[];
+
+if(id==='accueil')return home();
+
+if(id==='population')return population();
+
+if(id==='certifications')return hero(id)+`
+
+<div class="panel">
+<h2>Faites reconnaître vos performances.</h2>
+<p>Les certifications EAH sont des reconnaissances internes de progression.</p>
+${link('Mon profil','#profil','primary')}
+</div>
+
+${criteriaPanels()}
+
+<h2 class="section">Certifications de la communauté</h2>
+
+<div class="panel">
+
+${form(
+'publicCerts',
+select('Cotation','grade',allGrades())+
+select('Couleur','color',allColors())+
+select('Discipline','discipline',[['','Toutes'],...DISCS.slice(0,2)]),
+'Afficher les certifications'
+)}
+
+</div>
+
+<div id="certResults"></div>
+
+<h2 class="section">Les sept blasons</h2>
+
+`+cards(catalog.BLAZONS,'BLAZONS');
+
+if(['videos','blocs'].includes(id))return hero(id)+filterPanel(id);
+
+if(TABS[id])return hero(id)+cards(catalog[TABS[id]]||[],TABS[id]);
+
+return home();
+}
+
+// CONNEXION ET INSCRIPTION
+
+function loginPage(message='',isCoach=false){
+
+authRole=isCoach?'coach':'member';
+
+app.innerHTML=`<section class="panel auth">
+
+<div class="eyebrow">${isCoach?'ESPACE COACH':'PASSEPORT NUMÉRIQUE NFC'}</div>
+
+<h1>Connexion</h1>
+<p>Accédez à votre espace personnel.</p>
+
+${message?`<div class="notice">${e(message)}</div>`:''}
+
+${form(
+'login',
+field('Adresse e-mail','email','email','',true,true,'autocomplete="email" maxlength="254"')+
+field('Mot de passe','password','password','',true,true,'autocomplete="current-password" maxlength="128"'),
+'Se connecter',
+button('Mot de passe oublié ?','forgot','','link')
+)}
+
+${!isCoach?`<div class="actions">${link('Créer mon profil','#inscription','ghost')}</div>`:''}
+
+</section>`;
+}
+
+function forgotPage(){
+
+app.innerHTML=`<section class="panel auth">
+
+<div class="eyebrow">SÉCURITÉ</div>
+<h1>Mot de passe oublié</h1>
+<p>Un lien valable 30 minutes sera envoyé à votre adresse e-mail.</p>
+
+${form(
+'resetRequest',
+field('Adresse e-mail','email','email','',true,true,'autocomplete="email"'),
+'Envoyer le lien',
+button('Retour à la connexion','login','','link')
+)}
+
+</section>`;
+}
+
+function resetPage(){
+
+app.innerHTML=`<section class="panel auth">
+
+<div class="eyebrow">SÉCURITÉ</div>
+<h1>Nouveau mot de passe</h1>
+
+${form(
+'resetPassword',
+
+field('Adresse e-mail','email','email','',true,true,'autocomplete="email"')+
+
+field('Nouveau code personnel (4 caractères minimum)','password','password','',true,true,'autocomplete="new-password" minlength="4" maxlength="128"')+
+
+field('Confirmer le mot de passe','confirm','password','',true,true,'autocomplete="new-password" minlength="4" maxlength="128"'),
+
+'Enregistrer et me connecter'
+)}
+
+</section>`;
+}
+
+function registerPage(claim=false){
+
+authRole='member';
+
+app.innerHTML=`<section class="panel auth">
+
+<div class="eyebrow">${claim?'CARTE NFC / PREMIÈRE ACTIVATION':'PASSEPORT NUMÉRIQUE NFC'}</div>
+
+<h1>Créer mon profil</h1>
+
+<p>${claim?'Votre carte sera associée à votre compte automatiquement.':'Une carte disponible vous sera attribuée dans l’ordre.'} Votre espace s’ouvrira juste après validation.</p>
+
+${!claim?`<div class="notice">Création : ${e(cash(catalog.legal.PRIX_PROFIL||40))} — simulation, aucun paiement encaissé.</div>`:''}
+
+${form(
+'register',
+
+`<label class="wide">
+
+Photo de profil (facultative)
+
+<div style="display:flex;align-items:center;gap:15px;margin-top:8px">
+
+<div id="photoPreview" class="avatar small">EAH</div>
+
+<input name="photo" type="file" accept="image/*" aria-label="Importer une photo de profil">
+
+</div>
+
+<small>Galerie ou appareil photo. Photo privée par défaut.</small>
+
+</label>`+
+
+field('Prénom','first','text','',true,false,'maxlength="80" autocomplete="given-name"')+
+
+field('Nom','last','text','',true,false,'maxlength="80" autocomplete="family-name"')+
+
+field('Adresse e-mail','email','email','',true,true,'autocomplete="email" maxlength="254"')+
+
+field('Code personnel (4 caractères minimum)','password','password','',true,true,'autocomplete="new-password" minlength="4" maxlength="128"')+
+
+field('Confirmer le mot de passe','confirm','password','',true,true,'autocomplete="new-password" minlength="4" maxlength="128"')+
+
+select('Discipline','discipline',DISCS,'bloc',true)+
+
+area('Présentation (facultative)','description')+
+
+check('Rendre mon nom, ma présentation et mes performances autorisées visibles dans la population.','public')+
+
+check('Je confirme être autorisé à rendre mon profil public (accord du représentant légal si mineur).','publicRights')+
+
+check('J’autorise la publication de ma photo et confirme disposer des droits nécessaires (autorisation du représentant légal si mineur).','imageRights')+
+
+check('J’accepte la création de mon profil et le traitement de mes données.','consent',false,true)+
+
+(!claim?check('Je comprends que le paiement est simulé.','simulation',false,true):''),
+
+'Créer mon profil et me connecter'
+
+)}
+
+</section>`;
+}
+
+function avatar(p){
+
+const initials=(
+String(p.PRENOM||'E').slice(0,1)+
+String(p.NOM||'A').slice(0,1)
+).toUpperCase();
+
+return account?.photo&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(account.photo)
+
+?`<img class="avatar" src="${e(account.photo)}" data-initials="${e(initials)}" alt="Photo de profil">`
+
+:`<div class="avatar">${e(initials)}</div>`;
+}
+
+function certCard(c,own=true){
+
+return `<div class="panel">
+
+<div class="eyebrow">${e(date(c.DATE))} / ${e(c.DISCIPLINE)}</div>
+
+<h3>${e(c.TITRE)}</h3>
+
+${tag(c.COTATION)}
+${tag(c.COULEUR)}
+${tag(c.STATUT)}
+
+<p>${e(c.COMMENTAIRE)}</p>
+
+${c.RETOUR?`<p>Retour du coach : ${e(c.RETOUR)}</p>`:''}
+
+<div class="actions">
+
+${c.VIDEO?button('Voir la vidéo','video',c.VIDEO):''}
+
+${own&&c.STATUT==='VALIDE'?button('Certificat EAH','certificate',c.ID):''}
+
+${own&&!c.ARCHIVE_LE&&['VALIDE','REFUSE'].includes(c.STATUT)?button('Archiver','archiveCert',c.ID,'ghost'):''}
+
+</div>
+
+</div>`;
+}
+
+function groups(list,archived){
+
+let m=new Map();
+
+list.filter(r=>!!r.ARCHIVE_LE===archived).forEach(r=>{
+
+let id=r.ID_SEANCE||r.ID;
+
+if(!m.has(id))m.set(id,[]);
+
+m.get(id).push(r);
+
+});
+
+return [...m.values()];
+}
+
+function trainingCard(g,archived){
+
+let r=g[0];
+
+return `<div class="panel">
+
+<div class="eyebrow">${e(r.TYPE)} / ${e(date(r.DATE))}</div>
+<h3>${e(r.TITRE)}</h3>
+
+${g.map(x=>`
+
+<div class="exercise ${x.RESULTAT==='REUSSI'?'good':x.RESULTAT==='NON REUSSI'?'bad':''}">
+
+<h3>${e(x.EXERCICE)}</h3>
+
+<p>${e(x.REPETITIONS)}\n${e(x.CONSEIL)}</p>
+
+${video(x.URL_VIDEO)}
+
+${!archived&&r.TYPE==='SEANCE'
+
+?form(
+'feedback',
+select('Résultat','result',[['','Choisir'],['REUSSI','Réussi'],['NON REUSSI','Non réussi']],x.RESULTAT,true)+
+area('Mon commentaire','comment',x.COMMENTAIRE),
+'Enregistrer','',x.ID
+)
+
+:`<p>${e(x.RESULTAT)} ${e(x.COMMENTAIRE)}</p>`}
+
+</div>
+
+`).join('')}
+
+${!archived?button('Terminer et archiver','archiveTraining',r.ID_SEANCE,'ghost'):''}
+
+</div>`;
+}
+
+// FIN DU BLOC 1 — COLLER LE BLOC 2 À LA SUITE
+
+// =====================================================
+// EAH CLIMBING — ESPACE PERSONNEL
+// =====================================================
+
+function memberPage(){
+
+let p=account?.profile;
+
+if(!p){
+loginPage();
+return;
+}
+
+let c=account.certifications||[];
+let s=account.training||[];
+
+app.innerHTML=`
+
+<section class="panel">
+
+<div class="profile-top">
+
+${avatar(p)}
+
+<div style="flex:1;min-width:130px">
+
+<div class="eyebrow">PASSEPORT NFC / ${e(p.ID)}</div>
+
+<h1 style="font-size:clamp(29px,4vw,50px)">
+${e(p.PRENOM)} ${e(p.NOM)}
+</h1>
+
+<p>${e(p.DISCIPLINE)}</p>
+
+</div>
+
+</div>
+
+${publicBadgeImagesEAH(p.badges)}
+
+<div class="stats">
+
+<div class="stat">
+<b>${p.badges?.length||0}</b>
+<small>Blasons</small>
+</div>
+
+<div class="stat">
+<b>${c.filter(x=>x.STATUT==='VALIDE').length}</b>
+<small>Certifications</small>
+</div>
+
+<div class="stat">
+<b>${groups(s,false).length}</b>
+<small>Séances actives</small>
+</div>
+
+</div>
+
+<div class="notice">
+
+<strong>Carte NFC active — ${e(p.ID)}</strong>
+
+<p>Votre passeport personnel est associé à votre compte.</p>
+
+${button('Copier mon lien NFC','copyNFC')}
+
+</div>
+
+<div class="tabs">
+
+${[
+['dashboard','Tableau de bord'],
+['cert','Certifications'],
+['badges','Mes blasons'],
+['social','Social'],
+['history','Historiques'],
+['account','Mon compte']
+].map(([id,l])=>
+button(l,'profileTab',id,profileTab===id?'selected':'ghost')
+).join('')}
+
+${button('Déconnexion','logout','','ghost')}
+
+</div>
+
+</section>
+
+<div id="profileBody"></div>
+
+`;
+
+let box=$('#profileBody');
+
+if(profileTab==='account'){
+
+box.innerHTML=`
+
+<div class="panel">
+
+<h2>Mon compte</h2>
+
+<p>${e(p.EMAIL)}</p>
+
+${form(
+
+'profileUpdate',
+
+select('Discipline','discipline',DISCS,p.DISCIPLINE,true)+
+
+area('Présentation','description',p.PRESENTATION)+
+
+check('Rendre mon profil public','public',p.PUBLICATION==='OUI')+
+
+check('Je confirme être autorisé à rendre mon profil public (accord du représentant légal si mineur).','publicRights',false)+
+
+check('J’autorise la publication de ma photo et confirme disposer des droits nécessaires (autorisation du représentant légal si mineur).','imageRights',p.DROIT_IMAGE==='OUI')+
+
+`<label class="wide">
+
+Modifier ma photo
+
+<div style="display:flex;align-items:center;gap:15px;margin-top:8px">
+
+<div id="photoPreview">${avatar(p)}</div>
+
+<input type="file" name="photo" accept="image/*">
+
+</div>
+
+</label>`,
+
+'Enregistrer'
+
+)}
+
+</div>`;
+
+}else if(profileTab==='social'){
+
+box.innerHTML=socialPage();
+
+}else if(profileTab==='badges'){
+
+box.innerHTML=badgePage();
+
+}else if(profileTab==='cert'){
+
+box.innerHTML=`
+
+<div class="panel">
+
+<h2>Nouvelle certification</h2>
+
+${form(
+
+'submit',
+
+select('Discipline','discipline',DISCS.slice(0,2))+
+
+field('Nom du bloc ou de la voie','title','text','',true)+
+
+select('Cotation','grade',grades)+
+
+select('Couleur','color',COLORS)+
+
+select('Mode','mode',[
+['FLASH','Flash'],
+['A_VUE','À vue'],
+['APRES_TRAVAIL','Après travail']
+])+
+
+field('Essais','attempts','number','1',true,false,'min="1" max="999"')+
+
+field('Lien vidéo HTTPS','video','url','',true,true)+
+
+area('Commentaire','comment')+
+
+check('Je dispose des droits sur cette vidéo.','rights',false,true)+
+
+check('Autoriser la publication de la vidéo.','publicVideo'),
+
+'Envoyer ma certification'
+
+)}
+
+</div>
+
+<h2 class="section">Mes certifications</h2>
+
+${c.filter(x=>!x.ARCHIVE_LE).map(x=>certCard(x)).join('')||empty()}
+
+`;
+
+}else if(profileTab==='history'){
+
+box.innerHTML=`
+
+<h2 class="section">Historiques</h2>
+
+${groups(s,true).map(g=>trainingCard(g,true)).join('')||empty('Aucune séance archivée.')}
+
+${c.filter(x=>x.ARCHIVE_LE).map(x=>certCard(x,false)).join('')}
+
+<h2 class="section">Notifications sociales archivées</h2>
+
+${socialRows((account.social?.incoming||[]).filter(r=>r.ARCHIVE_LE),false)}
+
+<h2 class="section">Demandes de blason archivées</h2>
+
+${badgeRows((account.badgeRequests||[]).filter(r=>r.ARCHIVE_LE),false)}
+
+`;
+
+}else{
+
+box.innerHTML=`
+
+<h2 class="section">Mes séances</h2>
+
+${groups(s,false).filter(g=>g[0].TYPE==='SEANCE').map(g=>trainingCard(g,false)).join('')||empty('Aucune séance active.')}
+
+<h2 class="section">Informations du coach</h2>
+
+${groups(s,false).filter(g=>g[0].TYPE==='INFORMATION').map(g=>trainingCard(g,false)).join('')||empty('Aucune information active.')}
+
+<h2 class="section">Mes certifications</h2>
+
+${c.filter(x=>!x.ARCHIVE_LE).map(x=>certCard(x)).join('')||empty('Aucune certification active.')}
+
+`;
+
+}
+
+}
+
+
+// =====================================================
+// ESPACE COACH
+// =====================================================
+
+function coachPage(){
+
+if(!account?.coach){
+
+loginPage('',true);
+return;
+
+}
+
+let a=account.athletes||[];
+let q=account.queue||[];
+let s=account.training||[];
+
+let people=a.map(p=>[
+p.ID,
+p.PRENOM+' '+p.NOM+' · '+p.ID
+]);
+
+app.innerHTML=`
+
+<div class="panel">
+
+<div class="eyebrow">EAH CLIMBING / COACH</div>
+
+<h1 style="font-size:42px">${e(account.coach.NOM)}</h1>
+
+<div class="stats">
+
+<div class="stat">
+<b>${a.length}</b>
+<small>Grimpeurs</small>
+</div>
+
+<div class="stat">
+<b>${q.length}</b>
+<small>À certifier</small>
+</div>
+
+<div class="stat">
+<b>${groups(s,false).length}</b>
+<small>Séances</small>
+</div>
+
+</div>
+
+<div class="tabs">
+
+${[
+['queue','Certifications'],
+['athletes','Grimpeurs'],
+['badge','Blasons'],
+['send','Séances'],
+['tracking','Suivi']
+].map(([id,l])=>
+button(l,'coachTab',id,coachTab===id?'selected':'ghost')
+).join('')}
+
+${button('Déconnexion','logout')}
+
+</div>
+
+</div>
+
+<div id="coachBody"></div>
+
+`;
+
+let b=$('#coachBody');
+
+if(coachTab==='queue'){
+
+b.innerHTML=q.map(c=>`
+
+<div class="panel">
+
+<h3>${e(c.TITRE)}</h3>
+
+<p>${e(c.ID_PROFIL)} · ${e(c.COTATION)} · ${e(c.COULEUR)}</p>
+
+${video(c.VIDEO)}
+
+${form(
+
+'coachDecision',
+
+criteriaFields(c.DISCIPLINE)+
+
+select('Décision','status',[
+['VALIDE','Validé'],
+['REFUSE','Refusé']
+],'',true)+
+
+area('Retour au grimpeur','feedback'),
+
+'Enregistrer','',c.ID
+
+)}
+
+</div>
+
+`).join('')||empty('Aucune certification en attente.');
+
+}else if(coachTab==='athletes'){
+
+b.innerHTML=`<div class="grid">
+
+${a.map(p=>`
+
+<div class="panel">
+
+<div class="eyebrow">${e(p.ID)}</div>
+
+<h3>${e(p.PRENOM)} ${e(p.NOM)}</h3>
+
+<p>${e(p.EMAIL)}<br>${e(p.DISCIPLINE)}</p>
+
+${publicBadgeImagesEAH(p.badges)}
+
+</div>
+
+`).join('')}
+
+</div>`;
+
+}else if(coachTab==='badge'){
+
+b.innerHTML=`
+
+<div class="panel">
+
+<h2>Attribuer un blason</h2>
+
+${people.length?form(
+
+'coachBadge',
+
+select('Grimpeur','profileId',people,'',true)+
+
+select('Discipline','discipline',DISCS.slice(0,2))+
+
+select('Couleur','color',COLORS),
+
+'Attribuer'
+
+):empty('Aucun grimpeur disponible.')}
+
+</div>
+
+<h2 class="section">Demandes de blasons</h2>
+
+${coachBadgeRows()}
+
+`;
+
+}else if(coachTab==='send'){
+
+b.innerHTML=`
+
+<div class="panel">
+
+<h2>Envoyer une séance</h2>
+
+${people.length?form(
+
+'coachSend',
+
+select('Grimpeur','profileId',people,'',true)+
+
+select('Type','type',[
+['SEANCE','Séance'],
+['INFORMATION','Information']
+])+
+
+field('Titre','title','text','',true)+
+
+area('Exercices : Exercice | Répétitions | Conseil | Lien vidéo (un par ligne)','exercises')+
+
+area('Information','info'),
+
+'Transmettre'
+
+):empty()}
+
+</div>
+
+`;
+
+}else{
+
+b.innerHTML=s.map(r=>`
+
+<div class="exercise ${r.RESULTAT==='REUSSI'?'good':r.RESULTAT==='NON REUSSI'?'bad':''}">
+
+<h3>${e(r.EXERCICE)}</h3>
+
+<p>${e(r.ID_PROFIL)} · ${e(r.TITRE)} · ${e(r.RESULTAT)}</p>
+
+<p>${e(r.COMMENTAIRE)}</p>
+
+</div>
+
+`).join('')||empty();
+
+}
+
+}
+
+
+// =====================================================
+// COMMUNICATION AVEC GOOGLE APPS SCRIPT
+// =====================================================
+
+async function request(action,data={},method='POST',timeout=20000){
+
+if(DEMO)return demoRequest(action,data);
+
+const ctrl=new AbortController();
+
+const timer=setTimeout(()=>ctrl.abort(),timeout);
+
+try{
+
+const url=method==='GET'
+?API+'?action='+encodeURIComponent(action)
+:API;
+
+let res=await fetch(url,
+
+method==='GET'
+
+?{
+signal:ctrl.signal,
+redirect:'follow',
+cache:'no-store'
+}
+
+:{
+
+method:'POST',
+
+headers:{
+'Content-Type':'text/plain;charset=UTF-8'
+},
+
+body:JSON.stringify({action,...data}),
+
+signal:ctrl.signal,
+
+redirect:'follow'
+
+});
+
+if(!res.ok)throw Error('Serveur indisponible.');
+
+let x=await res.json();
+
+if(!x.ok)throw Error(x.error||'Opération impossible.');
+
+return x;
+
+}catch(err){
+
+if(err.name==='AbortError'){
+
+throw Error('Le serveur met trop de temps à répondre. Réessayez.');
+
+}
+
+throw err;
+
+}finally{
+
+clearTimeout(timer);
+
+}
+
+}
+
+
+// =====================================================
+// SYNCHRONISATION DU CATALOGUE
+// =====================================================
+
+async function sync(){
+
+if(loading||DEMO)return;
+
+loading=true;
+
+try{
+
+let x=await request('public',{},'GET',12000);
+
+if(x.version!==VERSION){
+
+throw Error('Déploiement Apps Script à mettre à jour.');
+
+}
+
+if(!Array.isArray(x.PAGES)||!Array.isArray(x.BLAZONS)){
+
+throw Error('Catalogue invalide.');
+
+}
+
+let changed=x.revision!==catalog.revision;
+
+catalog={...BASE,...x};
+
+storeSet(CACHE,JSON.stringify(catalog));
+
+$('#sync').textContent='Catalogue synchronisé';
+
+if(
+
+changed&&
+
+!activeForm&&
+
+!$('#modal').open&&
+
+!['profil','coach','inscription','reset','population'].includes(page)
+
+){
+
+app.innerHTML=publicPage(page);
+
+loadCommunity(page,routeID);
+
+}
+
+}catch(err){
+
+$('#sync').textContent='Catalogue local — '+err.message;
+
+}finally{
+
+loading=false;
+
+}
+
+}
+
+
+// =====================================================
+// SÉCURITÉ ET MOTS DE PASSE
+// =====================================================
+
+async function passwordKey(em,pwd){
+
+if(DEMO)return 'demo';
+
+if(!window.crypto?.subtle){
+
+throw Error('Une connexion HTTPS est requise.');
+
+}
+
+if(pwd.length<4||pwd.length>128){
+
+throw Error('Utilisez un mot de passe de 4 à 128 caractères.');
+
+}
+
+let enc=new TextEncoder();
+
+let key=await crypto.subtle.importKey(
+
+'raw',
+
+enc.encode(pwd),
+
+'PBKDF2',
+
+false,
+
+['deriveBits']
+
+);
+
+let bits=await crypto.subtle.deriveBits({
+
+name:'PBKDF2',
+
+hash:'SHA-256',
+
+salt:enc.encode(
+'EAH-CLIMBING-PASSWORD-v1:'+em.trim().toLowerCase()
+),
+
+iterations:210000
+
+},key,256);
+
+return [...new Uint8Array(bits)].map(
+x=>x.toString(16).padStart(2,'0')
+).join('');
+
+}
+
+
+// =====================================================
+// COMPRESSION DES PHOTOS DE PROFIL
+// =====================================================
+
+async function compress(file){
+
+if(!file||!file.size)return '';
+
+if(!file.type.startsWith('image/')||file.size>15000000){
+
+throw Error('Choisissez une image de moins de 15 Mo.');
+
+}
+
+let url=URL.createObjectURL(file);
+
+try{
+
+let im=new Image();
+
+im.src=url;
+
+await im.decode();
+
+let c=document.createElement('canvas');
+
+let scale=Math.min(1,640/Math.max(im.width,im.height));
+
+c.width=Math.max(1,Math.round(im.width*scale));
+
+c.height=Math.max(1,Math.round(im.height*scale));
+
+let ctx=c.getContext('2d');
+
+ctx.fillStyle='#192c23';
+
+ctx.fillRect(0,0,c.width,c.height);
+
+ctx.drawImage(im,0,0,c.width,c.height);
+
+return c.toDataURL('image/jpeg',.78);
+
+}finally{
+
+URL.revokeObjectURL(url);
+
+}
+
+}
+
+
+// =====================================================
+// GESTION DES SESSIONS
+// =====================================================
+
+function saveAccount(x){
+
+let oldPhoto=account?.photo;
+let oldID=account?.profile?.ID;
+
+account=x;
+
+if(
+!Object.prototype.hasOwnProperty.call(x,'photo')&&
+oldPhoto&&
+x.profile&&
+account.profile.ID===oldID&&
+!x.session
+){
+
+account.photo=oldPhoto;
+
+}
+
+if(x.session)session=x.session;
+
+role=x.coach?'coach':'member';
+
+storeSet(
+SESSION,
+JSON.stringify({session,role}),
+'sessionStorage'
+);
+
+}
+
+function clearAccount(){
+
+account=null;
+
+session='';
+
+storeDel(SESSION,'sessionStorage');
+
+}
+
+function goProfile(x){
+
+saveAccount(x);
+
+token='';
+
+profileTab='dashboard';
+
+try{
+
+history.replaceState(
+null,'',
+role==='coach'?'#coach':'#profil'
+);
+
+}catch(_){
+
+location.hash=role==='coach'?'#coach':'#profil';
+
+}
+
+page=role==='coach'?'coach':'profil';
+
+nav();
+
+role==='coach'?coachPage():memberPage();
+
+window.scrollTo(0,0);
+
+}
+
+
+// =====================================================
+// NAVIGATION PRINCIPALE
+// =====================================================
+
+async function render(){
+
+let epoch=++routeID;
+
+activeForm=false;
+
+details=[];
+
+let h=location.hash.slice(1);
+
+let query=new URLSearchParams(location.search);
+
+let parts=h.split('/');
+
+page=parts[0]||'accueil';
+
+token='';
+
+if(query.has('card')&&!h){
+
+page='profil';
+
+parts=['profil',query.get('card')];
+
+}
+
+if(
+
+!NAV.some(x=>x[0]===page)&&
+
+!['inscription','coach','reset'].includes(page)
+
+){
+
+page='accueil';
+
+}
+
+nav();
+
+
+// RÉINITIALISATION DU MOT DE PASSE
+
+if(page==='reset'){
+
+authRole=parts[1]==='coach'?'coach':'member';
+
+token=parts[2]||'';
+
+resetPage();
+
+return;
+
+}
+
+
+// INSCRIPTION
+
+if(page==='inscription'){
+
+registerPage(false);
+
+return;
+
+}
+
+
+// CARTE NFC
+
+if(page==='profil'&&parts[1]){
+
+token=parts[1];
+
+app.innerHTML=`
+
+<div class="panel auth">
+
+<div class="eyebrow">PASSEPORT NFC</div>
+
+<h2>Votre carte EAH</h2>
+
+<p>Vérification de la carte…</p>
+
+</div>`;
+
+try{
+
+let x=await request('cardRead',{token});
+
+if(epoch!==routeID)return;
+
+if(x.status==='LIBRE'){
+
+registerPage(true);
+
+}else if(x.status==='ACTIF'){
+
+if(
+
+account?.profile&&
+
+String(account.profile.LIEN_NFC||'').endsWith('/'+token)
+
+){
+
+memberPage();
+
+}else{
+
+loginPage('Cette carte est déjà activée. Connectez-vous.');
+
+}
+
+}else{
+
+app.innerHTML=`
+
+<div class="panel auth">
+
+<h2>Carte indisponible</h2>
+
+<p>Vérifiez votre lien ou contactez EAH.</p>
+
+${link('Mon profil','#profil')}
+
+</div>`;
+
+}
+
+}catch(err){
+
+if(epoch===routeID){
+
+app.innerHTML=`
+
+<div class="panel auth">
+
+<h2>Carte NFC</h2>
+
+<p>${e(err.message)}</p>
+
+${button('Réessayer','refresh')}
+
+</div>`;
+
+}
+
+}
+
+return;
+
+}
+
+
+// ESPACE PERSONNEL ET COACH
+
+if(page==='profil'||page==='coach'){
+
+let wanted=page==='coach'?'coach':'member';
+
+if(account&&role===wanted){
+
+wanted==='coach'?coachPage():memberPage();
+
+if(wanted==='member'){
+
+refreshMemberTab(profileTab);
+
+}
+
+return;
+
+}
+
+if(session&&role===wanted){
+
+app.innerHTML=`
+
+<div class="panel auth">
+
+<h2>Votre espace</h2>
+
+<p>Restauration de la session…</p>
+
+</div>`;
+
+try{
+
+let x=await request(
+wanted==='coach'?'coachRead':'member',
+{session}
+);
+
+if(epoch!==routeID)return;
+
+saveAccount(x);
+
+wanted==='coach'?coachPage():memberPage();
+
+return;
+
+}catch(err){
+
+if(epoch!==routeID)return;
+
+clearAccount();
+
+}
+
+}
+
+loginPage('',wanted==='coach');
+
+return;
+
+}
+
+
+// PAGES PUBLIQUES
+
+app.innerHTML=publicPage(page);
+
+loadCommunity(page,epoch);
+
+}
+
+
+// =====================================================
+// CRITÈRES DE CERTIFICATION
+// =====================================================
+
+const CRITERES_BASE={
+
+bloc:[
+
+'Départ conforme : prises de départ et position imposée respectées.',
+
+'Progression sur les prises autorisées, sans aide ni contact interdit.',
+
+'Arrivée contrôlée : prise finale stabilisée ou sortie conforme.',
+
+'Vidéo continue permettant de vérifier le départ, les mouvements et la réussite.'
+
+],
+
+voie:[
+
+'Départ conforme et utilisation des prises autorisées.',
+
+'Progression sans chute, repos sur la corde ni aide extérieure pour une réussite en libre.',
+
+'Arrivée conforme : fin de voie atteinte et assurage/mousquetonnage adapté à la pratique.',
+
+'Vidéo suffisamment complète pour vérifier les conditions et le mode de réussite.'
+
+]
+
+};
+
+function criteriaList(d){
+
+return catalog.criteria?.[d]?.length
+
+?catalog.criteria[d]
+
+:CRITERES_BASE[d]||[];
+
+}
+
+function criteriaPanels(){
+
+return `<div class="grid">
+
+${['bloc','voie'].map(d=>`
+
+<section class="panel">
+
+<div class="eyebrow">CRITÈRES DE RÉUSSITE</div>
+
+<h2>${d==='bloc'?'Bloc':'Voie'}</h2>
+
+<ol>
+
+${criteriaList(d).map(s=>
+`<li style="margin:9px 0">${e(s)}</li>`
+).join('')}
+
+</ol>
+
+</section>
+
+`).join('')}
+
+</div>`;
+
+}
+
+function criteriaFields(d){
+
+return criteriaList(d).map(
+(s,i)=>check(s,'c'+(i+1))
+).join('');
+
+}
+
+
+// =====================================================
+// FILTRES VIDÉOS ET NOS BLOCS
+// =====================================================
+
+function filterPanel(id){
+
+let list=catalog[TABS[id]]||[];
+
+let holds=[
+
+...new Set(
+
+list.map(
+r=>String(r.COULEUR_PRISES||'').trim()
+).filter(Boolean)
+
+)
+
+].sort();
+
+return `
+
+<div class="panel">
+
+<h2>Filtrer ${id==='blocs'?'les blocs':'les vidéos'}</h2>
+
+<div class="fields" id="filters">
+
+${select('Cotation','grade',allGrades())}
+
+${select('Couleur du niveau','color',allColors())}
+
+${id==='blocs'
+
+?select('Couleur des prises','holds',[['','Toutes'],...holds])
+
+:select('Discipline','discipline',[['','Toutes'],...DISCS])
+
+}
+
+</div>
+
+<p id="filterCount" style="margin-top:15px">${list.length} résultat(s)</p>
+
+</div>
+
+<div id="filteredCards">
+
+${cards(list,TABS[id])}
+
+</div>`;
+
+}
+
+function updateFilters(){
+
+let f=$('#filters');
+
+if(!f)return;
+
+let val=n=>f.querySelector('[name="'+n+'"]')?.value||'';
+
+let g=val('grade');
+
+let c=val('color');
+
+let p=val('holds');
+
+let d=val('discipline');
+
+let list=(catalog[TABS[page]]||[]).filter(r=>
+
+(!g||normaliser(r.COTATION)===normaliser(g))&&
+
+(!c||normaliser(r.COULEUR)===normaliser(c))&&
+
+(!p||normaliser(r.COULEUR_PRISES)===normaliser(p))&&
+
+(!d||normaliser(r.DISCIPLINE)===normaliser(d))
+
+);
+
+details=[];
+
+$('#filteredCards').innerHTML=cards(list,TABS[page]);
+
+$('#filterCount').textContent=list.length+' résultat(s)';
+
+}
+
+
+// =====================================================
+// LIKES ET ABONNEMENTS
+// =====================================================
+
+function socialButtons(kind,id,s={}){
+
+s=s||{};
+
+return `<div class="actions"
+data-social-kind="${e(kind)}"
+data-social-id="${e(id)}">
+
+${button(
+
+(s.liked?'♥':'♡')+' '+(s.likes||0)+' J’aime',
+
+'socialToggle',
+
+kind+'|'+id+'|LIKE',
+
+s.liked?'primary':'ghost'
+
+)}
+
+${button(
+
+(s.followed?'✓ Suivi':'＋ Suivre')+' · '+(s.follows||0),
+
+'socialToggle',
+
+kind+'|'+id+'|FOLLOW',
+
+s.followed?'primary':'ghost'
+
+)}
+
+</div>`;
+
+}
+
+function publicCertCards(items){
+
+return items.length?`<div class="grid">
+
+${items.map(c=>`
+
+<article class="panel">
+
+<div class="eyebrow">
+${e(c.DISCIPLINE)} / ${e(date(c.DATE))}
+</div>
+
+<h3>${e(c.TITRE)}</h3>
+
+${tag(c.COTATION)}
+${tag(c.COULEUR)}
+
+<p>${e(c.NOM_PUBLIC)} · ${e(c.MODE)}</p>
+
+${video(c.VIDEO).replace('loading="eager"','loading="lazy"')}
+
+${button('Voir le profil','publicProfile',c.ID_PROFIL,'ghost')}
+
+${socialButtons('CERT',c.ID,c.social)}
+
+</article>
+
+`).join('')}
+
+</div>`:empty('Aucune certification publique.');
+
+}
+
+
+// =====================================================
+// POPULATION : AUCUN CHARGEMENT AUTOMATIQUE
+// =====================================================
+
+async function loadCommunity(id,epoch){
+
+// IMPORTANT : aucune requête de recherche
+// n'est envoyée à l'ouverture de Population.
+
+if(id==='population')return;
+
+// Les certifications conservent leur chargement.
+
+if(id!=='certifications')return;
+
+let node=$('#certResults');
+
+if(!node)return;
+
+let stamp=++communityStamp;
+
+node.innerHTML='<p>Chargement des certifications…</p>';
+
+try{
+
+let x=await request('publicCerts',{session});
+
+if(
+
+epoch!==routeID||
+
+stamp!==communityStamp||
+
+!node.isConnected||
+
+activeForm
+
+)return;
+
+node.innerHTML=publicCertCards(x.items||[]);
+
+}catch(err){
+
+if(
+
+node.isConnected&&
+
+epoch===routeID&&
+
+stamp===communityStamp
+
+){
+
+node.innerHTML=`<p>${e(err.message)}</p>`;
+
+}
+
+}
+
+}
+
+
+// =====================================================
+// FICHE PUBLIQUE DU GRIMPEUR
+// =====================================================
+
+async function openPublicProfile(id){
+
+let epoch=routeID;
+
+let stamp=++publicProfileStamp;
+
+showModal('<h2>Profil public</h2><p>Chargement…</p>');
+
+try{
+
+let x=await request('publicProfile',{id,session});
+
+if(
+
+epoch!==routeID||
+
+stamp!==publicProfileStamp||
+
+!$('#modal').open
+
+)return;
+
+let p=x.person;
+
+if(!p)throw Error('Profil indisponible.');
+
+showModal(`
+
+<div class="profile-top">
+
+${publicAvatarEAH({
+...p,
+photo:x.photo||''
+})}
+
+<div style="flex:1;min-width:120px">
+
+<div class="eyebrow">PASSEPORT EAH / ${e(p.ID)}</div>
+
+<h2 style="text-transform:capitalize">
+${e(p.PRENOM)} ${e(p.NOM)}
+</h2>
+
+<p>${e(p.DISCIPLINE)}</p>
+
+</div>
+
+</div>
+
+${p.PRESENTATION?`<p style="margin-top:18px">${e(p.PRESENTATION)}</p>`:''}
+
+${p.badges?.length?`
+
+<h3 class="section">Blasons obtenus</h3>
+
+${publicBadgeImagesEAH(p.badges)}
+
+`:''}
+
+<div>
+
+${(p.grades||[]).map(tag).join('')}
+
+</div>
+
+${socialButtons('PROFILE',p.ID,p.social)}
+
+<h3 class="section">Certifications publiques</h3>
+
+${publicCertCards(x.certifications||[])}
+
+`);
+
+}catch(err){
+
+if(
+
+epoch===routeID&&
+
+stamp===publicProfileStamp&&
+
+$('#modal').open
+
+){
+
+showModal(`<h2>Profil public</h2><p>${e(err.message)}</p>`);
+
+}
+
+}
+
+}
+
+
+// =====================================================
+// INTERACTIONS SOCIALES
+// =====================================================
+
+async function toggleSocial(el,v){
+
+if(!session||role!=='member'){
+
+showModal(`
+
+<h2>Rejoignez la communauté</h2>
+
+<p>Connectez-vous pour aimer ou suivre.</p>
+
+${link('Se connecter','#profil','primary')}
+
+`);
+
+return;
+
+}
+
+let [kind,id,type]=v.split('|');
+
+let group=el.closest('[data-social-kind]');
+
+group?.querySelectorAll('button').forEach(
+b=>b.disabled=true
+);
+
+try{
+
+let x=await request('socialToggle',{
+kind,id,type,session
+});
+
+document.querySelectorAll('[data-social-kind]').forEach(n=>{
+
+if(
+
+n.dataset.socialKind===kind&&
+
+n.dataset.socialId===id
+
+){
+
+n.outerHTML=socialButtons(kind,id,x.social);
+
+}
+
+});
+
+}catch(err){
+
+alert(err.message);
+
+}finally{
+
+group?.querySelectorAll('button').forEach(
+b=>b.disabled=false
+);
+
+}
+
+}
+
+async function removeSocial(el,v){
+
+if(el.disabled)return;
+
+let epoch=routeID;
+
+let [kind,id,type]=v.split('|');
+
+el.disabled=true;
+
+try{
+
+await request('socialToggle',{
+
+kind,
+
+id,
+
+type,
+
+session,
+
+remove:true
+
+});
+
+let x=await request('member',{session});
+
+if(epoch!==routeID)return;
+
+saveAccount(x);
+
+memberPage();
+
+}catch(err){
+
+alert(err.message);
+
+}finally{
+
+el.disabled=false;
+
+}
+
+}
+
+function socialRows(list,canArchive=true,outgoing=false){
+
+return list.length?list.map(r=>`
+
+<div class="exercise">
+
+<div class="eyebrow">
+
+${e(date(r.DATE))} · ${r.TYPE==='LIKE'?'J’aime':'Abonnement'}
+
+</div>
+
+<h3>${e(outgoing?r.cible:r.acteur)}</h3>
+
+<p>${e(r.titre)}</p>
+
+<div class="actions">
+
+${outgoing
+
+?button('Retirer','socialRemove',r.CIBLE_TYPE+'|'+r.CIBLE+'|'+r.TYPE,'ghost')
+
+:canArchive
+
+?button('Archiver la notification','socialArchive',r.ID,'ghost')
+
+:''}
+
+</div>
+
+</div>
+
+`).join(''):empty('Aucune interaction.');
+
+}
+
+async function refreshMemberTab(tab){
+
+let epoch=routeID;
+
+let currentAccount=account?.profile?.ID;
+
+if(!session||role!=='member')return;
+
+try{
+
+let x=await request('member',{session});
+
+if(
+
+epoch!==routeID||
+
+profileTab!==tab||
+
+page!=='profil'||
+
+activeForm||
+
+account?.profile?.ID!==currentAccount
+
+)return;
+
+saveAccount(x);
+
+memberPage();
+
+}catch(err){
+
+console.warn(err.message);
+
+}
+
+}
+
+function socialPage(){
+
+let s=account.social||{};
+
+let inc=s.incoming||[];
+
+let out=s.outgoing||[];
+
+let live=inc.filter(r=>!r.ARCHIVE_LE);
+
+return `
+
+<div class="panel">
+
+<div class="eyebrow">EAH COMMUNITY</div>
+
+<h2>Mon espace social</h2>
+
+<p>Les interactions sont possibles entre profils publics. Archiver une notification ne supprime pas le like ou l’abonnement.</p>
+
+<div class="stats">
+
+<div class="stat">
+
+<b>${inc.filter(r=>r.TYPE==='FOLLOW'&&r.CIBLE_TYPE==='PROFILE').length}</b>
+
+<small>Abonnés</small>
+
+</div>
+
+<div class="stat">
+
+<b>${out.filter(r=>r.TYPE==='FOLLOW'&&r.CIBLE_TYPE==='PROFILE').length}</b>
+
+<small>Abonnements</small>
+
+</div>
+
+<div class="stat">
+
+<b>${inc.filter(r=>r.TYPE==='LIKE').length}</b>
+
+<small>J’aime reçus</small>
+
+</div>
+
+</div>
+
+<div class="actions">
+
+${button('Actualiser','refreshSocial','','ghost')}
+
+${link('Explorer la population','#population','primary')}
+
+${link('Certifications publiques','#certifications','ghost')}
+
+</div>
+
+</div>
+
+<h2 class="section">Nouvelles interactions</h2>
+
+${socialRows(live)}
+
+<h2 class="section">Mes likes et abonnements</h2>
+
+${socialRows(out,false,true)}
+
+<h2 class="section">Archives sociales</h2>
+
+${socialRows(inc.filter(r=>r.ARCHIVE_LE),false)}
+
+`;
+
+}
+
+
+// =====================================================
+// DEMANDES ET AFFICHAGE DES BLAZONS
+// =====================================================
+
+function badgeRows(list,canArchive=true){
+
+return list.length?list.map(r=>`
+
+<div class="panel">
+
+<div class="eyebrow">${e(date(r.DATE))}</div>
+
+<h3>${e(r.COULEUR)} · ${e(r.DISCIPLINE)}</h3>
+
+${tag(r.STATUT)}
+
+<p>${e(r.COMMENTAIRE)}</p>
+
+${r.RETOUR?`<p>Retour coach : ${e(r.RETOUR)}</p>`:''}
+
+${canArchive&&r.STATUT!=='EN ATTENTE'
+
+?button('Archiver','archiveBadge',r.ID,'ghost')
+
+:''}
+
+</div>
+
+`).join(''):empty('Aucune demande.');
+
+}
+
+function badgePage(){
+
+return `
+
+<div class="panel">
+
+<div class="eyebrow">PASSEPORT SPORTIF</div>
+
+<h2>Mes blasons obtenus</h2>
+
+<p>Les blasons validés par votre coach ou attribués par l'administrateur apparaissent ici.</p>
+
+${publicBadgeImagesEAH(account.profile.badges)||empty('Aucun blason attribué.')}
+
+<div class="actions">
+
+${button('Actualiser mes blasons','refreshSocial','','ghost')}
+
+</div>
+
+</div>
+
+<div class="panel">
+
+<h2>Demander un blason</h2>
+
+<p>Le coach vérifiera votre demande selon les critères du niveau choisi.</p>
+
+${form(
+
+'badgeRequest',
+
+select('Discipline','discipline',DISCS.slice(0,2))+
+
+select('Couleur','color',COLORS)+
+
+area('Justification / performances','comment'),
+
+'Envoyer la demande'
+
+)}
+
+</div>
+
+<h2 class="section">Suivi de mes demandes</h2>
+
+${badgeRows(
+(account.badgeRequests||[]).filter(r=>!r.ARCHIVE_LE)
+)}
+
+`;
+
+}
+
+function coachBadgeRows(){
+
+return (account.badgeRequests||[]).map(r=>`
+
+<div class="panel">
+
+<h3>${e(r.COULEUR)} · ${e(r.DISCIPLINE)}</h3>
+
+<p>
+
+${e(account.athletes?.find(a=>a.ID===r.ID_PROFIL)?.PRENOM||'')}
+
+${e(account.athletes?.find(a=>a.ID===r.ID_PROFIL)?.NOM||r.ID_PROFIL)}
+
+— ${e(r.COMMENTAIRE)}
+
+</p>
+
+${form(
+
+'coachBadgeDecision',
+
+select('Décision','status',[
+['VALIDE','Valider'],
+['REFUSE','Refuser']
+])+
+
+area('Retour au grimpeur','feedback'),
+
+'Enregistrer la décision','',r.ID
+
+)}
+
+</div>
+
+`).join('')||empty('Aucune demande en attente.');
+
+}
+
+
+// =====================================================
+// GESTION DES FORMULAIRES ET DE L'APERÇU PHOTO
+// =====================================================
+
+app.addEventListener('input',()=>{
+
+activeForm=true;
+
+});
+
+app.addEventListener('change',async ev=>{
+
+if(ev.target.closest('#filters')){
+
+updateFilters();
+
+}
+
+if(ev.target.name==='photo'&&$('#photoPreview')){
+
+let target=ev.target;
+
+let preview=$('#photoPreview');
+
+let selected=target.files[0];
+
+try{
+
+let img=await compress(selected);
+
+if(!preview.isConnected||target.files[0]!==selected)return;
+
+preview.innerHTML=img
+
+?`<img class="avatar small" src="${e(img)}" alt="Aperçu de la photo">`
+
+:'EAH';
+
+}catch(err){
+
+target.value='';
+
+showModal(`<h2>Photo</h2><p>${e(err.message)}</p>`);
+
+}
+
+}
+
+});
+
+
+// =====================================================
+// SOUMISSION DES FORMULAIRES
+// =====================================================
+
+document.addEventListener('submit',async ev=>{
+
+let f=ev.target.closest('form[data-form]');
+
+if(!f)return;
+
+ev.preventDefault();
+
+let action=f.dataset.form;
+
+let btn=f.querySelector('button[type=submit]');
+
+let status=f.querySelector('.status');
+
+let epoch=routeID;
+
+if(btn.disabled)return;
+
+let isCommunity=['search','publicCerts'].includes(action);
+
+let stamp=isCommunity?++communityStamp:0;
+
+btn.disabled=true;
+
+let old=btn.textContent;
+
+btn.textContent='Traitement…';
+
+status.textContent='';
+
+status.style.color='var(--red)';
+
+try{
+
+let d={};
+
+for(let [k,v] of new FormData(f)){
+
+if(!(v instanceof File))d[k]=v;
+
+}
+
+f.querySelectorAll('input[type=checkbox]').forEach(x=>{
+
+d[x.name]=x.checked;
+
+});
+
+d.id=f.dataset.id;
+
+d.role=authRole;
+
+d.token=token;
+
+
+// BLOQUER LES RECHERCHES VIDES
+
+if(action==='search'){
+
+let node=$('#results');
+
+if(node)node.innerHTML=searchPlaceholder();
+
+const champs=[
+'q','grade','color','min','max','discipline'
+];
+
+const rechercheValide=champs.some(
+k=>String(d[k]||'').trim()!==''
+);
+
+if(!rechercheValide){
+
+throw Error('Renseignez un nom, un prénom, une cotation ou sélectionnez un filtre.');
+
+}
+
+if(
+
+d.min&&
+
+d.max&&
+
+grades.indexOf(d.min)>grades.indexOf(d.max)
+
+){
+
+throw Error('La difficulté minimale doit être inférieure ou égale à la difficulté maximale.');
+
+}
+
+d.q=String(d.q||'').trim();
+
+if(node){
+
+node.innerHTML=`
+
+<div class="panel search-placeholder">
+
+<div class="eyebrow">EAH COMMUNITY</div>
+
+<p>Recherche des grimpeurs…</p>
+
+</div>`;
+
+}
+
+}
+
+
+// PROTECTION DU MOT DE PASSE
+
+if(['register','login','resetPassword'].includes(action)){
+
+if(action!=='login'&&d.password!==d.confirm){
+
+throw Error('Les mots de passe ne correspondent pas.');
+
+}
+
+d.credential=await passwordKey(d.email,d.password);
+
+delete d.password;
+
+delete d.confirm;
+
+}
+
+
+// IMPORTATION DE LA PHOTO
+
+if(f.elements.photo?.files[0]){
+
+d.photo=await compress(f.elements.photo.files[0]);
+
+}
+
+
+// AUTORISATION DE PUBLICATION
+
+if(
+
+['register','profileUpdate'].includes(action)&&
+
+d.public&&
+
+!d.publicRights
+
+){
+
+throw Error('Confirmez l’autorisation de publication du profil.');
+
+}
+
+if(action==='register'&&!token&&!d.simulation){
+
+throw Error('Confirmez la simulation de paiement.');
+
+}
+
+
+// ENVOI AU SERVEUR
+
+let timeout=
+
+action==='register'?35000:
+
+action==='search'?40000:
+
+20000;
+
+let x=await request(
+
+action,
+
+{...d,session},
+
+'POST',
+
+timeout
+
+);
+
+if(epoch!==routeID||!f.isConnected)return;
+
+if(isCommunity&&stamp!==communityStamp)return;
+
+activeForm=false;
+
+
+// RÉSULTATS POPULATION
+
+if(action==='search'){
+
+let node=$('#results');
+
+if(node){
+
+node.innerHTML=publicPeople(x.items||[]);
+
+}
+
+return;
+
+}
+
+
+// RÉSULTATS CERTIFICATIONS
+
+if(action==='publicCerts'){
+
+let node=$('#certResults');
+
+if(node){
+
+node.innerHTML=publicCertCards(x.items||[]);
+
+}
+
+return;
+
+}
+
+
+// MOT DE PASSE OUBLIÉ
+
+if(action==='resetRequest'){
+
+status.style.color='var(--green)';
+
+status.textContent=x.message;
+
+return;
+
+}
+
+
+// CONNEXION OU INSCRIPTION
+
+if(['register','login','resetPassword'].includes(action)){
+
+goProfile(x);
+
+return;
+
+}
+
+
+// ACTUALISATION DE L'ESPACE PERSONNEL
+
+if(x.profile||x.coach){
+
+saveAccount(x);
+
+role==='coach'?coachPage():memberPage();
+
+}
+
+}catch(err){
+
+if(
+
+epoch===routeID&&
+
+status.isConnected&&
+
+(!isCommunity||stamp===communityStamp)
+
+){
+
+status.style.color='var(--red)';
+
+status.textContent=err.message;
+
+if(action==='search'&&$('#results')){
+
+$('#results').innerHTML=searchPlaceholder();
+
+}
+
+}
+
+}finally{
+
+if(btn.isConnected){
+
+btn.disabled=false;
+
+btn.textContent=old;
+
+}
+
+}
+
+});
+
+
+// =====================================================
+// ARCHIVAGE ET MODIFICATIONS
+// =====================================================
+
+async function mutate(action,id,el){
+
+if(el.disabled)return;
+
+let epoch=routeID;
+
+el.disabled=true;
+
+try{
+
+let x=await request(action,{id,session});
+
+if(epoch!==routeID)return;
+
+saveAccount(x);
+
+activeForm=false;
+
+role==='coach'?coachPage():memberPage();
+
+}catch(err){
+
+showModal(`<h2>EAH Climbing</h2><p>${e(err.message)}</p>`);
+
+}finally{
+
+el.disabled=false;
+
+}
+
+}
+
+
+// =====================================================
+// GESTION DES BOUTONS
+// =====================================================
+
+document.addEventListener('click',async ev=>{
+
+let el=ev.target.closest('[data-action]');
+
+if(!el)return;
+
+let a=el.dataset.action;
+
+let v=el.dataset.value;
+
+switch(a){
+
+
+// EFFACER LES RÉSULTATS POPULATION
+
+case 'clearSearch':{
+
+communityStamp++;
+
+let f=app.querySelector('form[data-form="search"]');
+
+if(f){
+
+f.reset();
+
+let status=f.querySelector('.status');
+
+if(status)status.textContent='';
+
+}
+
+if($('#results')){
+
+$('#results').innerHTML=searchPlaceholder();
+
+}
+
+activeForm=false;
+
+break;
+
+}
+
+
+// DÉTAILS
+
+case 'details':
+
+showDetails(v);
+
+break;
+
+
+// PROFIL PUBLIC
+
+case 'publicProfile':
+
+await openPublicProfile(v);
+
+break;
+
+
+// SOCIAL
+
+case 'socialToggle':
+
+await toggleSocial(el,v);
+
+break;
+
+case 'socialRemove':
+
+await removeSocial(el,v);
+
+break;
+
+
+// FERMETURE MODALE
+
+case 'close':
+
+$('#modal').close();
+
+break;
+
+
+// VIDÉO
+
+case 'video':
+
+showModal('<h2>Vidéo</h2>'+video(v));
+
+break;
+
+
+// CONNEXION
+
+case 'forgot':
+
+forgotPage();
+
+break;
+
+case 'login':
+
+loginPage('',authRole==='coach');
+
+break;
+
+case 'refresh':
+
+render();
+
+break;
+
+
+// ONGLET PROFIL
+
+case 'profileTab':
+
+profileTab=v;
+
+activeForm=false;
+
+memberPage();
+
+if(['social','badges'].includes(v)){
+
+await refreshMemberTab(v);
+
+}
+
+break;
+
+
+// ACTUALISATION DU PROFIL
+
+case 'refreshSocial':
+
+activeForm=false;
+
+await refreshMemberTab(profileTab);
+
+break;
+
+
+// ONGLET COACH
+
+case 'coachTab':
+
+coachTab=v;
+
+activeForm=false;
+
+coachPage();
+
+break;
+
+
+// ARCHIVES
+
+case 'archiveTraining':
+
+case 'archiveCert':
+
+case 'socialArchive':
+
+case 'archiveBadge':
+
+await mutate(a,v,el);
+
+break;
+
+
+// COPIE DU LIEN NFC
+
+case 'copyNFC':
+
+try{
+
+await navigator.clipboard.writeText(account.profile.LIEN_NFC);
+
+el.textContent='Lien copié';
+
+}catch(_){
+
+showModal(`
+
+<h2>Mon lien NFC</h2>
+
+<p>${e(account.profile.LIEN_NFC)}</p>
+
+`);
+
+}
+
+break;
+
+
+// DÉCONNEXION
+
+case 'logout':{
+
+let old=session;
+
+let oldRole=role;
+
+clearAccount();
+
+token='';
+
+activeForm=false;
+
+try{
+
+history.replaceState(
+
+null,'',
+
+oldRole==='coach'?'#coach':'#profil'
+
+);
+
+}catch(_){
+
+location.hash=oldRole==='coach'?'#coach':'#profil';
+
+}
+
+render();
+
+request('logout',{session:old}).catch(()=>{});
+
+break;
+
+}
+
+
+// CERTIFICAT
+
+case 'certificate':{
+
+let c=(account.certifications||[]).find(
+
+x=>x.ID===v&&x.STATUT==='VALIDE'
+
+);
+
+if(c){
+
+showModal(`
+
+<div class="panel" style="text-align:center;border:2px solid var(--gold)">
+
+<div class="eyebrow">EAH CLIMBING</div>
+
+<h2>Certificat de performance</h2>
+
+<h3>${e(account.profile.PRENOM)} ${e(account.profile.NOM)}</h3>
+
+<p>${e(c.TITRE)} · ${e(c.COTATION)} · ${e(c.COULEUR)}</p>
+
+<p>${e(c.ID)} · ${e(date(c.DATE_DECISION))}</p>
+
+<small>Certification interne EAH Climbing.</small>
+
+</div>
+
+${button('Imprimer','print')}
+
+`);
+
+}
+
+break;
+
+}
+
+case 'print':
+
+window.print();
+
+break;
+
+
+// MENTIONS LÉGALES
+
+case 'legal':
+
+showModal(`
+
+<h2>Mentions légales</h2>
+
+<p>${e(catalog.legal.EDITEUR||'Emeric GOIN — EAH Conformité')}</p>
+
+${[
+
+'STATUT_JURIDIQUE',
+
+'ADRESSE',
+
+'SIREN',
+
+'HEBERGEUR',
+
+'HEBERGEUR_ADRESSE',
+
+'HEBERGEUR_TELEPHONE',
+
+'TELEPHONE',
+
+'TVA',
+
+'MEDIATEUR'
+
+].filter(k=>catalog.legal[k]).map(k=>
+
+`<p>${e(k.replaceAll('_',' '))} : ${e(catalog.legal[k])}</p>`
+
+).join('')}
+
+<p>Contact : ${e(catalog.legal.CONTACT||'goin.eah@gmail.com')}</p>
+
+`);
+
+break;
+
+
+// CONFIDENTIALITÉ
+
+case 'privacy':
+
+showModal(`
+
+<h2>Confidentialité</h2>
+
+<p>
+
+Les données du compte permettent de gérer votre passeport,
+vos séances et vos certifications.
+
+La photo de profil est conservée dans un dossier Drive privé.
+
+La publication du nom, de la présentation et de la photo
+est facultative.
+
+La photo n'est transmise dans les profils publics que si
+l'autorisation dédiée a été accordée.
+
+Les profils publics sont accessibles par recherche dans
+la rubrique Population et depuis les certifications publiques.
+
+Les interactions sociales sont visibles entre profils publics
+et peuvent être retirées.
+
+En cas de minorité, le représentant légal doit autoriser
+la publication de l’image.
+
+Pour accéder à vos données, les rectifier ou demander
+leur suppression :
+
+${e(catalog.legal.CONTACT||'goin.eah@gmail.com')}.
+
+</p>
+
+<p>
+
+Les vidéos intégrées peuvent charger des services tiers.
+
+Le catalogue et la langue sont enregistrés localement ;
+la session reste dans l’onglet du navigateur.
+
+</p>
+
+`);
+
+break;
+
+}
+
+});
+
+
+// =====================================================
+// MENU, LANGUES ET SYNCHRONISATION
+// =====================================================
+
+$('#modal').addEventListener('close',()=>{
+
+publicProfileStamp++;
+
+$('#modalBody').innerHTML='';
+
+});
+
+$('#menu').onclick=()=>{
+
+let x=$('#nav').classList.toggle('open');
+
+$('#menu').setAttribute('aria-expanded',String(x));
+
+};
+
+$('#lang').value=lang;
+
+$('#lang').onchange=ev=>{
+
+lang=ev.target.value;
+
+storeSet('eah-climbing-language',lang);
+
+nav();
+
+};
+
+window.addEventListener('hashchange',()=>{
+
+if($('#modal').open)$('#modal').close();
+
+window.scrollTo(0,0);
+
+render();
+
+});
+
+window.addEventListener('online',sync);
+
+document.addEventListener('visibilitychange',()=>{
+
+if(!document.hidden)sync();
+
+});
+
+setInterval(()=>{
+
+if(!document.hidden)sync();
+
+},60000);
+
+
+// =====================================================
+// MODE DÉMONSTRATION
+// =====================================================
+
+async function demoRequest(action,d){
+
+if(action==='cardRead'){
+
+return {ok:true,status:'LIBRE'};
+
+}
+
+if(action==='resetRequest'){
+
+return {
+
+ok:true,
+
+message:'Aperçu : aucun e-mail réel envoyé.'
+
+};
+
+}
+
+if(action==='search'){
+
+let q=normaliser(d.q);
+
+let person={
+
+ID:'CL-DEMO',
+
+PRENOM:'Camille',
+
+NOM:'Martin',
+
+DISCIPLINE:'bloc',
+
+PRESENTATION:'Passionné d’escalade.',
+
+photo:'',
+
+badges:[{
+
+COULEUR:'Vert',
+
+DISCIPLINE:'bloc'
+
+}],
+
+grades:['5c'],
+
+social:{
+
+likes:0,
+
+follows:0,
+
+liked:false,
+
+followed:false
+
+}
+
+};
+
+let valid=
+
+(!q||normaliser('CL-DEMO Camille Martin 5c').includes(q))&&
+
+(!d.grade||d.grade==='5c')&&
+
+(!d.color||d.color==='Vert')&&
+
+(!d.discipline||d.discipline==='bloc')&&
+
+(!d.min||grades.indexOf('5c')>=grades.indexOf(d.min))&&
+
+(!d.max||grades.indexOf('5c')<=grades.indexOf(d.max));
+
+return {
+
+ok:true,
+
+items:valid?[person]:[]
+
+};
+
+}
+
+if(action==='publicCerts'){
+
+return {ok:true,items:[]};
+
+}
+
+if(action==='publicProfile'){
+
+return {
+
+ok:true,
+
+person:{
+
+ID:'CL-DEMO',
+
+PRENOM:'Camille',
+
+NOM:'Martin',
+
+DISCIPLINE:'bloc',
+
+PRESENTATION:'Passionné d’escalade.',
+
+badges:[{COULEUR:'Vert',DISCIPLINE:'bloc'}],
+
+grades:['5c'],
+
+social:{likes:0,follows:0}
+
+},
+
+photo:'',
+
+certifications:[]
+
+};
+
+}
+
+if([
+
+'login',
+
+'register',
+
+'resetPassword',
+
+'member',
+
+'profileUpdate'
+
+].includes(action)){
+
+return {
+
+ok:true,
+
+session:'demo',
+
+profile:{
+
+ID:'CL-DEMO',
+
+PRENOM:d.first||account?.profile?.PRENOM||'Camille',
+
+NOM:d.last||account?.profile?.NOM||'Martin',
+
+EMAIL:d.email||account?.profile?.EMAIL||'demo@example.fr',
+
+DISCIPLINE:d.discipline||account?.profile?.DISCIPLINE||'bloc',
+
+PRESENTATION:d.description??account?.profile?.PRESENTATION??'',
+
+PUBLICATION:typeof d.public==='boolean'
+?(d.public?'OUI':'NON')
+:(account?.profile?.PUBLICATION||'NON'),
+
+DROIT_IMAGE:typeof d.imageRights==='boolean'
+?(d.imageRights?'OUI':'NON')
+:(account?.profile?.DROIT_IMAGE||'NON'),
+
+LIEN_NFC:SITE+'#profil/demo',
+
+badges:[{
+
+COULEUR:'Vert',
+
+DISCIPLINE:'bloc'
+
+}]
+
+},
+
+photo:d.photo||account?.photo||'',
+
+certifications:[],
+
+training:[],
+
+badgeRequests:[],
+
+social:{
+
+incoming:[],
+
+outgoing:[]
+
+}
+
+};
+
+}
+
+return {ok:true};
+
+}
+
+
+// =====================================================
+// DÉMARRAGE DU SITE
+// =====================================================
+
+if(DEMO){
+
+$('#demo').hidden=false;
+
+clearAccount();
+
+catalog=BASE;
+
+}
+
+render();
+
+sync();
+
+</script>
+
+</body>
+</html>
